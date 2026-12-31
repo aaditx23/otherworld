@@ -1,0 +1,100 @@
+# How Alice puts things. The body decides when, why and in what mood; this file only
+# supplies wording. A stand-in for the language model that will write these later.
+# Change it at any time, then run "./start refresh".
+# {gaps} are filled with things that really happened.
+
+# --- What she texts. {news}: something from her life. {other}: who she told instead.
+[texts]
+share_big = ["OK OK OK. {news}!!!", "drop everything. {news}", "I have NEWS. {news} 🎉", "you're the first to know: {news}!!"]
+share_good = ["{news}", "guess what. {news}", "ok so. {news} 😂", "you'd have loved this. {news}"]
+share_bad = ["ugh. {news}", "bit of a rubbish day. {news}", "{news}. anyway. how are you", "need to moan for a sec. {news}"]
+share_guarded = ["{news}. just so you know", "oh and {news}", "{news}. anyway"]
+catch_up = ["right, you've missed things. {news}", "SO much to tell you. first: {news}", "sit down, I've been saving this. {news}"]
+
+share_also = ["oh and ALSO. {news}", "wait I forgot to say. {news}", "speaking of which. {news}"]
+
+follow_up = ["hello?? this is BIG", "you can't leave me hanging on this", "I'm just going to stare at my phone then", "did you see??", "blink twice if you're alive"]
+follow_up_small = ["you're ignoring me and it's RUDE", "I know you've seen that", "no comment? nothing? wow", "blink twice if you're alive"]
+follow_up_sad = ["you there?", "sorry, didn't mean to dump that on you", "it's ok if you're busy. just wanted to tell someone", "ignore me, I'm just being soppy"]
+follow_up_told = ["fine, I told {other} instead. you've been demoted", "{other} was thrilled, just saying"]
+miss = ["miss your face", "it's too quiet without you being annoying", "remember when we did literally nothing all day? miss that", "oi. I miss you", "you've been quiet. all good?"]
+miss_guarded = ["hey. been a while", "hope you're ok", "still here, if you're about"]
+tease = ["just remembered your maths face. thank you for that", "important question: are you still scared of geese", "saw someone dressed like you in year 9. brave of them", "bet you can't guess what I'm eating. it's better than yours", "I'd beat you at pool. just felt you should know"]
+worry = ["hey, thinking of you. how are things today?", "just checking in. no need to be cheerful with me", "have you eaten? proper food, not crisps", "I'm around tonight if you want to talk"]
+worry_silent = ["ok jokes aside, are you alright?", "not like you to go quiet. just tell me you're ok"]
+
+remember = ["random, but I'm still thinking about this. {news}", "remember this? {news} 😂", "I was telling someone about this again. {news}"]
+remember_missed = ["you MISSED this and I will never let it go. {news}", "still can't believe you missed this one. {news}"]
+remember_date = ["it's been exactly {ago} since this. {news}", "{ago} ago today!! {news}"]
+plan = ["sooo how did {plan} go??", "ok tell me everything. how was {plan}?", "I've been waiting all day to ask. {plan}. GO", "been thinking about you. how did it go with {plan}?"]
+recall = ["oh! that reminds me. {news}", "wait I remember this. {news}", "hang on, that makes me think of something. {news}"]
+
+answer_warm = ["hahaha STOP", "see, this is why you're my favourite", "I knew you'd get it", "you're ridiculous 😂", "tell me something about YOUR day", "honestly needed that"]
+answer_plan = ["ok {plan}, noted. you're going to be GREAT. I'll ask you after", "ooh {plan}!! you've got this. report back or else", "{plan}, got it. nervous? you never need to be, you know"]
+answer_gentle = ["I'm glad you're talking to me", "you don't have to be funny for me, you know", "one thing at a time, ok?", "I'm right here"]
+answer_thaw = ["haha. ok that was a bit funny", "still slightly cross. but hi", "mm. go on then", "you're lucky I like you"]
+answer_flat = ["wow. don't strain yourself", "ok then", "...is that it?", "right. cool"]
+answer_sorry_quick = ["it's fine you muppet. come here", "forgiven. you owe me chips though", "ok ok I can't stay cross with you"]
+answer_sorry_slow = ["ok. thanks for saying that", "it did sting a bit, not going to lie. but ok", "I get it. give me a minute to stop sulking"]
+answer_hard_time = ["oh no. forget everything I said. are you ok?", "I'm so sorry. do you want to talk or do you want me to distract you?", "oh love. I had no idea. I'm here"]
+answer_good_news = ["WHAT. that's AMAZING", "I'm so proud of you I could scream", "telling everyone I know. that's MY friend"]
+answer_glad = ["THERE you are!! I missed you", "look who it is 😭 hi", "you're alive!! hi hi hi"]
+answer_guarded = ["oh hi. long time", "hey you. was starting to wonder", "hi. good to hear from you"]
+bye = ["ok I've got to go be useful. talk later x", "right, off I go. be good", "work's calling. bye loser x"]
+
+[ago]
+month = "a month"
+year = "a year"
+
+# --- How she tells what happens to her. {goal}: such as "build a small boat".
+[news]
+decided = "I've decided I'm going to {goal}"
+finished = "I actually managed to {goal}"
+gave_up = "I gave up. I'm not going to {goal} after all"
+on_hold = "I've put it on hold, trying to {goal}"
+teacher = "{person} said yes to teaching me {what}"
+learned = "cracked another bit of {what}: {step}"
+ill = "I'm ill. properly ill. blanket and self-pity ill"
+
+# --- How she tells the small moments of world/town.toml. Left: what happened there.
+[moments]
+"sees a dog run off with a whole baguette" = "a dog just legged it through the market with an ENTIRE baguette"
+"gets a free bag of plums from a stallholder" = "the fruit man gave me free plums. I'm basically a celebrity here"
+"waves at a stranger, thinking it was someone else" = "waved at a total stranger for a solid five seconds. moving town now"
+"glues a sleeve to a chair leg" = "I glued my sleeve to a chair. do not ask"
+"is praised by the boss for a perfect joint" = "boss held up my joint and said 'THIS is how it's done'. I'm unbearable now"
+"ruins an order and has to stay calm about it" = "wrecked a whole table top. six hours of work. gone"
+"is snapped at by a customer" = "had a customer so rude I had to go stand by the wood pile"
+"watches a heron catch a fish" = "watched a heron catch a fish the size of my arm"
+"passes the spot where the old school crowd used to swim" = "walked past our swimming spot. it's all fenced off now, felt weird"
+"slips and sits down in the mud" = "sat down in mud. not on purpose. full sit"
+"wins the pub quiz on a pure guess" = "WON THE QUIZ on a complete guess. nobody can know"
+"hears an old school song on the jukebox" = "they played THAT song at the pub. you know the one. I nearly cried into my chips"
+"burns the toast and sets off the alarm" = "set the smoke alarm off with TOAST. the whole street knows"
+"finds an old school photo behind a drawer" = "found the school photo. your HAIR. I'm framing it"
+"sits at the window, feeling a bit alone" = "the house has felt a bit too quiet lately"
+
+# --- How she remembers things between the two of you.
+[memories]
+you_said = "you told me: {words}"
+ignored = "you never answered when I told you: {news}"
+brushed_off = "I told you this and you barely reacted: {news}"
+sorry = "you said sorry, and meant it"
+came_back = "you were gone for {days} days, and then you came back"
+
+# --- What life teaches her, once there is a pattern to notice.
+[lessons]
+answers_fast = "you nearly always answer within the hour"
+answers_same_day = "you answer the same day, just not right away"
+answers_slowly = "you take your time to answer, so I shouldn't read much into it"
+there_for_me = "when something matters, you're there"
+not_there = "you miss a lot of my big moments"
+sometimes_there = "sometimes you're there for the big things and sometimes you're not"
+few_words = "you don't say much by text"
+gets_my_jokes = "you get my jokes"
+says_sorry = "when you mess up, you say so"
+managed_after_all = "I gave up once, and then I did manage to {goal}"
+wanting_not_enough = "wanting to {goal} is not enough. I've stopped {times} times now"
+harder_than_it_looks = "it's harder than it looks to {goal}"
+good_at_making = "I'm actually good at making things"
+confidant = "{person} is who I tell things to here"

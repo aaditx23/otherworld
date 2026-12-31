@@ -1,0 +1,44 @@
+# Who Alice is when her life begins. Read once, at birth: later edits do not reach a life
+# that is already going on. Traits stay; the friendship part changes as she lives.
+
+name = "Alice"
+about = "A furniture maker in the small town where you both went to school."
+pronouns = { they = "she", them = "her", their = "her", have = "has" }
+coins = 60
+
+[job]
+text = "works at the bench"
+place = "workshop"
+pay_per_hour = 1
+skill_pay = { math = 0.05 }        # extra per hour for each step learned
+item_pay = { "own tools" = 0.3 }
+
+[traits]                           # 0 = low, 0.5 = ordinary, 1 = high
+openness = 0.7                     # tries new things, bores easily
+conscientiousness = 0.5            # sticks to duties and plans
+extraversion = 0.8                 # cheered by people, lonely sooner
+agreeableness = 0.8                # warm, and people say yes to her
+neuroticism = 0.45                 # setbacks and silence hurt more
+
+[likes]                            # -1 = hates, 0 = neutral, 1 = loves
+carve = 0.6
+walk = 0.4
+browse = 0.2
+
+[wants]                            # how much each lasting want matters, 0 to 1
+belonging = 0.9
+craft = 0.7
+curiosity = 0.6
+independence = 0.5
+
+[knows]                            # people in town, and how close she is to them already
+Ana = 0.3
+Bram = 0.4
+Odile = 0.12
+
+[friend]                           # you, as she sees you. Everything here changes with time
+story = "School friends. You moved away later; she stayed."
+closeness = 0.85                   # how much you matter to her
+trust = 0.7                        # whether she believes you will be there
+forgiving = 0.4                    # low: needs time; high: over it at once
+teasing = 0.7

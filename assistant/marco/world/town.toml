@@ -1,0 +1,536 @@
+# The world someone lives in. Everything here is content: change it freely, no code involved.
+# A life keeps its own copy, so edits only affect lives begun afterwards, except the
+# small moments: "./start refresh" brings those into a life that is already going on.
+# Hours use a 24-hour clock. Levels run from 0 (empty) to 1 (full).
+
+start_hour = 6
+work_days = [1, 2, 3, 4, 5]        # days 6 and 7 of each week are free
+rain_chance = 0.3
+rent = 8                           # coins, every seventh day
+illness = { chance = 0.2, days = 4 }   # chance in any four weeks
+
+
+[needs]                            # fade_hours: time from full to empty
+food    = { fade_hours = 14, weight = 1.3 }
+rest    = { fade_hours = 22, weight = 1.0 }
+company = { fade_hours = 44, weight = 0.8 }
+fun     = { fade_hours = 18, weight = 0.7 }
+
+[places]                           # x and y are minutes of walking
+home     = { x = 0,  y = 0,  hours = [0, 24] }
+workshop = { x = 6,  y = 2,  hours = [7, 18] }
+market   = { x = 5,  y = -3, hours = [7, 17] }
+pub      = { x = 8,  y = -2, hours = [11, 23] }
+river    = { x = -9, y = 5,  hours = [6, 20], outdoors = true }
+
+# Things everyone who lives here knows.
+[[common_knowledge]]
+about = "the town"
+topic = "evening classes"
+value = "there are none"
+
+# Background people: where they are, what they know, what they mention if asked.
+# The character does not know any of this until someone says it or they see it.
+# teaches: how many steps of a skill they could explain. agrees: chance of a yes.
+# away: chance of being gone for any given four weeks.
+# mentions: what they bring up when asked about that skill.
+[people.Ana]
+place = "market"
+hours = [8, 16]
+days = [1, 2, 3, 4, 5, 6]
+away = 0.08
+teaches = { math = 2 }             # does sums at the stall all day
+agrees = 0.6
+mentions = [
+    { skill = "math", about = "Odile", topic = "might teach math", value = "used to measure land for a living" },
+    { skill = "music", about = "Bram", topic = "might teach music", value = "plays the fiddle after closing time" },
+]
+
+[people.Bram]
+place = "pub"
+hours = [17, 23]
+days = [1, 2, 3, 4, 5, 6, 7]
+away = 0.08
+teaches = { music = 4 }
+agrees = 0.6
+mentions = [{ skill = "math", about = "Pell", topic = "sells", value = "brings books to the market every fourth week" }]
+
+[people.Odile]
+place = "river"
+hours = [9, 13]
+days = [6, 7]
+away = 0.2
+teaches = { math = 5 }
+agrees = 0.35                      # came here for peace and quiet
+
+[people.Pell]                      # a travelling trader, unknown until seen or mentioned
+place = "market"
+hours = [9, 15]
+days = [6]
+every = 28                         # comes on day 20, then every 28 days
+first = 20
+visitor = true
+sells = "math book"
+
+# Skills are learned in order. hours: study needed with a decent book.
+[skills.math]
+book = "math book"
+book_covers = 4
+steps = [
+    { name = "adding and subtracting",   hours = 12 },
+    { name = "multiplying and dividing", hours = 25 },
+    { name = "fractions",                hours = 35 },
+    { name = "areas and angles",         hours = 45 },
+    { name = "solving for an unknown",   hours = 60 },
+]
+
+[skills.music]
+alone = 0.7                        # practising alone works, once started
+steps = [
+    { name = "holding a tune",        hours = 15 },
+    { name = "a few simple songs",    hours = 25 },
+    { name = "playing for dancing",   hours = 35 },
+    { name = "playing with feeling",  hours = 45 },
+]
+
+# Lasting wants. A goal is one way of meeting them. How much each one matters
+# is part of the character. fade_days: time from fully satisfied to empty.
+[wants]
+independence = { fade_days = 400, text = "wants to stand on {their} own feet" }
+craft        = { fade_days = 250, text = "wants to make something worth keeping" }
+curiosity    = { fade_days = 250, text = "wants to understand more" }
+belonging    = { fade_days = 300, text = "wants to matter to someone" }
+
+# Goals the character might take up. None leads to another by name.
+# serves: which wants it would meet. hard: 0 to 1. days: a reasonable time to take.
+# needs: what must be true before it is thinkable.
+[goals.learn_math]
+kind = "learn"
+text = "learn math"
+what = "math"
+serves = { curiosity = 0.5, independence = 0.4 }
+hard = 0.6
+days = 240
+
+[goals.learn_music]
+kind = "learn"
+text = "learn to play the fiddle"
+what = "music"
+serves = { curiosity = 0.3, belonging = 0.4 }
+hard = 0.45
+days = 180
+
+[goals.chess_set]
+kind = "make"
+text = "carve a chess set"
+what = "the chess set"
+serves = { craft = 0.5 }
+hard = 0.25
+days = 50
+hours = 35
+materials = 15
+item = "chess set"
+
+[goals.chair]
+kind = "make"
+text = "build a good chair"
+what = "the chair"
+serves = { craft = 0.4, independence = 0.2 }
+needs = { skill = { math = 2 } }
+hard = 0.4
+days = 70
+hours = 50
+materials = 30
+item = "good chair"
+
+[goals.boat]
+kind = "make"
+text = "build a small boat"
+what = "the boat"
+place = "river"
+serves = { craft = 0.7, curiosity = 0.4 }
+needs = { skill = { math = 4 } }   # the hull has to be measured out
+hard = 0.7
+days = 160
+hours = 110
+materials = 80
+item = "boat"
+
+[goals.own_tools]
+kind = "save"
+text = "buy {their} own set of tools"
+what = "the tools"
+serves = { independence = 0.4, craft = 0.2 }
+hard = 0.3
+days = 90
+price = 250
+item = "own tools"
+
+[goals.stall]
+kind = "save"
+text = "buy a market stall"
+what = "the stall"
+serves = { independence = 0.8 }
+needs = { skill = { math = 2 }, item = "own tools" }
+hard = 0.7
+days = 200
+price = 700
+item = "stall"
+
+[goals.gift]                       # one for each good friend, and again some day
+kind = "make"
+text = "make a gift for {person}"
+what = "the gift for {person}"
+serves = { belonging = 0.4, craft = 0.2 }
+needs = { closeness = 0.4 }
+hard = 0.2
+days = 40
+hours = 18
+materials = 8
+again_after = 300
+closer = 0.15
+
+[goals.furniture]
+kind = "make"
+text = "make a piece of furniture to sell"
+what = "the furniture"
+serves = { craft = 0.4, independence = 0.3 }
+needs = { item = "own tools" }
+hard = 0.45
+days = 60
+hours = 45
+materials = 40
+earns = 130
+again_after = 200
+
+[goals.befriend]                   # becomes one possible goal for each person
+kind = "befriend"
+text = "get to know {person} properly"
+serves = { belonging = 0.5 }
+needs = { closeness = 0.1 }
+hard = 0.4
+days = 100
+closeness = 0.6
+
+# usual: hours when people normally do this. routine: never gets boring.
+# pointless_above: not worth doing while that need is fuller than this.
+[actions.sleep]
+text = "sleeps"
+place = "home"
+minutes = 480                      # the real length depends on tiredness and the hour
+gives = { rest = 1.0 }
+wake_hour = 6.5
+pointless_above = { rest = 0.8 }
+only = [[21.25, 24], [0, 5]]        # never possible outside these hours
+usual = [[21.5, 24], [0, 5]]
+routine = true
+
+[actions.nap]
+text = "takes a nap"
+place = "home"
+minutes = 75
+gives = { rest = 0.15 }
+pointless_above = { rest = 0.35 }
+only = [[9, 19]]
+
+[actions.eat_at_home]              # the dull meal that can never fail
+text = "makes something quick to eat"
+place = "home"
+minutes = 25
+gives = { food = 0.6 }
+pointless_above = { food = 0.7 }
+usual = [[6, 9], [12, 14], [18, 20]]
+routine = true
+
+[actions.eat_at_pub]
+text = "eats a proper meal"
+place = "pub"
+minutes = 50
+gives = { food = 0.75, company = 0.1, fun = 0.1 }
+pointless_above = { food = 0.7 }
+usual = [[12, 14], [18, 20]]
+cost = 3
+
+[actions.work]                     # what the work is, and where, comes from the character's [job]
+minutes = 120
+gives = {}
+shifts = [[8, 12], [13, 17]]        # everyone stops for lunch
+routine = true
+
+[actions.chat]                     # becomes one option for each person
+text = "chats with {person}"
+minutes = 45
+closer = 0.008                     # how much nearer it brings the two
+gives = { company = 0.35, fun = 0.1 }
+with_person = true
+
+[actions.walk]
+text = "walks along the water"
+place = "river"
+minutes = 60
+gives = { fun = 0.4 }
+
+[actions.carve]
+text = "carves something small"
+place = "home"
+minutes = 75
+gives = { fun = 0.35 }
+
+[actions.browse]
+text = "looks around the market"
+place = "market"
+minutes = 30
+gives = { fun = 0.2, company = 0.05 }
+
+[actions.read]
+text = "reads a borrowed book"
+place = "home"
+minutes = 60
+gives = { fun = 0.25 }
+
+[actions.tidy]
+text = "sweeps and tidies the room"
+place = "home"
+minutes = 30
+gives = { fun = 0.05 }
+
+# Actions with a "goal" only exist while the character has a goal they serve.
+[actions.ask]
+text = "looks for help with {what} from {person}"
+minutes = 20
+gives = { company = 0.1 }
+with_person = true
+goal = "ask"
+routine = true
+
+[actions.lesson]
+text = "has a {what} lesson with {person}"
+minutes = 60
+closer = 0.015
+gives = { company = 0.15 }
+with_person = true
+cost = 2
+goal = "lesson"
+routine = true
+
+[actions.buy_book]
+text = "buys a {what} book from {person}"
+minutes = 15
+gives = {}
+with_person = true
+cost = 40
+goal = "buy"
+routine = true
+
+[actions.study]
+text = "studies the {what} book"
+place = "home"
+minutes = 60
+gives = {}
+goal = "book"
+routine = true
+
+[actions.puzzle]
+text = "practises {what} alone"
+place = "home"
+minutes = 45
+gives = {}
+goal = "alone"
+routine = true
+
+[actions.materials]
+text = "buys wood for {what}"
+place = "market"
+minutes = 20
+gives = {}
+goal = "materials"
+routine = true
+
+[actions.make]
+text = "works on {what}"
+place = "home"                     # unless the goal says otherwise
+minutes = 75
+gives = { fun = 0.15 }
+goal = "make"
+routine = true
+
+[actions.earn]
+text = "does odd jobs around the market"
+place = "market"
+minutes = 90
+gives = { company = 0.05 }
+pay_per_hour = 1.5
+goal = "earn"
+routine = true
+
+[actions.pay]
+text = "pays for {what}"
+place = "market"
+minutes = 20
+gives = {}
+goal = "pay"
+routine = true
+
+[actions.help]
+text = "gives {person} a hand"
+minutes = 60
+gives = { company = 0.2 }
+with_person = true
+closer = 0.04
+goal = "help"
+routine = true
+
+# Actions that finished goals make possible.
+[actions.chess]
+text = "plays chess with {person}"
+minutes = 60
+gives = { company = 0.3, fun = 0.3 }
+with_person = true
+closer = 0.015
+needs_item = "chess set"
+
+[actions.rest_in_chair]
+text = "rests in the good chair"
+place = "home"
+minutes = 30
+gives = { fun = 0.12, rest = 0.05 }
+needs_item = "good chair"
+
+[actions.call]                     # other friends, when going out is not possible
+text = "phones {person}"
+place = "home"
+minutes = 25
+gives = { company = 0.2 }
+with_person = true
+by_phone = true
+closer = 0.004
+
+[actions.row]
+text = "rows out on the water"
+place = "river"
+minutes = 75
+gives = { fun = 0.5 }
+needs_item = "boat"
+
+[actions.play]
+text = "plays the fiddle at the pub"
+place = "pub"
+minutes = 60
+gives = { fun = 0.35, company = 0.3 }
+needs_skill = { music = 2 }
+
+[actions.sell]
+text = "sells carvings from the stall"
+place = "market"
+minutes = 120
+gives = { company = 0.2, fun = 0.1 }
+days = [6]
+pay_per_hour = 2.5
+needs_item = "stall"
+
+[actions.sit]                      # always possible, rarely the best
+text = "sits quietly"
+place = "home"
+minutes = 30
+gives = { fun = 0.03 }
+
+# Small things that happen while out and about. How someone tells a friend about one
+# is part of their character: see [moments] in character/voice.toml. Moments they have
+# no words for still happen, but are not worth telling. weight: how much it matters.
+# hours: when it can happen, if not at any time.
+[[moments]]
+place = "market"
+text = "sees a dog run off with a whole baguette"
+weight = 0.3
+
+[[moments]]
+place = "market"
+text = "gets a free bag of plums from a stallholder"
+weight = 0.25
+
+[[moments]]
+place = "market"
+text = "waves at a stranger, thinking it was someone else"
+weight = 0.3
+
+[[moments]]
+place = "workshop"
+text = "glues a sleeve to a chair leg"
+weight = 0.35
+
+[[moments]]
+place = "workshop"
+text = "is praised by the boss for a perfect joint"
+weight = 0.45
+
+[[moments]]
+place = "workshop"
+text = "ruins an order and has to stay calm about it"
+weight = 0.5
+good = false
+
+[[moments]]
+place = "workshop"
+text = "is snapped at by a customer"
+weight = 0.4
+good = false
+
+[[moments]]
+place = "river"
+text = "watches a heron catch a fish"
+weight = 0.25
+
+[[moments]]
+place = "river"
+text = "passes the spot where the old school crowd used to swim"
+weight = 0.4
+good = false
+
+[[moments]]
+place = "river"
+text = "slips and sits down in the mud"
+weight = 0.3
+
+[[moments]]
+place = "river"
+text = "lands the biggest fish of the season"
+weight = 0.45
+
+[[moments]]
+place = "river"
+text = "finds the nets cut"
+weight = 0.5
+good = false
+
+[[moments]]
+place = "market"
+text = "is overcharged for rope"
+weight = 0.35
+good = false
+
+[[moments]]
+place = "pub"
+text = "wins the pub quiz on a pure guess"
+weight = 0.45
+
+[[moments]]
+place = "pub"
+text = "hears an old school song on the jukebox"
+weight = 0.4
+
+[[moments]]
+place = "home"
+text = "burns the toast and sets off the alarm"
+weight = 0.3
+
+[[moments]]
+place = "home"
+text = "finds an old school photo behind a drawer"
+weight = 0.45
+
+[[moments]]
+place = "home"
+hours = [[20, 24]]
+text = "sits at the window, feeling a bit alone"
+weight = 0.45
+good = false

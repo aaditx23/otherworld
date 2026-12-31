@@ -1,0 +1,26 @@
+# What a pretend version of you says, when trying a life out ("./start new --pretend-you busy").
+# Never used in a life where you do the talking.
+
+first = ["oi. what are you up to", "saw a goose. thought of you", "how's my favourite person"]      # starting a chat
+
+[answers]
+warm = ["haha amazing, tell me everything!", "NO WAY. love that", "you're such an idiot, I miss you", "that made my day"]
+flat = ["nice", "ok", "cool"]
+sorry = ["sorry, crazy few days. I should have answered", "I'm so sorry I missed this"]
+hard_time = ["sorry I vanished. my dad has been in hospital"]
+
+[[plans]]
+words = "I've got a job interview coming up, bit scared"
+plan = "the interview"
+
+[[plans]]
+words = "driving test soon, pray for me"
+plan = "the driving test"
+
+[[plans]]
+words = "finally seeing the dentist this week. hate it"
+plan = "the dentist"
+
+[[plans]]
+words = "I'm cooking for ten people on the weekend"
+plan = "the big dinner"

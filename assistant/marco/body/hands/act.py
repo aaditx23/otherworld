@@ -1,0 +1,92 @@
+"""Doing things: starting an action, and what it changes when it ends."""
+
+import json
+
+from body.brain import mind as minds
+from body.brain.choose import pick
+from body.brain.day_to_day import score_all
+from body.brain.sleep import tidy_the_day
+from body.diary.record import add_event, pack
+from body.hands import work
+from body.heart import friendship
+from body.outside.clock import DAY, day_of
+from body.outside.town import is_raining
+from body.senses import noticing, phone
+from body.vitals import needs
+from body.vitals.illness import fall_ill, is_ill
+from body.voice.speak import tell_someone_else
+
+
+def recent_actions(db, now):
+    """When each option was started over the last week, oldest first."""
+    recent = {}
+    for row in db.execute(
+        "SELECT minute, data FROM event WHERE person_id = 1 AND kind = 'start' AND minute > ? ORDER BY id",
+        (now - 7 * DAY,),
+    ):
+        recent.setdefault(json.loads(row["data"])["option"], []).append(row["minute"])
+    return recent
+
+
+def hourly_pay(action, mind):
+    """Skills and tools make some work worth more."""
+    extra = sum(more * mind["skills"].get(skill, 0) for skill, more in action.get("skill_pay", {}).items())
+    extra += sum(more for item, more in action.get("item_pay", {}).items() if item in mind["owns"])
+    return action.get("pay_per_hour", 0) + extra
+
+
+def start_action(db, seed, world, profile, state):
+    now = state["minute"]
+    mind = minds.load(db, world, now)
+    us = friendship.load(db, seed, now)
+    mind["mood"] = us["mood"] if us else 0
+    fall_ill(db, seed, world, now)
+    options = score_all(seed, world, profile, state, recent_actions(db, now), mind)
+    chosen = pick(seed, now, options)
+    name, _, person = chosen["option"].partition(":")
+    action = world["actions"][name]
+    if "goal" in action:
+        action = work.equip(world, mind, action)
+    situation = {"needs": state["needs"], "place": state["place"], "coins": state["coins"],
+                 "rain": is_raining(seed, day_of(now), world), "ill": is_ill(seed, world, day_of(now))}
+    decision_id = db.execute(
+        "INSERT INTO decision (person_id, minute, situation, options, chosen) VALUES (1, ?, ?, ?, ?)",
+        (now, json.dumps(situation), pack(options), chosen["option"]),
+    ).lastrowid
+
+    text = action["text"].format(person=person, what=action.get("what"))
+    if person and "{person}" not in action["text"]:
+        text += f" {person}"                    # worlds made before texts had gaps to fill
+    if chosen["walk"]:
+        text = f"goes to the {chosen['place']} and {text}" if chosen["place"] != "home" else f"goes home and {text}"
+    event_id = add_event(db, now, "start", text, {"option": chosen["option"], "place": chosen["place"]}, decision_id)
+    state["doing"] = {
+        "option": chosen["option"], "text": text, "gives": chosen["gives"],
+        "minutes": chosen["minutes"], "until": now + chosen["walk"] + chosen["minutes"],
+        "cost": action.get("cost", 0), "event_id": event_id,
+        "pay": round(hourly_pay(action, mind) * chosen["minutes"] / 60),
+    }
+    state["place"] = chosen["place"]
+
+
+def finish_action(db, seed, world, profile, state):
+    doing, before = state["doing"], state["needs"]
+    now = doing["until"]
+    low = needs.fade(before, now - state["minute"], world, profile["traits"],
+                     restoring=doing["gives"], asleep=doing["option"] == "sleep")
+    state["needs"] = needs.add(low, doing["gives"])
+    state["coins"] += doing["pay"] - doing["cost"]
+    if phone.next_moment(db) is not None:
+        noticing.small_moment(db, seed, world, now, state["place"], doing["event_id"])
+    data = {"option": doing["option"], "from": state["minute"], "before": before, "low": low,
+            "after": state["needs"], "coins": state["coins"]}
+    name, _, person = doing["option"].partition(":")
+    result = work.after_action(db, seed, world, profile, state, world["actions"][name], name, person)
+    if result:
+        data["result"] = result
+    add_event(db, now, "finish", doing["text"], data, cause_id=doing["event_id"])
+    if person and phone.next_moment(db) is not None:
+        tell_someone_else(db, now, person, doing["event_id"])
+    if name == "sleep" and phone.next_moment(db) is not None:
+        tidy_the_day(db, world, now)
+    state["minute"], state["doing"] = now, None

@@ -1,0 +1,94 @@
+# How Marco puts things. The body decides when, why and in what mood; this file only
+# supplies wording. A stand-in for the language model that will write these later.
+# Change it at any time, then run "./start refresh".
+# {gaps} are filled with things that really happened.
+
+# --- What he texts. {news}: something from his life. {other}: who he told instead.
+[texts]
+share_big = ["Sit down. {news}.", "You'll want to hear this. {news}."]
+share_good = ["{news}.", "Well. {news}.", "Not that you asked. {news}."]
+share_bad = ["{news}. Typical.", "Bad day. {news}.", "{news}. Don't make a fuss about it."]
+share_guarded = ["{news}. That's all.", "For your information. {news}."]
+catch_up = ["You missed a few things. {news}.", "While you were off somewhere: {news}."]
+share_also = ["Another thing. {news}.", "And. {news}."]
+
+follow_up = ["That was worth an answer.", "Phone broken, is it?"]
+follow_up_small = ["Nothing to say. Fine.", "Hm."]
+follow_up_sad = ["Never mind. Forget I said it.", "It's nothing. Carry on."]
+follow_up_told = ["Told {other}. {other} listened.", "{other} had something to say about it, at least."]
+miss = ["Quiet out here.", "Boat's got an empty seat. Just saying.", "Haven't heard from you. Not that I'm counting."]
+miss_guarded = ["Still alive here.", "Suppose you're busy."]
+tease = ["Saw a heron with better balance than you ever had.", "Found your old knot. Still wrong.", "You still afraid of eels?"]
+worry = ["Eat something hot.", "Things pass. Most of them.", "Door's open. Kettle's on."]
+worry_silent = ["Not like you. Say something.", "One word will do. So I know."]
+
+remember = ["Was thinking. {news}.", "Came back to me today. {news}."]
+remember_missed = ["You never did say anything about this. {news}.", "You weren't about for this one. {news}."]
+remember_date = ["{ago} now. {news}.", "{ago} ago today. {news}."]
+plan = ["Well? How was {plan}.", "{plan}. Go on, then."]
+recall = ["Reminds me. {news}.", "Hm. {news}."]
+
+answer_warm = ["Hm. Good.", "You talk a lot.", "Fair enough.", "That's not the worst thing you've said."]
+answer_plan = ["{plan}. Right. Keep your back straight and don't mumble.", "{plan}. You'll manage. You managed the boat. Barely."]
+answer_gentle = ["No hurry.", "I'm here. Not going anywhere."]
+answer_thaw = ["Hm. Go on.", "I'm still annoyed. But go on."]
+answer_flat = ["Right.", "Hm.", "Don't wear yourself out."]
+answer_sorry_quick = ["Fine. It's done.", "Forget it."]
+answer_sorry_slow = ["Heard you. Give it time.", "Words are easy. We'll see."]
+answer_hard_time = ["Ah. That's hard. Come by if you want. No talking needed.", "I'm sorry. Truly."]
+answer_good_news = ["Good. You earned it.", "Well now. Look at you."]
+answer_glad = ["So you're not dead.", "There you are."]
+answer_guarded = ["Oh. You.", "Been a while."]
+bye = ["Nets to see to.", "Enough. Bye.", "Tide won't wait."]
+
+[ago]
+month = "A month"
+year = "A year"
+
+# --- How he tells what happens to him. {goal}: such as "build a small boat".
+[news]
+decided = "I'm going to {goal}"
+finished = "I said I'd {goal}. I did"
+gave_up = "I'm done trying to {goal}. Don't ask"
+on_hold = "I've stopped trying to {goal}. For now"
+teacher = "{person} is teaching me {what}. At my age"
+learned = "I can do {step} now. Took long enough"
+ill = "I'm ill. It'll pass"
+
+# --- How he tells the small moments of world/town.toml. Left: what happened there.
+# Moments that are not here still happen, but he sees no reason to mention them.
+[moments]
+"sees a dog run off with a whole baguette" = "A dog stole a baguette at the market. Best thing I've seen there in years"
+"is overcharged for rope" = "They want double for rope now. Double"
+"watches a heron catch a fish" = "Heron took a pike right in front of me. Didn't even look sorry"
+"slips and sits down in the mud" = "Slipped on the bank. If anyone asks, I meant to"
+"lands the biggest fish of the season" = "Biggest fish of the season. Put it back. It had earned it"
+"finds the nets cut" = "Someone cut my nets"
+"wins the pub quiz on a pure guess" = "Won the quiz. They were all wrong and I was right"
+"burns the toast and sets off the alarm" = "That smoke alarm hates me"
+"sits at the window, feeling a bit alone" = "House is quiet. Quieter than it was"
+
+# --- How he remembers things between the two of you.
+[memories]
+you_said = "you told me: {words}"
+ignored = "I told you this and heard nothing back: {news}"
+brushed_off = "I told you this and you hardly noticed: {news}"
+sorry = "you said sorry, and I think you meant it"
+came_back = "you went quiet for {days} days, then turned up again"
+
+# --- What life teaches him, once there is a pattern to notice.
+[lessons]
+answers_fast = "you answer quickly. Too quickly, if you ask me"
+answers_same_day = "you answer before the day is out"
+answers_slowly = "you answer when you answer"
+there_for_me = "you turn up when it counts"
+not_there = "I shouldn't expect you when it counts"
+sometimes_there = "you turn up when it counts, some of the time"
+few_words = "you don't waste words. Good"
+gets_my_jokes = "you know when I'm joking. Most don't"
+says_sorry = "you own up when you're wrong"
+managed_after_all = "I gave up once, and still managed to {goal}"
+wanting_not_enough = "I've tried to {goal} and stopped {times} times. That says enough"
+harder_than_it_looks = "I'm too old to {goal}, or too stubborn"
+good_at_making = "my hands still know what they're doing"
+confidant = "{person} hears about it first"

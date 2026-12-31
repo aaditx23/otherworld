@@ -1,0 +1,45 @@
+# Who Marco is when his life begins. Read once, at birth: later edits do not reach a life
+# that is already going on. Traits stay; the friendship part changes as he lives.
+# He is an example: a very different person in the same kind of body. Rewrite him freely.
+
+name = "Marco"
+about = "An old fisherman who has worked the same stretch of water for forty years."
+pronouns = { they = "he", them = "him", their = "his", have = "has" }
+coins = 25
+
+[job]
+text = "tends the nets and lines"
+place = "river"
+shifts = [[6, 11], [12, 16]]       # up before everyone
+pay_per_hour = 1.1
+
+[traits]                           # 0 = low, 0.5 = ordinary, 1 = high
+openness = 0.2                     # likes things the way they are
+conscientiousness = 0.9            # the nets do not mend themselves
+extraversion = 0.15                # people are tiring
+agreeableness = 0.25               # says what he thinks
+neuroticism = 0.3                  # not much rattles him
+
+[likes]                            # -1 = hates, 0 = neutral, 1 = loves
+walk = 0.7
+carve = 0.4
+browse = -0.6
+chat = -0.2
+
+[wants]                            # how much each lasting want matters, 0 to 1
+independence = 1.0
+craft = 0.8
+belonging = 0.3
+curiosity = 0.2
+
+[knows]                            # people in town, and how close he is to them already
+Bram = 0.45
+Odile = 0.3
+Ana = 0.1
+
+[friend]                           # you, as he sees you. Everything here changes with time
+story = "You worked a summer on his boat when you were young. You were useless, and he never told you he liked having you there."
+closeness = 0.5                    # how much you matter to him
+trust = 0.45                       # whether he believes you will be there
+forgiving = 0.2                    # low: needs time; high: over it at once
+teasing = 0.35
