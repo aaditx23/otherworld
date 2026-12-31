@@ -1,7 +1,7 @@
 # Research: summary and index
 
-Gathered 1 January 2027, to finish the desk research asked for in [BRIEF.md](../BRIEF.md)
-(milestone 1) and continue [HANDOFF.md](../HANDOFF.md).
+Gathered 1 January 2027, before any code was written. "Brief" and "handoff" in these files mean
+the first versions; the current ones are [BRIEF.md](../BRIEF.md) and [HANDOFF.md](../HANDOFF.md).
 
 | File | Covers |
 |---|---|
@@ -39,7 +39,7 @@ proven. No model has been downloaded or run on this PC yet.
 7. **Replies from a notification will work.** This PC's Plasma 6.8.4 reports support for typing
    a reply directly into a notification.
 
-## Corrections to the handoff
+## Corrections to the first handoff
 
 | Handoff said | Now known |
 |---|---|
@@ -55,4 +55,4 @@ proven. No model has been downloaded or run on this PC yet.
 - Whether a known slowdown on related AMD cards affects this one
 - Whether our scoring rules make two personalities live clearly different lives
 
-The first three need a model. The last one does not, so **engine work can start now**.
+The first three need a model. The last one has been answered since: they do. See [PROGRESS.md](../PROGRESS.md).
