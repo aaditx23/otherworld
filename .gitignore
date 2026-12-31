@@ -1,4 +1,6 @@
-# Everything someone has lived, including your private chats with them. Back these up yourself.
-life/
+# Lives are included. These only exist while someone is running.
+*.db.lock
+*.db-wal
+*.db-shm
 
 __pycache__/
