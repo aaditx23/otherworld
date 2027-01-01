@@ -22,8 +22,12 @@ New lives also have a body they can see in the mirror, and clothes they choose, 
 She picks her lines from a list and cannot understand free text yet.
 New people are made by talking, with `assistant/create`. That is the first part that uses a language model; see [the maker](#the-maker).
 
-**Next step:** [two people in one town](#next-two-people-in-one-town). The owner asked for it and then put the body first. The mind and the
-body are built. After that comes [a real voice](#after-that-a-real-voice).
+**Next steps, in this order:**
+
+1. **Make [the maker](#the-maker) faster**, by not asking for what is not worth saying, and then make one whole person with the real model.
+2. [The engine as an agent](#the-engine-as-an-agent): start it, and talk to it.
+3. [Two people in one town](#two-people-in-one-town). The owner asked for it, and then put the body first. The mind and the body are built.
+4. [A real voice](#after-that-a-real-voice).
 
 ## Working on two computers
 
@@ -37,6 +41,8 @@ git clone https://github.com/aaditx23/otherworld.git
   both with Python 3.14. macOS should work.
 - On Windows, type the same commands in PowerShell: `./start` finds `start.cmd` there. Run the tests from Git Bash.
 - Git needs a name and email on each computer, and a GitHub login (`gh auth login`).
+  The repository belongs to `aaditx23`. If another GitHub account is signed in, pushing fails with error 403. Then run
+  `git config credential.https://github.com.username aaditx23` in this folder and push again, to sign in with the right one.
 
 Every time:
 
@@ -79,7 +85,8 @@ For experiments, never use her real life. Start a trial with `--save` and `--pre
 | Modular | Everyone shares a base, and a character file holds only what is different |
 | Time | The engine's own fast time for now. Real time comes much later |
 | Texting | Stays inside the engine for now. Real texting comes much later |
-| Language model | llama.cpp with Vulkan, one shared `llama-server`, on the home desktop. Only the maker can use it so far |
+| Language model | On the owner's own computers. LM Studio on the laptop now, and llama.cpp with Vulkan planned for the home desktop. Only the maker uses it so far |
+| The engine is an agent, the people are not | The engine gets a job and tools. The people never know it exists |
 | Making people | The model asks and writes, the engine turns words into numbers and checks. Nothing goes to an outside model unless the owner picks it |
 | Lives in git | Included, by the owner's choice. The repository is public |
 
@@ -169,7 +176,7 @@ Agreed for now: someone who already lives can only get a new voice, and everythi
 shown "behind the curtain" only when asked for. **Still open:** whether time stands still while the owner is away. Begin with looking, going to someone and
 coming back.
 
-## Next: two people in one town
+## Two people in one town
 
 Asked for by the owner, talked through, not started. The goal is to see whether two people who meet can come to feel closeness, love,
 desire and pleasure, without anyone writing that it should happen.

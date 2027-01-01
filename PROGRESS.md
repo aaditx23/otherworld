@@ -8,7 +8,7 @@ Last updated: 1 January 2027
 tried in parts with a real 9B model on the laptop, which changed how it asks, but no whole person has been made with it yet. The mind is built. People have many feelings, take the same thing in different ways, and one feeling sometimes leads to
 another. Everyone has good and bad sides in different amounts. What they show
 is not always what they feel. They now have a body from head to toe that they see in the mirror, and clothes they choose themselves.
-Next: finish one whole person with the model, then the engine as something you can talk to, and Alice and Marco in one town.
+Next: make the maker faster and finish one whole person with it, then the engine as something you can talk to, then Alice and Marco in one town.
 
 ## Done
 
@@ -72,7 +72,7 @@ Next: finish one whole person with the model, then the engine as something you c
 
 ## Left
 
-**0. The maker**
+**0. The maker** (next)
 - [ ] Make one whole person with the real model. The steps were tried one by one, and the run was stopped because it takes about 40 minutes on the laptop
 - [ ] Make it faster: about 70% of what it writes about looks is form, such as "does not mind" for 25 body parts. Only ask for what is worth saying
 - [ ] Try the model on the home desktop: whether it fits on the graphics card, and how fast it is
@@ -90,7 +90,7 @@ Next: finish one whole person with the model, then the engine as something you c
 - [ ] Then wants of her own: the model invents goals that nobody wrote, such as learning guitar, and the engine makes her earn them
       ([plan](HANDOFF.md#then-wants-of-her-own))
 
-**2. More of a person** (next)
+**2. More of a person**
 - [x] Talk through how feelings work: many of them, mixing and stirring, and it depends
 - [x] A body they are aware of, and how they look
 - [ ] Opinions that do something. They are written down in `who.toml`, but only the language model will use them
@@ -99,7 +99,7 @@ Next: finish one whole person with the model, then the engine as something you c
 
 **3. A bigger world**
 - [ ] Alice and Marco in one shared town, where they can meet, to see whether closeness, love and desire can grow
-      ([plan](HANDOFF.md#next-two-people-in-one-town)) (next)
+      ([plan](HANDOFF.md#two-people-in-one-town))
 - [ ] More goals and small moments, so later years do not repeat
 - [ ] People in town with lives of their own
 

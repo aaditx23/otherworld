@@ -66,7 +66,9 @@ What is done and what is left is tracked in [PROGRESS.md](PROGRESS.md). In order
 2. **A real voice.** A local language model lets her understand what I write and answer in her own words.
 3. **More of a person.** Values, fears, a past, a nature that slowly changes, feelings that mix and depend,
    good and bad sides in everyone, and showing or hiding what is felt are done, and so is
-   a body she is aware of, with clothes she chooses. Next is two people in one town who can meet. This comes before the voice.
+   a body she is aware of, with clothes she chooses. Next is an engine I can talk to: an agent that shows me what people are doing,
+   takes me to them, and helps me make them. The people themselves are never agents. Then two people in one town who can meet.
+   Both come before the voice.
 4. **A bigger world.** More that can happen, and people around her with lives of their own.
 5. **Letting her loose.** Real time instead of fast engine time, then real texting.
 
