@@ -30,7 +30,7 @@ def new(args):
 
 def clone(args):
     """Copy the whole person except their life."""
-    target = Path(args.name).expanduser() if "/" in args.name else ROOT.parent / args.name
+    target = Path(args.name).expanduser() if Path(args.name).name != args.name else ROOT.parent / args.name
     if target.exists():
         raise FileExistsError(f"{target} already exists")
     shutil.copytree(ROOT, target, ignore=lambda folder, names: {
@@ -183,6 +183,8 @@ def report(args):
 
 
 def main():
+    for out in (sys.stdout, sys.stderr):
+        out.reconfigure(encoding="utf-8")       # Windows may pick one without emoji
     parser = argparse.ArgumentParser(prog="./start", description=f"{read_character()['name']}: a person in a folder.")
     parser.add_argument("--save", default=str(LIFE), help="use another life file, for trials")
     commands = parser.add_subparsers(required=True)

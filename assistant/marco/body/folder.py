@@ -13,7 +13,7 @@ LIFE = ROOT / "life/life.db"
 
 
 def read_toml(path):
-    return tomllib.loads((ROOT / path).read_text())
+    return tomllib.loads((ROOT / path).read_text(encoding="utf-8"))
 
 
 def read_character():

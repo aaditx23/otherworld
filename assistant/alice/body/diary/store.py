@@ -1,7 +1,7 @@
 """One SQLite file per life. Each step is saved completely or not at all."""
 
-import fcntl
 import json
+import os
 import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
@@ -11,6 +11,11 @@ from body.diary.tables import FRIEND_SCHEMA, GOAL_SCHEMA, MEMORY_SCHEMA, SCHEMA,
 from body.doctor.birth_check import problems
 from body.folder import read_world
 from body.heart import friendship
+
+if os.name == "nt":
+    import msvcrt
+else:
+    import fcntl
 
 
 def run_all(db, script):
@@ -99,9 +104,13 @@ def open_world(path):
 @contextmanager
 def only_runner(path):
     """Stop two programs from living the same life. Released even if killed."""
-    with open(f"{path}.lock", "w") as lock:
+    with open(f"{path}.lock", "a") as lock:
         try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
+            if os.name == "nt":
+                lock.seek(0)        # Windows locks bytes, not files: always the first one
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except (BlockingIOError, PermissionError):
             raise RuntimeError("this life is already running somewhere else") from None
         yield

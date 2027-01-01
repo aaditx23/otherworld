@@ -30,6 +30,7 @@ Last updated: 1 January 2027
 - [x] Marco, a very different person in the same body, as proof
 - [x] 32 tests
 - [x] On GitHub, lives included
+- [x] Runs on Windows as well as Linux
 - [x] Docs good enough to continue on any computer: brief, handoff, working rules, this file
 
 ## Left

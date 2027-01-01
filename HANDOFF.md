@@ -29,8 +29,9 @@ Set up a computer once:
 git clone https://github.com/aaditx23/otherworld.git
 ```
 
-- It needs **Python 3.12 or later** and nothing else. It has only been run on Linux with Python 3.14.
-  macOS should work. Windows needs WSL, because the engine uses a file lock that Windows lacks.
+- It needs **Python 3.12 or later** and nothing else. It has been run on Linux and on Windows 11,
+  both with Python 3.14. macOS should work.
+- On Windows, type the same commands in PowerShell: `./start` finds `start.cmd` there. Run the tests from Git Bash.
 - Git needs a name and email on each computer, and a GitHub login (`gh auth login`).
 
 Every time:
@@ -85,7 +86,7 @@ These were expensive to get right. Tests guard most of them.
 
 ## How to change things safely
 
-- `sh assistant/run_tests.sh` runs all 32 tests in about 30 seconds.
+- `sh assistant/run_tests.sh` runs all 32 tests: about 30 seconds on the desktop, two and a half minutes on the laptop.
 - **When the behaviour should stay the same**, live several lives with the old and the new code, using different
   seeds and pretend friends, and compare every table row by row. The move to the body structure was checked this way.
 - **When the behaviour should change**, live a few trial years and read what happens. Numbers alone miss oddities.
@@ -108,10 +109,12 @@ Expected trouble with small models: misreading, inventing events, agreeing too m
 A model makes the "same seed, same life" rule harder. Save what the model said and how it read a message as part of
 the life, so nothing has to be generated twice.
 
-## Home desktop
+## The two computers
 
-Ryzen 5 5600, RX 5500 XT with 8 GB, 16 GB of memory, CachyOS, KDE on Wayland. About 6.5 GiB of video memory is free with the
-desktop running. The office laptop's hardware has not been recorded yet.
+**Home desktop:** Ryzen 5 5600, RX 5500 XT with 8 GB, 16 GB of memory, CachyOS, KDE on Wayland. About 6.5 GiB of video memory is free with the
+desktop running.
+
+**Office laptop:** Ryzen 5 7535U with built-in Radeon graphics, 31 GB of memory, Windows 11, no WSL.
 
 ## Known limits
 
@@ -119,4 +122,7 @@ desktop running. The office laptop's hardware has not been recorded yet.
 - Long chats repeat, and after a year or two so do her goals and small moments.
 - She never forgets a plan, replies late or has to apologise.
 - Lessons come from fixed patterns. She keeps what you tell her but does not understand it.
+- Nobody has checked that the same seed gives the same life on Linux and on Windows. Rounding could differ slightly.
+  Going on with a life on the other computer is fine either way, because what was lived is saved.
+- `run_tests.sh marco` fails two tests, on both old and new code, because they expect Alice's goals and small moments.
 - Changing the wording of a lesson in `voice.toml` makes her "learn" it again in the new words.

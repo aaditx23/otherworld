@@ -9,7 +9,7 @@ Alice is the first. She has work, goals, moods, memories and a best friend: you.
 ./assistant/alice/start run --days 1
 ```
 
-Needs Python 3.12 or later, on Linux or macOS. Nothing to install.
+Needs Python 3.12 or later, on Linux, Windows or macOS. Nothing to install.
 
 | Read | For |
 |---|---|

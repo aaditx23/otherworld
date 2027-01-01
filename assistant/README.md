@@ -11,19 +11,20 @@ alice/
   character/   who.toml: who they are at birth.  voice.toml: how they put things
   world/       town.toml: where they live, who else is there, what can be done
   life/        life.db: everything they have lived. Theirs alone
-  start        the command that runs them
+  start        the command that runs them (start.cmd is the same, for Windows)
 ```
 
 | Folder | What |
 |---|---|
 | `alice/` | Your best friend |
 | `marco/` | An example of someone very different, a grumpy old fisherman. His life has not begun |
-| `tests/` | `sh run_tests.sh` runs them all, in about 30 seconds |
+| `tests/` | `sh run_tests.sh` runs them all, in 30 seconds to a few minutes. On Windows, use Git Bash |
 
 ## Spend time with someone
 
 Go into their folder, or use the full path to their `start`. When you are not running them, their time stands still.
 Use single quotes around messages: inside double quotes, the terminal replaces `!!` with your last command.
+In PowerShell, avoid double quotes inside a message, and write a single word containing `<`, `>` or `&` as `'"<3"'`.
 
 | Command | Does |
 |---|---|

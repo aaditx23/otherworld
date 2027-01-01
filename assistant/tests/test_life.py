@@ -4,7 +4,6 @@ import copy
 import hashlib
 import json
 import random
-import signal
 import subprocess
 import sys
 import tempfile
@@ -85,7 +84,7 @@ class LifeTest(unittest.TestCase):
         for _ in range(200):
             process = subprocess.Popen([sys.executable, "-c", script], cwd=PERSON)
             time.sleep(chance.uniform(0.08, 0.3))
-            process.send_signal(signal.SIGKILL)
+            process.kill()
             if process.wait() == 0:
                 break
             db = store.open_world(path)

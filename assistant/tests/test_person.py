@@ -2,6 +2,7 @@
 
 import copy
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -30,17 +31,17 @@ class PersonTest(unittest.TestCase):
         return copied
 
     def start(self, person, *args):
-        return subprocess.run([person / "start", *args], capture_output=True, text=True)
+        return subprocess.run([person / ("start.cmd" if os.name == "nt" else "start"), *args], capture_output=True, encoding="utf-8")
 
     def test_the_body_holds_nobody(self):
         """No name from any character or world, and no he or she."""
         names = set()
         for person in PERSON.parent.glob("*/character/who.toml"):
-            names |= {tomllib.loads(person.read_text())["name"], *tomllib.loads((person.parent.parent / "world/town.toml").read_text())["people"]}
+            names |= {tomllib.loads(person.read_text(encoding="utf-8"))["name"], *tomllib.loads((person.parent.parent / "world/town.toml").read_text(encoding="utf-8"))["people"]}
         personal = re.compile(r"\b(she|her|hers|he|him|his|" + "|".join(map(re.escape, sorted(names))) + r")\b", re.I)
         allowed = ("COMMON", "what when who did", "WHERE sender = 'her'")     # everyday words to skip, and reading older lives
         for file in sorted((PERSON / "body").rglob("*.py")):
-            for number, line in enumerate(file.read_text().splitlines(), 1):
+            for number, line in enumerate(file.read_text(encoding="utf-8").splitlines(), 1):
                 if not any(a in line for a in allowed):
                     self.assertIsNone(personal.search(line), f"{file}:{number}: {line}")
 
@@ -56,8 +57,8 @@ class PersonTest(unittest.TestCase):
                 if "__pycache__" not in str(file):
                     self.assertEqual(file.read_bytes(), (twin / file.relative_to(original)).read_bytes())
         self.assertIn("no life", self.start(twin, "status").stderr)
-        who = (twin / "character/who.toml").read_text()
-        (twin / "character/who.toml").write_text(re.sub(r'(?m)^name = .*$', 'name = "Robin"', who))
+        who = (twin / "character/who.toml").read_text(encoding="utf-8")
+        (twin / "character/who.toml").write_text(re.sub(r'(?m)^name = .*$', 'name = "Robin"', who), encoding="utf-8")
         self.assertIn("Robin", self.start(twin, "new").stdout)
         self.assertIn("Day 3", self.start(twin, "run", "--days", "2", "--no-pause").stdout)
         self.assertIn("Robin", self.start(twin, "status").stdout)
