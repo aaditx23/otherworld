@@ -6,11 +6,15 @@
 use = "server"
 
 [server]
-url = "http://127.0.0.1:8080/v1"     # llama-server. Ollama: http://127.0.0.1:11434/v1
-model = ""                           # llama-server does not need it. Ollama does
+url = "http://127.0.0.1:1234/v1"     # LM Studio. llama-server: http://127.0.0.1:8080/v1, Ollama: http://127.0.0.1:11434/v1
+model = "qwen3.5-9b-rp-uncensored"   # the name the program gives it. llama-server does not need one
 key_from = ""                        # the environment variable with a key, if the server wants one
 timeout = 900                        # seconds. Small computers need time
-extra = { temperature = 0.8 }        # anything else to send along
+
+[server.extra]                       # anything else to send along
+temperature = 0.8
+reasoning_effort = "none"            # no thinking out loud first: that takes minutes, and small models get stuck in it
+chat_template_kwargs = { enable_thinking = false }     # the same, for llama-server
 
 [claude]
 model = "sonnet"

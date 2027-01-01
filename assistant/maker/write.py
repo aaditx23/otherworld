@@ -5,7 +5,7 @@ import re
 import shutil
 import tomllib
 
-from maker.sheets import ANOTHER, CHUNKS, CONFESS, LEVELS, LIKING, LINES, STRENGTH, TOLD, WEIGHT, slug
+from maker.sheets import ANOTHER, CHUNKS, CONFESS, LEVELS, LIKING, LINES, STRENGTH, TOLD, WEIGHT, slug, whole_heart
 from maker.town import CLOTHES, HAPPENINGS, HEART, HOME, MODEL, PARTS, SAD, TOWN, WORKPLACE, problems
 
 MARK = {"said": "you said this", "follows": "follows from what you said", "made up": "made up"}
@@ -43,7 +43,7 @@ def table(heading, things, notes=None, many=False):
 
 
 def who_file(made):
-    b, n, h = made["basics"], made["nature"], made["heart"]
+    b, n, h = made["basics"], made["nature"], whole_heart(made)
     they = b["pronouns"]
     pronouns = {"she": ("her", "her", "has"), "he": ("him", "his", "has"), "they": ("them", "their", "have")}[they]
     job, rough = b["job"], ROUGH[b["job"]["hands"]]
@@ -64,7 +64,7 @@ def who_file(made):
         for d in h[part]:
             deep = {"text": d["text"], "strength": STRENGTH[d["strength"]], **{k: d[k] for k in ("towards", "away", "never", "touched_by", "eased_by", "reminded_by") if d[k]}}
             out.append(table(f"{part}.{d['name']}", deep, {"text": MARK[d["source"]]}))
-    out += [table("in_words", {k: n[k] for k in ("contradictions", "habits", "opinions")}), table("likes", {k: LIKING[v] for k, v in n["likes"].items() if LIKING[v]}),
+    out += [table("in_words", {"contradictions": n["contradictions"], "habits": [o["does"] for o in made["inside"]["odd"]], "opinions": n["opinions"]}), table("likes", {k: LIKING[v] for k, v in n["likes"].items() if LIKING[v]}),
             table("wants", {k: LEVELS[v] for k, v in n["wants"].items()}), table("knows", {k: {"hardly": 0.12, "a bit": 0.3, "well": 0.55}[v] for k, v in n["knows"].items()}),
             table("friend", {"story": f["story"], **{k: LEVELS[f[k]] for k in ("closeness", "trust", "forgiving", "teasing")}})]
     return "\n".join(out)
@@ -87,7 +87,7 @@ def past_file(made):
 
 
 def heart_file(made):
-    h, out = made["heart"], ["# What is different about how they feel. Everyone shares the base in body/heart/base.\n"]
+    h, out = whole_heart(made), ["# What is different about how they feel. Everyone shares the base in body/heart/base.\n"]
     for f in h["feelings"]:
         kind, own = HEART["feelings"][f["feeling"]], {}
         if f["comes"] != "as usual":

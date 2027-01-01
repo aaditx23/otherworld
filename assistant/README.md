@@ -69,8 +69,10 @@ everything down, and shows you who it has become, with what was made up. Say wha
 | `./create --llm claude` | Lets Claude help, through the `claude` program and your own account. **What you write is then sent to Anthropic** |
 | Enter, `enough`, `stop` | While it asks: leave it to the model, no more questions, go on another day |
 
-- It needs a language model. By default that is one on this computer, at the address in `maker/llm.toml`: `llama-server`, Ollama and LM Studio all
-  work the same way. Without one, it says so before you start typing.
+- It needs a language model. By default that is Qwen3.5-9B-RP-Uncensored in LM Studio on this computer. Start its server first, with
+  `lms server start --port 1234`. For `llama-server` or Ollama, change the address in `maker/llm.toml`. Without one, it says so before you start typing.
+- You are needed for the first ten minutes: the questions, and then who it thinks they are. Correct that well, because everything else is built on it.
+  The rest takes about half an hour on a laptop without a real graphics card, and runs alone.
 - A better model makes a better person. Small ones invent more cliches, so read the draft twice.
 - It gives them one workplace of their own in town and small moments that fit their life. Everybody is at least 18.
 - Try them in a life that does not count first. The commands are shown at the end. Until their real life begins, every file can be changed by hand.

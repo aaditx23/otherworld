@@ -4,11 +4,11 @@ What has been done and what is left. **Updated with every commit.** To pick up t
 
 Last updated: 1 January 2027
 
-**Now:** new people can be made by talking: describe someone, answer a few questions, and a language model writes them down (`./create`). It has
-not been tried with a real model yet. The mind is built. People have many feelings, take the same thing in different ways, and one feeling sometimes leads to
+**Now:** new people can be made by talking: describe someone, answer a few questions, and a language model writes them down (`./create`). It was
+tried in parts with a real 9B model on the laptop, which changed how it asks, but no whole person has been made with it yet. The mind is built. People have many feelings, take the same thing in different ways, and one feeling sometimes leads to
 another. Everyone has good and bad sides in different amounts. What they show
 is not always what they feel. They now have a body from head to toe that they see in the mirror, and clothes they choose themselves.
-Next: Alice and Marco in one town, to see what grows between two people.
+Next: finish one whole person with the model, then the engine as something you can talk to, and Alice and Marco in one town.
 
 ## Done
 
@@ -54,6 +54,8 @@ Next: Alice and Marco in one town, to see what grows between two people.
 **Making people**
 - [x] `./create`: describe someone in your own words, and a language model asks about what is missing, one question at a time
 - [x] It writes everything down: nature, values, fears, past, looks, clothes, voice, small moments of their own. What it made up is marked
+- [x] First it works out who they are underneath: what they really want, what they tell themselves, who they hurt. You see that early and can correct it
+- [x] It asks at least five questions, and never the same one twice. It thinks before it sees a list to choose from, so it does not copy the list
 - [x] You read the draft and say what is wrong, until it is them. Then they get a folder of their own
 - [x] Stop at any moment and go on another day. What the model gets wrong is asked again, or replaced by something plain
 - [x] Works with a model on this PC (any `llama-server`, Ollama or LM Studio), or with Claude
@@ -63,7 +65,7 @@ Next: Alice and Marco in one town, to see what grows between two people.
 - [x] Character, world and life live outside the body, so anyone can be plugged in
 - [x] One folder is one person, and `clone` makes a new one
 - [x] Marco, a very different person in the same body, as proof
-- [x] 100 tests
+- [x] 104 tests
 - [x] On GitHub, lives included
 - [x] Runs on Windows as well as Linux
 - [x] Docs good enough to continue on any computer: brief, handoff, working rules, this file
@@ -71,8 +73,14 @@ Next: Alice and Marco in one town, to see what grows between two people.
 ## Left
 
 **0. The maker**
-- [ ] Try `./create` with a real model. So far Claude played the model by hand, for one person, and a fake one answered at random in the tests
+- [ ] Make one whole person with the real model. The steps were tried one by one, and the run was stopped because it takes about 40 minutes on the laptop
+- [ ] Make it faster: about 70% of what it writes about looks is form, such as "does not mind" for 25 body parts. Only ask for what is worth saying
+- [ ] Try the model on the home desktop: whether it fits on the graphics card, and how fast it is
 - [ ] Let a trial life show whether they really are like the description, and correct them from that
+
+**The engine as an agent** (agreed, not started, [plan](HANDOFF.md#the-engine-as-an-agent))
+- [ ] Start the engine and talk to it: see what people are doing, go to someone and come back
+- [ ] Then make people from there, and change those who have not been born yet
 
 **1. A real voice**
 - [ ] Test language models on this PC: speed, memory use, and how well they play Alice
@@ -100,7 +108,8 @@ Next: Alice and Marco in one town, to see what grows between two people.
 - [ ] Real texting
 
 **Yours to decide**
-- [ ] Which model helps with making people: one on the home desktop, or Claude, which gets to read what you write about them
+- [x] Which model helps with making people: Qwen3.5-9B-RP-Uncensored, on your own computer
+- [ ] Time while you are away: it stands still now. Keep that, or let people catch up on the days you missed? You want to think about it
 - [ ] Whether you can always look inside them with `heart`, `sides` and `secrets`, or at some point only know what they tell you. Open for now
 - [ ] Whether the Alice who is already living gets values, fears, a past and her own `heart.toml`. Only new lives have them for now
 - [ ] What Alice and Marco look like and own. `looks.toml` and `clothes.toml` are drafts Claude wrote

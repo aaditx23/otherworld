@@ -8,17 +8,18 @@ import re
 from pathlib import Path
 
 from maker.llm import ask
-from maker.sheets import LEADS_TO, SHEETS
+from maker.sheets import CHUNKS, LEADS_TO, SHEETS
 from maker.shapes import one_of, parts, some, text
-from maker.show import draft
+from maker.show import draft, first_look
 from maker.write import free_folder, make_folder, write_up
 
 DRAFTS = Path(__file__).parent / "drafts"
-MOST_QUESTIONS = 12
+MOST_QUESTIONS, FEWEST_QUESTIONS = 12, 5         # small models believe too soon that they know enough
 TOPICS = {"you and them": "who they are to the person describing them, and how they met", "name and age": "", "work": "what they do all day", "with people": "how they are with strangers, and with people they love",
           "what shaped them": "moments that made them who they are", "wants": "what they want from life", "fears and lines": "what scares them, and what they would never do", "faults": "what is wrong with them",
           "looks": "what they look like", "clothes": "what they wear, and whether they care", "voice": "how they talk and text, best with an example", "contradiction": "two things that do not seem to fit"}
 LEFT_TO_YOU = "(left to you: invent something that fits)"
+AGREED = re.compile(r"(yes|y|ok|okay|yep|yeah|good|perfect)[.!]*")
 HELP = 'Enter: you leave it to the model. "enough": no more questions. "stop": save, and go on another day.'
 
 SYSTEM = """You help to make a person for a small simulated world. They will live an ordinary life in a small town, day by day, with feelings, memories, a body and a voice of their own.
@@ -106,18 +107,28 @@ class Talk:
 
     def next_question(self):
         asked = [t["topic"] for t in self.state["talk"]]
-        open_topics = [t for t in TOPICS if asked.count(t) < 2]
-        shape = parts(understood=text("who this is, in one or two sentences", 400),
-                      questions=some(parts(topic=one_of(TOPICS), question=text("one short question, in plain words, to someone who knows them well", 250), matters=one_of(["a lot", "some", "little"])), 0, 4,
-                                     "the most important first. Empty if you know enough"))
-        found = ask(self.answer, SYSTEM, self.everything_told() + "\n\nNOW\nDecide what to ask about them next. Only ask what would change who they are, and what you cannot guess well. "
+        left = {t["topic"] for t in self.state["talk"] if t["answer"] == LEFT_TO_YOU}
+        open_topics = [t for t in TOPICS if asked.count(t) < 2 and t not in left]
+        if not open_topics:
+            return None
+        early = len(self.state["talk"]) < FEWEST_QUESTIONS
+        said_before = {plain(t["question"]) for t in self.state["talk"]}
+        shape = parts(understood=text("who this is, in one short sentence", 200),        # one question and no more: someone is waiting, and small models are slow
+                      questions=some(parts(topic=one_of(open_topics), question=text("one short question, in plain words, to someone who knows them well", 250), matters=one_of(["a lot", "some", "little"])), int(early), 1,
+                                     "only the most important one" + ("" if early else ". Empty if you know enough")))
+
+        def tidy(found):
+            again = [q["question"] for q in found["questions"] if plain(q["question"]) in said_before]
+            found["questions"] = [q for q in found["questions"] if q["question"] not in again]
+            return [f"\"{q}\" was asked before. Ask something else, or nothing" for q in again]
+        found = ask(self.answer, SYSTEM, self.everything_told() + "\n\nNOW\nDecide what to ask about them next. Only ask what would change who they are, and what you cannot guess well. The one who answers knows them, and you do not. "
                     "If an answer was surprising, ask on. If two things do not seem to fit, ask whether both are true. Never ask again what was answered or left to you.\nTopics:\n"
-                    + "\n".join(f"- {t}: {TOPICS[t]}" for t in open_topics), shape)
-        return next((q for q in found["questions"] if q["matters"] == "a lot" and q["topic"] in open_topics and q["question"]), None)
+                    + "\n".join(f"- {t}: {TOPICS[t]}" for t in open_topics), shape, tidy)
+        return next((q for q in found["questions"] if (early or q["matters"] == "a lot") and q["topic"] in open_topics and q["question"]), None)
 
     # ---- writing it down
 
-    def write_down(self, again=()):
+    def write_down(self, again=(), only=tuple(SHEETS)):
         """Fill in the sheets that are missing, or the ones to do again."""
         made = self.state["made"]
         before = {name: made.pop(name) for name in again if name in made}
@@ -125,7 +136,7 @@ class Talk:
             self.state["before"] = self.state.get("before", {}) | before
             self.save()
         before = self.state.get("before", {})
-        left = [name for name in SHEETS if name not in made]
+        left = [name for name in SHEETS if name not in made and name in only]
         for n, name in enumerate(left, 1):
             what, shape, tell, tidy = SHEETS[name]
             self.say(f"  {n} of {len(left)}: {what} ...")
@@ -133,9 +144,16 @@ class Talk:
             if name in before:
                 prompt += f"\n\nYOU WROTE THIS BEFORE. Change only what has to change, and keep the rest\n{json.dumps(before[name], ensure_ascii=False)}"
             made[name] = ask(self.answer, SYSTEM, prompt, shape(made), lambda a, tidy=tidy: tidy(a, made))
+            if "made_up" in made[name]:
+                made[name]["made_up"] = [what for what in made[name]["made_up"] if not self.was_told(what)]
             self.save()
         self.state.pop("before", None)
         self.save()
+
+    def was_told(self, what):
+        """Whether something a model claims to have invented is only a repetition of what it was told."""
+        words = {w for w in plain(what).split() if len(w) > 3}
+        return bool(words) and words <= set(plain(self.everything_told()).split())
 
     def so_far(self, name):
         """What was already decided, as short as possible: small models have a short attention."""
@@ -143,10 +161,14 @@ class Talk:
         if "basics" in made:
             b = made["basics"]
             lines.append(f"{b['name']}, {b['age']}, {b['pronouns']}. {b['about']} With you: {b['friend']['story']}")
+        if "inside" in made and name not in (*CHUNKS, "looks", "pulls"):
+            i = made["inside"]
+            lines.append(f"Really wants: {i['wants']} But: {i['instead']} Tells themselves: {i['lie']} Who it hurts: {i['hurts']} When someone comes too close: {i['close']}\n"
+                         f"Alone: {i['alone']} Something wrong they would do: {i['wrong']} Odd habits: " + " ".join(o["does"] for o in i["odd"]))
         if "nature" in made and not name.startswith("looks"):
             n = made["nature"]
             lines.append(", ".join(f"{t}: {n[t]['level']}" for t in ("openness", "conscientiousness", "extraversion", "agreeableness", "neuroticism")) + ". " + ". ".join(n["contradictions"]))
-        if "heart" in made and name not in ("looks", "clothes"):
+        if "heart" in made and name not in ("looks", "clothes", "pulls"):
             lines += [f"{kind} {d['name']}: {d['text']}" for kind in ("values", "fears") for d in made["heart"][kind]]
         if "looks" in made and name == "clothes":
             lines.append("; ".join(f"{p}: {made['looks'][p]['looks']}" for p in ("height", "build", "hair", "eyes", "skin")) + f". Cares about looks: {made['looks']['cares']}")
@@ -156,6 +178,23 @@ class Talk:
 
     # ---- putting it right
 
+    def look_early(self):
+        """Everything else is built on these two, so they are shown before the long work begins."""
+        first = ("basics", "inside")
+        self.say("\nThank you. First I work out who this is. Then you can tell me whether I understood.\n")
+        self.write_down(only=first)
+        while not self.state.get("understood"):
+            self.say("\n" + first_look(self.state["made"]))
+            self.say("\nDid I understand them? Press Enter if I did. Otherwise tell me what is wrong, in your own words.")
+            said = self.listen()
+            if not said or AGREED.fullmatch(said.lower()):
+                self.state["understood"] = True
+                self.save()
+                return
+            self.state["changes"].append(said)
+            self.save()
+            self.write_down(first, first)
+
     def put_right(self):
         """Show the draft until nothing is wrong with it any more."""
         while True:
@@ -163,7 +202,7 @@ class Talk:
             name = self.state["made"]["basics"]["name"]
             self.say(f"\nIs this {name}? Press Enter if it is. Otherwise tell me what is wrong, in your own words.")
             said = self.listen()
-            if not said or re.fullmatch(r"(yes|y|ok|okay|yep|yeah|good|perfect)[.!]*", said.lower()):
+            if not said or AGREED.fullmatch(said.lower()):
                 return
             self.state["changes"].append(said)
             self.save()
@@ -187,7 +226,8 @@ class Talk:
         if self.state["asking"]:
             self.ask_more()
         if any(name not in self.state["made"] for name in SHEETS):
-            self.say("\nThank you. Now I write it all down. This takes a while with a small model.\n")
+            self.look_early()
+            self.say("\nNow I write it all down. This takes a while with a small model.\n")
             self.write_down()
         self.put_right()
         _, wrong = write_up(self.state["made"])
@@ -198,6 +238,10 @@ class Talk:
         self.state["folder"] = folder.name
         self.save()
         return folder
+
+
+def plain(question):
+    return re.sub(r"\W+", " ", question.lower()).strip()
 
 
 def unfinished():

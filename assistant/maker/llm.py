@@ -78,9 +78,12 @@ def claude(settings):
 def ask(answer, system, prompt, shape, tidy=None):
     """Ask until the answer makes sense. `tidy` removes what cannot be used and says what that was."""
     prompt += f"\n\nANSWER WITH JSON IN THIS FORM\n{explain(shape)}"
-    best, full = None, prompt
+    best, full, before = None, prompt, None
     for _ in range(TRIES):
         said = answer(system, full, shape)
+        if best is not None and said == before:                 # it will not get better, and every try can take minutes
+            break
+        before = said
         value, wrong = fit(shape, said if isinstance(said, dict) else read(said))
         if value is not None:
             wrong += (tidy(value) if tidy else None) or []

@@ -94,25 +94,48 @@ class MakerTest(unittest.TestCase):
         made = self.talk(stubborn)
         _, shape, tell, tidy = sheets.SHEETS["voice_news"]
         got = llm.ask(stubborn, "", "write", shape({}), lambda a: tidy(a, {}))
-        self.assertEqual(len(asked), llm.TRIES)
+        self.assertEqual(len(asked), 2, "asked again once, and the same answer does not get better")
         self.assertIn("share_big", asked[1].split("WHAT IS WRONG")[1])
         self.assertEqual(got["share_big"], ["listen: {news}"], "the good one is kept")
         self.assertEqual(got["recall"], [sheets.LINES["texts"]["recall"]["plain"]], "nothing usable: the plain one")
         self.assertTrue(made)
 
     def test_it_asks_until_it_knows_enough(self):
-        questions = iter(["Who hurt her?", "And then?", "What does she look like?"])
+        questions = iter([("what shaped them", "Who hurt her?", "a lot"), ("what shaped them", "And then?", "a lot"), ("looks", "What does she look like?", "a lot"),
+                          ("wants", "What does she want?", "some"), ("faults", "What is wrong with her?", "little"), ("work", "Night shifts?", "little")])
 
         def curious(system, prompt, shape):
-            question = next(questions, None)
-            return {"understood": "a nurse", "questions": [{"topic": "what shaped them" if question != "What does she look like?" else "looks", "question": question, "matters": "a lot"}] if question else
-                    [{"topic": "work", "question": "Night shifts?", "matters": "little"}]}
-        talk = self.talk(curious, ["Her brother died.", "She never spoke of it", "", "ugh. long shift"])
+            return {"understood": "a nurse", "questions": [dict(zip(("topic", "question", "matters"), next(questions)))]}
+        talk = self.talk(curious, ["Her brother died.", "She never spoke of it", "", "Quiet", "Her temper", "ugh. long shift"])
         talk.state["told"] = "Mina is a nurse"
         talk.ask_more()
-        self.assertEqual([t["answer"] for t in talk.state["talk"]], ["Her brother died.", "She never spoke of it", LEFT_TO_YOU, "ugh. long shift"])
+        self.assertEqual([t["answer"] for t in talk.state["talk"]], ["Her brother died.", "She never spoke of it", LEFT_TO_YOU, "Quiet", "Her temper", "ugh. long shift"])
         self.assertIn("Her brother died.", talk.everything_told())
-        self.assertNotIn("Night shifts?", "".join(self.shown), "small things are not worth a question")
+        self.assertNotIn("Night shifts?", "".join(self.shown), "once enough is known, small things are not worth a question")
+
+    def test_the_same_answer_twice_is_taken_as_it_is(self):
+        tries = []
+        said = llm.ask(lambda *_: tries.append(1) or {"name": "Mina"}, "", "", parts(name=text()), lambda value: ["still not right"])
+        self.assertEqual((said, len(tries)), ({"name": "Mina"}, 2))
+
+    def test_what_was_told_is_not_called_invented(self):
+        talk = self.talk(None)
+        talk.state["told"] = "He has a big nose he hates, and a burn scar on his left hand."
+        self.assertTrue(talk.was_told("a burn scar on his left hand"))
+        self.assertFalse(talk.was_told("he drinks tea in the afternoon"))
+
+    def test_nothing_is_asked_twice(self):
+        def stubborn(system, prompt, shape):
+            topics = shape["properties"]["questions"]["items"]["properties"]["topic"]["enum"]
+            offered.append(topics)
+            return {"understood": "", "questions": [{"topic": topics[0], "question": "How did you meet?", "matters": "a lot"}]}
+        offered = []
+        talk = self.talk(stubborn, ["", ""])
+        talk.state["told"] = "someone"
+        talk.ask_more()
+        self.assertEqual([t["question"] for t in talk.state["talk"]], ["How did you meet?", "Texts they might write"])
+        self.assertIn("you and them", offered[0])
+        self.assertNotIn("you and them", offered[1], "left to the model, so it is settled")
 
     def test_enough_ends_the_questions(self):
         talk = self.talk(lambda *_: {"understood": "", "questions": [{"topic": "work", "question": "What work?", "matters": "a lot"}]}, ["enough", "enough"])
@@ -141,6 +164,22 @@ class MakerTest(unittest.TestCase):
         self.assertEqual({n: again.state["made"][n] for n in half}, half, "nothing is done twice")
         self.assertEqual(set(again.state["made"]), set(sheets.SHEETS))
 
+    def test_it_shows_early_what_it_understood(self):
+        """Before the long work, so that a wrong idea does not end up everywhere."""
+        seen, good = [], careless(4)
+
+        def answer(system, prompt, shape):
+            seen.append((prompt, "wants" in shape["properties"] and "lie" in shape["properties"]))
+            return good(system, prompt, shape)
+        talk = self.talk(answer, ["she is much harder than that", "ok"])
+        talk.state |= {"told": "someone", "asking": False}
+        talk.look_early()
+        self.assertEqual(set(talk.state["made"]), {"basics", "inside"}, "nothing else is made yet")
+        self.assertEqual(sum(inside for _, inside in seen), 2, "once, and again after the correction")
+        self.assertIn("she is much harder than that", seen[-1][0])
+        talk.look_early()
+        self.assertEqual(len(seen), 4, "agreed is agreed")
+
     def test_a_correction_changes_only_what_it_has_to(self):
         seen, good = [], careless(5)
 
@@ -152,7 +191,7 @@ class MakerTest(unittest.TestCase):
         before = json.loads(json.dumps(talk.state["made"]))
         talk.put_right()
         changed = {n for n in sheets.SHEETS if talk.state["made"][n] != before[n]}
-        self.assertEqual(changed, {"heart", "past"}, "the past builds on values and fears")
+        self.assertEqual(changed, {"heart", "pulls", "past"}, "what it does to them and the past build on values and fears")
         self.assertTrue(all("she is not that brave" in p for p in seen))
         self.assertIn("YOU WROTE THIS BEFORE", seen[1])
         self.assertEqual(write.write_up(talk.state["made"])[1], [])

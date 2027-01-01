@@ -113,7 +113,7 @@ These were expensive to get right. Tests guard most of them.
 
 ## How to change things safely
 
-- `sh assistant/run_tests.sh` runs all 100 tests, in about five minutes on the laptop.
+- `sh assistant/run_tests.sh` runs all 104 tests, in about five minutes on the laptop.
 - **When the behaviour should stay the same**, live several lives with the old and the new code, using different
   seeds and pretend friends, and compare every table row by row. The move to the body structure was checked this way.
 - **When the behaviour should change**, live a few trial years and read what happens. Numbers alone miss oddities.
@@ -126,7 +126,7 @@ These were expensive to get right. Tests guard most of them.
 | File | Does |
 |---|---|
 | `talk.py` | The conversation: listen, ask, write down, show, put right. Saved in `drafts/` after every answer |
-| `sheets.py` | The 15 parts of a person. For each: what is asked, the form of the answer, and what cannot be right |
+| `sheets.py` | The 18 parts of a person. For each: what is asked, the form of the answer, and what cannot be right |
 | `lines.toml` | Every line someone needs, when it is said, its gaps, and a plain line in case the model fails |
 | `write.py` | Words become numbers, sheets become files, and the check before birth runs over them |
 | `llm.py`, `llm.toml` | Which model, and asking again when an answer does not fit |
@@ -136,8 +136,38 @@ These were expensive to get right. Tests guard most of them.
 - **Every request is small**, about 2,000 tokens at most plus what the owner wrote, so that a small model with 8k of context can do it.
 - **A model that answers nonsense still gives someone who can live.** The tests do exactly that. Whether the person is *good* depends on the model.
 - New things in `town.toml` or new lines in the body have to be added to `town.py` or `lines.toml` in the maker. A test notices missing lines.
-- **Not tried with a real model.** The laptop has none, and the login of the `claude` program had run out. Claude wrote the answers by hand for
-  one nurse. In her first two months she made 22 to 33 jokes about bad feelings, where Alice made 3, and she wore black nearly every day.
+- **No whole person made with a real model yet.** Claude once wrote the answers by hand for one nurse, and she lived noticeably differently from
+  Alice. The steps up to the values and fears were tried with the model below, on a made-up clock repairer.
+
+**The model:** `master-is-six/Qwen3.5-9B-RP-Uncensored-GGUF` from Hugging Face, file `Q4_K_M`, 5.8 GB. The owner chose it. It is on the laptop, in LM Studio,
+and not on the home desktop. Start its server with `lms server start --port 1234`. It writes 4 to 6 tokens a second on the laptop, so a whole person
+takes about 40 minutes. Loaded with 8k of context it used about 10 GB of memory there, so check first whether it fits on the 8 GB card at home.
+
+**What small models taught us.** Each of these was seen or tested, and the maker is built around it:
+
+- **They copy what is in sight.** An example in the form ("who used to be a dancer") became someone's past, and a list of choices became their values.
+  So there are no examples to copy, and lists come after the thinking: `heart` first, then `pulls`.
+- **They think in the order of the fields.** The reason goes before the conclusion, and what happened before the age.
+- **Pointed questions bring out a person.** That is the sheet `inside`, and everything after builds on it. A free portrait first made things worse.
+- **Thinking mode is off.** It took 11 minutes and never got to an answer. LM Studio only listens to `reasoning_effort`.
+- **They believe too soon that they know enough**, so at least five questions are asked.
+- **The same answer twice will not get better**, so then it is taken as it is.
+- Still weak: a muddled sentence or an odd idea now and then. That is why the owner sees `inside` early.
+
+## The engine as an agent
+
+Asked for by the owner and talked through on 1 January 2027, not started. Starting the engine opens a chat with an agent that has tools: "what is Alice up
+to?", "take me to her", "make someone new". The engine is the agent, with a job. The people are not: they live, and do not know it exists.
+
+1. **Few tools**, around the commands that exist: who is there, look at someone, live some days, go to someone, make someone, change someone.
+2. **The model chooses, the code does.** It tells what a tool returned and never makes up what someone did.
+3. **With someone, the agent steps out.** It only reads the tone of what the owner writes (`--tone`). They answer in their own words. `/back` returns.
+4. **It asks before anything that touches a life**, and cannot delete one.
+5. **Shortcuts such as `/alice` work without a model.**
+
+Agreed for now: someone who already lives can only get a new voice, and everything can be changed before birth. Secrets are kept "as a friend", and
+shown "behind the curtain" only when asked for. **Still open:** whether time stands still while the owner is away. Begin with looking, going to someone and
+coming back.
 
 ## Next: two people in one town
 
@@ -158,7 +188,7 @@ The real Alice stays out of it. `body/looks/others.py` is where people notice ea
 
 1. **Test the models** on the home desktop, with the [test plan](research/02-models.md#test-plan). Ditto-8B goes first, then
    Qwen3.5-9B, Gemma 4 E4B, Ministral 3 8B, and Qwen3.5-4B as the small one. Setup and settings are in
-   [research/01-inference.md](research/01-inference.md#setup). **Nothing has been downloaded yet; ask the owner first**, with names and sizes.
+   [research/01-inference.md](research/01-inference.md#setup). Only the maker's model has been downloaded, on the laptop. **Ask the owner first**, with names and sizes.
 2. **Understanding** goes into `body/senses/`: turn what the owner writes into tone, plans and facts. This replaces
    `--tone` and `--plan`.
 3. **Speaking** goes into `body/voice/`. The brain still decides whether to write, why and in what mood.
