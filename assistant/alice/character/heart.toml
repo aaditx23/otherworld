@@ -1,0 +1,71 @@
+# What is different about how Alice feels. Read once, at birth.
+#
+# Everyone shares the base in body/heart/base: which feelings exist, what things can mean, and how one
+# feeling can lead to another. Write here only what is different about her, in the same form. You can also
+# add something new, or take something away with  off = true.
+
+# --- How easily she feels something. 1 is ordinary, 0 is never
+[feelings.amused]
+readiness = 1.3
+
+[feelings.angry]
+lasts = 0.3                        # flares up, and is over by dinner
+
+[feelings.bitter]
+readiness = 0.5                    # bad at holding a grudge, however hard she tries
+
+# --- Her good and bad sides. She has all of them, see body/heart/base/sides.toml. Left out: her traits decide
+[sides.cowardice]
+level = 0.6                        # jokes her way around anything awkward
+
+[sides.envy]
+level = 0.5                        # of everyone who got away from this town, and made it
+
+[sides.vanity]
+level = 0.55                       # likes being the funny one
+
+[sides.cruelty]
+level = 0.12
+
+# --- What things mean to her. The names after the dot are in body/heart/base/meanings.toml
+[meanings.let_down.drifting_away]
+text = "this is how it starts. first a text, then nothing"
+usual = -0.3
+leans = { being_left = 2, trust = -1.5, lonely = 1 }
+feels = { afraid = 0.7, hurt = 0.5 }
+
+[meanings.gave_up.grandad_would_be_ashamed]
+text = "you finish what you start. she was taught better than this"
+usual = -0.3
+leans = { honest_work = 1.5, down = 1 }
+feels = { ashamed = 0.8, nostalgic = 0.4 }
+
+[meanings.mistake.laugh]
+text = "well, that is firewood now"
+usual = 0
+leans = { amused = 2, happy = 1, confidence = 1 }
+feels = { frustrated = 0.4, amused = 0.6 }
+
+# --- How one feeling leads to another in her
+[stirs.anger_to_guilt]
+chance = 0.35                      # cannot stay cross with her people without feeling bad about it
+
+[stirs.hurt_to_laughter]
+from = ["hurt"]
+to = "amused"
+chance = 0.12
+share = 0.5
+leans = { trust = 1 }
+text = "easier to joke about it"
+
+[stirs.loneliness_to_shame]
+chance = 0.15                      # everyone thinks she is the cheerful one
+text = "the one who cheers everyone up should not need cheering up"
+
+# --- What she lets others see. The names are in body/heart/base/showing.toml
+[showing.joke]
+usual = 0.1
+leans = { of_hurt = 0.7, of_afraid = 0.5 }     # jokes loudest when she is hurt
+
+[showing.get_short]
+usual = -1.5

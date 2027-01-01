@@ -9,7 +9,7 @@ from pathlib import Path
 from body.diary import store
 from body.diary.record import unpack
 from body.doctor.health import show_report
-from body.doctor.look import show_friend, show_goals, show_memories, show_texts, who
+from body.doctor.look import how_it_was_taken, show_friend, show_goals, show_heart, show_memories, show_nature, show_past, show_secrets, show_sides, show_texts, who
 from body.folder import LIFE, ROOT, read_character, read_world
 from body.heart import friendship
 from body.nerves import live
@@ -65,7 +65,7 @@ def refresh(args):
         db = store.open_world(args.save)
         world, newest = live.load(db)[1], read_world()
         with db:
-            db.execute("UPDATE world SET content = ?", (json.dumps({**world, "voice": newest["voice"], "moments": newest["moments"]}),))
+            db.execute("UPDATE world SET content = ?", (json.dumps({**world, "voice": newest["voice"], "moments": newest["moments"], "crossroads": newest.get("crossroads", [])}),))
     print(f"{who(db)[0]} now has the newest voice and small moments. The past is unchanged.")
 
 
@@ -110,11 +110,13 @@ def why(args):
     db = store.open_world(args.save)
     said = db.execute("SELECT * FROM event WHERE id = ?", (args.event,)).fetchone()
     if said and "because" in json.loads(said["data"]):
-        return print(f"{show(said['minute'])}: {said['text']}\nBecause {json.loads(said['data'])['because']}.")
+        return print(f"{show(said['minute'])}: {said['text']}\nBecause {json.loads(said['data'])['because']}.{how_it_was_taken(db, args.event)}")
     row = db.execute(
         "SELECT e.text, d.* FROM event e LEFT JOIN event c ON c.id = e.cause_id"
         " JOIN decision d ON d.id = coalesce(e.decision_id, c.decision_id) WHERE e.id = ?", (args.event,),
     ).fetchone()
+    if not row and said:
+        return print(f"{show(said['minute'])}: {said['text']}{how_it_was_taken(db, args.event)}")
     if not row:
         sys.exit(f"There is no event #{args.event}.")
     situation, options = json.loads(row["situation"]), unpack(row["options"])
@@ -134,6 +136,7 @@ def why(args):
     for o in options:
         if "blocked" in o:
             print(f"   {o['option']:<16}      -   not possible: {o['blocked']}")
+    print(how_it_was_taken(db, args.event), end="")
 
 
 def goals(args):
@@ -172,6 +175,26 @@ def say(args):
 
 def memories(args):
     print(show_memories(store.open_world(args.save), args.about))
+
+
+def heart(args):
+    print(show_heart(store.open_world(args.save), args.days))
+
+
+def sides(args):
+    print(show_sides(store.open_world(args.save)))
+
+
+def secrets(args):
+    print(show_secrets(store.open_world(args.save)))
+
+
+def nature(args):
+    print(show_nature(store.open_world(args.save)))
+
+
+def past(args):
+    print(show_past(store.open_world(args.save)))
 
 
 def brief(args):
@@ -214,11 +237,17 @@ def main():
     command(us, "how they feel about you, and why")
     sub = command(say, "write to them")
     sub.add_argument("words")
-    sub.add_argument("--tone", default="warm", choices=["warm", "flat", "sorry", "hard_time", "good_news"],
-                     help="how you mean it; free text cannot be understood yet")
+    sub.add_argument("--tone", default="warm", choices=["warm", "flat", "sorry", "hard_time", "good_news", "ask"],
+                     help="how you mean it (ask: how are they really?); free text cannot be understood yet")
     sub.add_argument("--plan", help="something coming up for you, such as 'the interview'; they will ask about it")
     sub.add_argument("--in", dest="days", type=int, default=1, help="in how many days it happens")
     command(memories, "what they remember and have learned").add_argument("about", nargs="?", default="", help="see what this brings back")
+    sub = command(heart, "what they feel now, and what went on inside lately")
+    sub.add_argument("--days", type=int, default=7, help="how many days to show")
+    command(sides, "their good and bad sides, what brought them out, and how they moved")
+    command(secrets, "what they are keeping to themselves, and who knows")
+    command(nature, "who they are by now, how that changed, and why")
+    command(past, "what happened before this life began, and what it left behind")
     command(brief, "what a language model would be given to speak as them").add_argument("about", nargs="?", default="")
     command(report, "how healthy this life looks")
     args = parser.parse_args()

@@ -206,3 +206,76 @@ CREATE INDEX memory_by_recall ON memory (recalled_at);
 CREATE INDEX text_unread ON text (id) WHERE sender = 'you' AND read_at IS NULL;
 CREATE INDEX text_by_kind ON text (sender, kind, minute);
 """
+# Who the character is by now, how that came about, and memories from before this life.
+# core: part of who they are, so it never fades completely. guard: how much trust it takes to tell you.
+NATURE_SCHEMA = """
+ALTER TABLE memory ADD COLUMN core INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE memory ADD COLUMN guard REAL NOT NULL DEFAULT 0;
+CREATE TABLE nature (
+    person_id INTEGER NOT NULL REFERENCES person(id),
+    part TEXT NOT NULL,               -- traits, wants, likes, values, fears or self
+    name TEXT NOT NULL,
+    start REAL NOT NULL,              -- at birth
+    core REAL NOT NULL,               -- what it keeps returning to; moves only over years
+    level REAL NOT NULL,              -- now
+    noted REAL NOT NULL,              -- when a change was last big enough to notice
+    minute INTEGER NOT NULL,          -- the last look back
+    seen_event INTEGER NOT NULL,
+    PRIMARY KEY (person_id, part, name)
+);
+CREATE TABLE growth (                 -- every push, with what was behind it
+    id INTEGER PRIMARY KEY,
+    person_id INTEGER NOT NULL REFERENCES person(id),
+    minute INTEGER NOT NULL,
+    part TEXT NOT NULL,
+    name TEXT NOT NULL,
+    change REAL NOT NULL,
+    level REAL NOT NULL,
+    why TEXT NOT NULL,
+    sources TEXT NOT NULL             -- the events behind it
+);
+CREATE INDEX growth_by_part ON growth (part, name);
+"""
+# Feelings that know whom they are about, how something was taken, and which feeling they came from.
+# against: held against the person it is about. stir: which link in heart/base/stirs.toml led here.
+HEART_SCHEMA = """
+ALTER TABLE feeling ADD COLUMN about TEXT;
+ALTER TABLE feeling ADD COLUMN pleasant REAL NOT NULL DEFAULT 0;
+ALTER TABLE feeling ADD COLUMN against REAL NOT NULL DEFAULT 0;
+ALTER TABLE feeling ADD COLUMN meaning TEXT;
+ALTER TABLE feeling ADD COLUMN parent INTEGER REFERENCES feeling(id);
+ALTER TABLE feeling ADD COLUMN stir TEXT;
+ALTER TABLE feeling ADD COLUMN depth INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE feeling ADD COLUMN gone_at INTEGER NOT NULL DEFAULT 0;
+CREATE INDEX feeling_by_end ON feeling (gone_at);
+CREATE INDEX feeling_by_parent ON feeling (parent);
+"""
+# What others get to see, and what they do not know.
+FACE_SCHEMA = """
+CREATE TABLE shown (                  -- what one person was shown of one feeling; the newest counts
+    id INTEGER PRIMARY KEY,
+    feeling_id INTEGER NOT NULL REFERENCES feeling(id),
+    person TEXT NOT NULL,             -- you, or someone in town
+    minute INTEGER NOT NULL,
+    way TEXT NOT NULL,                -- from heart/base/showing.toml
+    shows REAL NOT NULL,              -- 0 hidden, 1 told as it is
+    event_id INTEGER NOT NULL REFERENCES event(id)
+);
+CREATE INDEX shown_by_feeling ON shown (feeling_id);
+CREATE INDEX shown_by_person ON shown (person, feeling_id);
+CREATE TABLE secret (                 -- something done that weighs on them
+    id INTEGER PRIMARY KEY,
+    person_id INTEGER NOT NULL REFERENCES person(id),
+    event_id INTEGER NOT NULL REFERENCES event(id),
+    minute INTEGER NOT NULL,
+    weight REAL NOT NULL,
+    words TEXT                        -- how they would tell you, or NULL if they never would
+);
+CREATE TABLE told (
+    secret_id INTEGER NOT NULL REFERENCES secret(id),
+    person TEXT NOT NULL,
+    minute INTEGER NOT NULL,
+    event_id INTEGER NOT NULL REFERENCES event(id),
+    PRIMARY KEY (secret_id, person)
+);
+"""

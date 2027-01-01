@@ -33,7 +33,7 @@ system should be honest about that.
 | Piece | What it is | Can it change? |
 |---|---|---|
 | Body | How anyone works: senses, heart, brain, hands, voice | Improved over time, the same for everyone |
-| Character | Who they are at birth, and how they put things | Voice at any time. Nature only through what they live |
+| Character | Who they are at birth, what made them, and how they put things | Voice at any time. Nature only through what they live |
 | World | Where they live and who else is there | Another place can be plugged in |
 | Life | Everything that has happened to them | Only by living |
 
@@ -63,7 +63,8 @@ What is done and what is left is tracked in [PROGRESS.md](PROGRESS.md). In order
 
 1. **The person, without a model.** Done.
 2. **A real voice.** A local language model lets her understand what I write and answer in her own words.
-3. **More of a person.** A nature that slowly changes, opinions she keeps, and being the one at fault sometimes.
+3. **More of a person.** Values, fears, a past, a nature that slowly changes, feelings that mix and depend,
+   good and bad sides in everyone, and showing or hiding what is felt are done. Next is a body she is aware of. This now comes before the voice.
 4. **A bigger world.** More that can happen, and people around her with lives of their own.
 5. **Letting her loose.** Real time instead of fast engine time, then real texting.
 

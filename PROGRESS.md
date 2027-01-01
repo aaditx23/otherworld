@@ -4,7 +4,9 @@ What has been done and what is left. **Updated with every commit.** To pick up t
 
 Last updated: 1 January 2027
 
-**Now:** the person works without a language model. Next up: giving her a real voice.
+**Now:** the mind is built. People have many feelings, take the same thing in different ways, and one feeling sometimes leads to
+another. Everyone has good and bad sides in different amounts. What they show
+is not always what they feel. Next: a body they are aware of, and how they look.
 
 ## Done
 
@@ -22,29 +24,46 @@ Last updated: 1 January 2027
 - [x] Memories that fade, last longer when recalled, and turn into lessons
 - [x] She asks about plans you told her about
 - [x] Stopping or crashing at any moment loses nothing
+- [x] Values and fears that change choices, can forbid things, and make some events hurt more
+- [x] A past: core memories from before day one that come back when touched, some told only with enough trust
+- [x] A nature that slowly changes with what they live through, always with a reason. Cold people stay cold, and warm to a few
+- [x] 26 feelings, from pride to envy, each with a cause and, where it has one, a person it is about
+- [x] Meaning: the same thing is taken differently depending on who they are and the state they are in
+- [x] One feeling sometimes stirs another, or two mix. Mostly nothing follows, and brooding wears out
+- [x] Feelings change what they do and text. They can snap at someone, feel guilty and say sorry
+- [x] A shared base of feelings, and a small `heart.toml` per character with only what is different about them
+- [x] 16 good and bad sides, all of them in everyone, in different amounts
+- [x] Moments that could go either way, such as too much change at a stall. Nobody always does the right thing
+- [x] A conscience that comes from what they believe. It decides how much a wrong weighs, and whether that side grows or shrinks
+- [x] Showing and hiding: what each person gets to see of a feeling is its own choice. Hidden feelings last longer and can slip out
+- [x] What they think of feeling something, such as being ashamed of being afraid
+- [x] Secrets: what they are not proud of stays untold until they own up. How you take it decides whether they will again
+- [x] You can ask how they really are (`--tone ask`)
 
 **The framework**
 - [x] Code structured like a body: vitals, senses, heart, brain, hands, voice, nerves
 - [x] Character, world and life live outside the body, so anyone can be plugged in
 - [x] One folder is one person, and `clone` makes a new one
 - [x] Marco, a very different person in the same body, as proof
-- [x] 32 tests
+- [x] 72 tests
 - [x] On GitHub, lives included
 - [x] Runs on Windows as well as Linux
 - [x] Docs good enough to continue on any computer: brief, handoff, working rules, this file
 
 ## Left
 
-**1. A real voice** (next)
+**1. A real voice**
 - [ ] Test language models on this PC: speed, memory use, and how well they play Alice
 - [ ] Let her understand what you write, so `--tone` and `--plan` are no longer needed
 - [ ] Let her write her own words instead of picking lines from a list
 - [ ] Check what she writes against her real life before you see it, with a simple line to fall back on
 
-**2. More of a person**
-- [ ] A nature that slowly changes with what she lives through
-- [ ] Opinions and tastes that she keeps
-- [ ] Being at fault sometimes: replying late, forgetting, apologising
+**2. More of a person** (next)
+- [x] Talk through how feelings work: many of them, mixing and stirring, and it depends
+- [ ] A body they are aware of, and how they look
+- [ ] Opinions that do something. They are written down in `who.toml`, but only the language model will use them
+- [ ] New core memories made by what happens in this life
+- [ ] Being at fault in more ways: replying late, forgetting. Snapping and apologising are done
 
 **3. A bigger world**
 - [ ] More goals and small moments, so later years do not repeat
@@ -55,7 +74,9 @@ Last updated: 1 January 2027
 - [ ] Real texting
 
 **Yours to decide**
-- [ ] Alice's final backstory. "School friends, you moved away later" is a placeholder
+- [ ] Whether you can always look inside them with `heart`, `sides` and `secrets`, or at some point only know what they tell you. Open for now
+- [ ] Whether the Alice who is already living gets values, fears, a past and her own `heart.toml`. Only new lives have them for now
+- [ ] Alice's final backstory. "School friends, you moved away later" is a placeholder, and `past.toml` is a draft Claude wrote
 
 ## Good to know
 

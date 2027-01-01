@@ -1,0 +1,90 @@
+# What is different about how Marco feels. Read once, at birth.
+#
+# Everyone shares the base in body/heart/base: which feelings exist, what things can mean, and how one
+# feeling can lead to another. Write here only what is different about him, in the same form. You can also
+# add something new, or take something away with  off = true.
+
+# --- How easily he feels something. 1 is ordinary, 0 is never
+[feelings.embarrassed]
+readiness = 0.4                    # stopped caring what people think long ago
+
+[feelings.excited]
+readiness = 0.5
+
+[feelings.bitter]
+lasts = 40.0                       # remembers who cut his nets in 1987
+
+[feelings.tender]
+private = 0.9                      # would rather fall in the river than let it show
+
+[feelings.grateful]
+private = 0.6
+
+[feelings.afraid]
+private = 0.9
+
+# --- A feeling of his own
+[feelings.at_peace]
+pleasant = 0.6
+lasts = 0.6
+leans = { extraversion = -0.6 }
+moves = { outside = 0.6, people = -0.4 }
+
+# --- His good and bad sides. He has all of them, see body/heart/base/sides.toml. Left out: his traits decide
+[sides.honesty]
+level = 0.9
+
+[sides.temper]
+level = 0.65
+
+[sides.kindness]
+level = 0.6                        # he would deny it
+
+[sides.humility]
+level = 0.35                       # hates saying sorry. Does it anyway, in few words
+
+[sides.envy]
+level = 0.2                        # wants nothing that anyone else has
+
+# --- What things mean to him. The names after the dot are in body/heart/base/meanings.toml
+[meanings.beautiful.the_river]
+text = "this is all anyone needs"
+usual = 1.5
+feels = { at_peace = 1.2 }
+
+[meanings.alone.peaceful]
+feels = { at_peace = 1.0 }
+
+[meanings.gone_quiet.like_the_others]
+text = "this is how it was the last time someone did not come back"
+usual = -0.2
+leans = { the_ones_who_do_not_come_back = 2.5 }
+feels = { afraid = 0.9, worried = 0.7 }
+
+[meanings.let_down.gave_your_word]
+text = "a person answers when they are spoken to"
+usual = -0.3
+leans = { keeping_your_word = 1.5, trust = -1 }
+feels = { angry = 0.8, disappointed = 0.6 }
+
+# --- How one feeling leads to another in him
+[stirs.fear_to_anger]
+from = ["afraid"]
+to = "angry"
+chance = 0.3
+share = 0.8
+text = "being angry is easier than being afraid"
+
+[stirs.embarrassment_to_laughter]
+off = true
+
+[stirs.fear_to_shame]
+chance = 0.2
+text = "forty years on the water, and still afraid"
+
+# --- What he lets others see. The names are in body/heart/base/showing.toml
+[showing.say_little]
+usual = 0.3
+
+[showing.say_it]
+leans = { extraversion = 0.3 }     # when he does say it, he says it straight

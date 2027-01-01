@@ -12,6 +12,9 @@ share_guarded = ["{news}. That's all.", "For your information. {news}."]
 catch_up = ["You missed a few things. {news}.", "While you were off somewhere: {news}."]
 share_also = ["Another thing. {news}.", "And. {news}."]
 
+# Something from his past, told when a thing that happened brings it back.
+open_up = ["I'll say this once. {news}", "You may as well know. {news}"]
+
 follow_up = ["That was worth an answer.", "Phone broken, is it?"]
 follow_up_small = ["Nothing to say. Fine.", "Hm."]
 follow_up_sad = ["Never mind. Forget I said it.", "It's nothing. Carry on."]
@@ -39,6 +42,33 @@ answer_hard_time = ["Ah. That's hard. Come by if you want. No talking needed.", 
 answer_good_news = ["Good. You earned it.", "Well now. Look at you."]
 answer_glad = ["So you're not dead.", "There you are."]
 answer_guarded = ["Oh. You.", "Been a while."]
+
+# Losing their temper with you, and owning up to it later.
+snap = ["Leave it.", "Not today.", "Did I ask?"]
+apology = ["I was short with you. That was wrong.", "You didn't deserve that. That's all."]
+
+# What he lets you see when something is going on inside. Saying it: tell_ and what it is about.
+# ugly: something he is not proud of feeling. fond: being fond of you.
+tell_low = ["Not a good day. There it is.", "I'm not myself. It'll pass.", "House feels big today."]
+tell_cross = ["I'm angry. Not at you.", "Somebody ought to be thrown in the river. Not you."]
+tell_hurt = ["That stung. Thought you should know.", "I noticed you weren't there. That's all I'll say."]
+tell_fond = ["It was good having you on that boat. There. I said it.", "You're no trouble. I mean that."]
+tell_ugly = ["I'm not proud of myself just now.", "There's a thing in me I don't like the look of."]
+# Not quite saying it, or not at all. The names are in body/heart/base/showing.toml
+play_it_down = ["Seen worse.", "Bit of weather. Nothing to speak of."]
+joke = ["Fish are having a better week than me.", "I'd cry, but the river's high enough."]
+seem_fine = ["Fine here.", "Nothing to report.", "Same as ever."]
+say_little = ["Hm.", "Yes. Well.", "Mm."]
+get_short = ["What.", "I've work to do.", "Don't fuss."]
+hide_fond = ["Your hat's still on the hook. In the way.", "You left a mug here. I suppose it can stay."]
+slip = ["Hm? Was looking at the water.", "Burnt the kettle dry. Mind elsewhere.", "Never mind what I was going to say."]
+# Owning up. {news}: from [confess] below
+own_up = ["I'll tell you something, and you won't like it. {news}.", "I did wrong. {news}."]
+own_up_late = ["Should have told you long ago. {news}.", "An old thing. {news}."]
+answer_asked = ["I'm well. Since you ask.", "Nothing wrong. Sit down.", "Right as rain. Good of you."]
+answer_understood = ["Hm. Good to have it said.", "Thank you. We'll leave it there."]
+answer_judged = ["Should have kept it to myself.", "Right. Nets."]
+
 bye = ["Nets to see to.", "Enough. Bye.", "Tide won't wait."]
 
 [ago]
@@ -68,12 +98,33 @@ ill = "I'm ill. It'll pass"
 "burns the toast and sets off the alarm" = "That smoke alarm hates me"
 "sits at the window, feeling a bit alone" = "House is quiet. Quieter than it was"
 
+# --- How he tells you what he is not proud of, once he does. Left: what he did, as in the crossroads of
+# world/town.toml. What is not here, he never tells you. {person}: who it was about.
+[confess]
+"says nothing and keeps the extra coins" = "They gave me too much change. I kept it"
+"looks the other way until it is over" = "A man asked me for a coin. I looked at the sky"
+"says something unkind about the shoes" = "I mocked a man's shoes. He had no others"
+"covers it up and hopes for the best" = "I sold a net I knew was bad"
+"pretends to look at the water" = "A stranger was stuck with a boat. Forty years I've pulled boats. I sat still"
+"sits down to watch the show" = "I watched a stranger fight a boat up the bank and I laughed"
+"keeps the coins and leaves the purse" = "I found a purse and emptied it. My father would have thrown me in"
+"walks on a little faster" = "Children were stoning the ducks. I walked past"
+"stares into a glass and says nothing" = "They were laughing at {person}. I looked into my glass"
+"laughs along, and adds one" = "They were laughing at {person}. I made it worse"
+"says that some people have it easy" = "{person} had some luck and I couldn't stand it"
+"decides that tomorrow is also a day" = "I said I'd mend next door's fence. I haven't. I said I would"
+"reads it first" = "I read a letter that wasn't mine"
+"glues it and gives it back without a word" = "I broke a jug that was lent to me and said nothing"
+"keeps very still, and does nothing" = "Somebody was crying through the wall. I sat there with my tea"
+
 # --- How he remembers things between the two of you.
 [memories]
 you_said = "you told me: {words}"
 ignored = "I told you this and heard nothing back: {news}"
 brushed_off = "I told you this and you hardly noticed: {news}"
 sorry = "you said sorry, and I think you meant it"
+understood = "I told you this and you didn't make a fuss. Good: {news}"
+judged = "I told you this. Shouldn't have: {news}"
 came_back = "you went quiet for {days} days, then turned up again"
 
 # --- What life teaches him, once there is a pattern to notice.

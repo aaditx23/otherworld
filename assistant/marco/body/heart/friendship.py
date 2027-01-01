@@ -2,13 +2,13 @@
 
 import math
 
-from body.heart.feelings import BAD, GOOD, felt_now
+from body.heart.feelings import felt_now, mood_of, summed
 from body.outside import pretend_friend
 from body.outside.chance import draw
 from body.outside.clock import DAY, day_of
 
 OLD_FRIENDS = 0.25                    # closeness never falls below this
-EXPECTS_ANSWER = "('share', 'follow_up', 'miss', 'tease', 'worry', 'remember', 'plan')"
+EXPECTS_ANSWER = "('share', 'follow_up', 'miss', 'tease', 'worry', 'remember', 'plan', 'confide', 'own_up')"
 
 
 def begin(db, world, character, minute):
@@ -33,15 +33,15 @@ def load(db, seed, now):
             level = max(min(level, OLD_FRIENDS), level - 0.0007 * (now - row["minute"]) / DAY)
         bond[row["name"]] = level
     feelings = felt_now(db, now)
-    total = {name: sum(f["now"] for f in feelings if f["name"] == name) for name in GOOD + BAD}
-    mood = math.tanh(sum(total[n] for n in GOOD) - sum(total[n] for n in BAD))
     yours = db.execute("SELECT max(minute) FROM text WHERE sender = 'you'").fetchone()[0]
     last_heard = max(phone["started"], yours or 0)
     waiting = db.execute("SELECT * FROM text WHERE sender = 'me' AND minute > ?"
                          f" AND kind IN {EXPECTS_ANSWER} ORDER BY id", (last_heard,)).fetchall()
     silence = (now - last_heard) / DAY
     ignored = (now - waiting[0]["minute"]) / DAY if waiting else 0     # not the same as silence: there was a text to answer
-    return {"phone": dict(phone), "ignored": ignored, "bond": bond, "feelings": feelings, "total": total, "mood": mood,
+    return {"phone": dict(phone), "ignored": ignored, "bond": bond, "feelings": feelings, "total": summed(feelings), "mood": mood_of(feelings, now),
+            "worried": sum(f["now"] for f in feelings if f["name"] == "worried" and f["about"] == "you"),
+            "upset": sum(f["now"] * f["against"] for f in feelings if f["about"] == "you"),     # held against you: hurt, anger and so on
             "waiting": [dict(t) for t in waiting], "silence": silence,
             "missing": bond["closeness"] * (1 - math.exp(-silence / 6)), "usual_wait": usual_wait(db),
             "talkative": 2.5 * draw(seed, "talkative", day_of(now)) ** 1.7}

@@ -1,0 +1,199 @@
+# The base: every feeling anyone can have. Everyone has all of them, in different amounts.
+# A character changes what is different about them in character/heart.toml, and can add feelings of their own.
+#
+# pleasant  -1 awful, 1 wonderful. Together these make the mood
+# lasts     days until it is half as strong
+# leans     who feels it more. A trait at 1 adds half of this, at 0 takes half off
+# moves     what it makes someone want, from -1 to 1:
+#           effort  work and goals        people     anyone's company      them  the one it is about
+#           outside getting out           comfort    home and easy things  new   something not done lately
+#           reach_out writing to you      play       teasing and joking
+# says      how it is put when it is told: low, cross, hurt, fond or ugly. Left out: nobody would bring it up
+# private   how hard it is to let anyone see it, from 0 to 1
+# readiness how easily this one person feels it. 1 is ordinary, 0 is never. Only makes sense in heart.toml
+
+# --- Good to feel
+[happy]
+pleasant = 1.0
+lasts = 1.0
+leans = { extraversion = 0.4 }
+moves = { effort = 0.6, play = 0.5, reach_out = 0.2 }
+
+[relieved]
+pleasant = 0.8
+lasts = 1.0
+moves = { effort = 0.3, reach_out = 0.2 }
+
+[proud]
+pleasant = 0.8
+lasts = 2.0
+leans = { conscientiousness = 0.3 }
+moves = { effort = 0.7, reach_out = 0.3 }
+
+[excited]
+pleasant = 0.8
+lasts = 0.7
+leans = { extraversion = 0.4, openness = 0.3 }
+moves = { effort = 0.7, new = 0.5, reach_out = 0.5, comfort = -0.4 }
+
+[curious]
+pleasant = 0.4
+lasts = 1.5
+leans = { openness = 0.8 }
+moves = { new = 0.8, effort = 0.4 }
+
+[hopeful]
+pleasant = 0.5
+lasts = 3.0
+leans = { neuroticism = -0.4 }
+moves = { effort = 0.6 }
+
+[grateful]
+pleasant = 0.7
+lasts = 3.0
+leans = { agreeableness = 0.6 }
+says = "fond"
+private = 0.15
+moves = { them = 0.8, reach_out = 0.3 }
+
+[tender]
+pleasant = 0.7
+lasts = 2.0
+leans = { agreeableness = 0.5 }
+says = "fond"
+private = 0.3
+moves = { them = 0.6, reach_out = 0.5 }
+
+[amused]
+pleasant = 0.6
+lasts = 0.3
+leans = { extraversion = 0.3 }
+moves = { play = 0.8, reach_out = 0.3 }
+
+# --- Both at once
+[nostalgic]
+pleasant = 0.1
+lasts = 0.7
+moves = { reach_out = 0.5, comfort = 0.3, new = -0.3 }
+
+# --- Hard to feel
+[down]
+pleasant = -1.0
+lasts = 3.0
+leans = { neuroticism = 0.5 }
+says = "low"
+private = 0.3
+moves = { people = 0.6, effort = -0.6, comfort = 0.4, play = -0.5 }
+
+[hurt]
+pleasant = -1.0
+lasts = 30.0
+says = "hurt"
+private = 0.35
+moves = { them = -0.5 }
+
+[disappointed]
+pleasant = -0.6
+lasts = 2.0
+says = "hurt"
+private = 0.2
+moves = { effort = -0.2, them = -0.3 }
+
+[angry]
+pleasant = -0.8
+lasts = 0.5
+leans = { agreeableness = -0.9, neuroticism = 0.5 }
+says = "cross"
+private = 0.1
+moves = { them = -1.0, people = -0.4, outside = 0.5, play = -1.0, reach_out = -0.4 }
+
+[bitter]
+pleasant = -0.7
+lasts = 12.0
+leans = { agreeableness = -0.9 }
+says = "cross"
+private = 0.4
+moves = { them = -0.7, people = -0.3, play = -0.5 }
+
+[frustrated]
+pleasant = -0.5
+lasts = 0.4
+leans = { neuroticism = 0.5 }
+says = "cross"
+private = 0.0
+moves = { effort = -0.4, outside = 0.4 }
+
+[worried]
+pleasant = -0.7
+lasts = 3.0
+says = "low"
+private = 0.1
+moves = { effort = -0.3, play = -0.8 }
+
+[afraid]
+pleasant = -0.8
+lasts = 1.0
+leans = { neuroticism = 0.8 }
+says = "low"
+private = 0.5
+moves = { new = -0.6, comfort = 0.6, people = 0.3, play = -0.6 }
+
+[lonely]
+pleasant = -0.6
+lasts = 0.5
+leans = { extraversion = 0.5 }
+says = "low"
+private = 0.5
+moves = { people = 0.9, reach_out = 0.7 }
+
+[bored]
+pleasant = -0.3
+lasts = 0.4
+leans = { openness = 0.5 }
+moves = { new = 0.9, outside = 0.3 }
+
+[embarrassed]
+pleasant = -0.4
+lasts = 0.3
+leans = { neuroticism = 0.5 }
+moves = { people = -0.5 }
+
+[guilty]
+pleasant = -0.7
+lasts = 3.0
+leans = { agreeableness = 0.7, conscientiousness = 0.4 }
+says = "ugly"
+private = 0.55
+moves = { them = 0.9, play = -0.5 }
+
+[ashamed]
+pleasant = -0.9
+lasts = 3.0
+leans = { neuroticism = 0.6, conscientiousness = 0.3 }
+says = "ugly"
+private = 0.85
+moves = { people = -0.7, reach_out = -0.6, play = -0.6, comfort = 0.4 }
+
+[envious]
+pleasant = -0.5
+lasts = 1.5
+leans = { agreeableness = -0.5 }
+says = "ugly"
+private = 0.8
+moves = { them = -0.3, effort = 0.3 }
+
+[jealous]
+pleasant = -0.8
+lasts = 2.0
+leans = { neuroticism = 0.6 }
+says = "ugly"
+private = 0.8
+moves = { them = -0.3, play = -0.4 }
+
+[overwhelmed]
+pleasant = -0.8
+lasts = 0.6
+leans = { neuroticism = 0.7 }
+says = "low"
+private = 0.3
+moves = { effort = -1.0, people = -0.3, comfort = 0.8 }

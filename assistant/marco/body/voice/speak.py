@@ -28,9 +28,10 @@ def send(db, seed, world, now, kind, voice, decision=None, news=None, cause=None
 
 def tell_someone_else(db, now, person, cause):
     """Good news does not wait for one friend: others hear it when they meet."""
-    news = db.execute("SELECT * FROM news WHERE told_other IS NULL AND weight >= 0.4 AND minute > ? ORDER BY weight DESC, id",
+    news = db.execute("SELECT * FROM news WHERE told_other IS NULL AND weight >= 0.4 AND minute > ?"
+                      " AND event_id NOT IN (SELECT id FROM event WHERE kind IN ('stirred', 'face')) ORDER BY weight DESC, id",
                       (now - 5 * DAY,)).fetchone()
     if news and person != "you":
         db.execute("UPDATE news SET told_other = ? WHERE id = ?", (person, news["id"]))
         what = db.execute("SELECT text FROM event WHERE id = ?", (news["event_id"],)).fetchone()[0]
-        add_event(db, now, "told_other", f"tells {person} the news: {what}", {}, cause_id=cause)
+        add_event(db, now, "told_other", f"tells {person} the news: {what}", {"mark": "listened", "with": person}, cause_id=cause)

@@ -37,14 +37,14 @@ def phone_moment(db, seed, world, profile, state, now):
         set_next_look(db, doing["until"] + 3 + int(25 * draw(seed, now, "after waking")))
         return
     us = load(db, seed, now)
-    collect_news(db, us)
+    collect_news(db, seed, world, profile, us, state)
     us = load(db, seed, now)
     unread = db.execute("SELECT * FROM text WHERE sender = 'you' AND read_at IS NULL ORDER BY id").fetchall()
     if unread:
-        read_and_answer(db, seed, world, state, us, now, unread)
+        read_and_answer(db, seed, world, profile, state, us, now, unread)
     else:
         pretend_friend.maybe_write_first(db, seed, world, now)
-        stop_waiting(db, world, profile, us, now)
+        stop_waiting(db, seed, world, profile, us, state, now)
         maybe_text(db, seed, world, profile, state, us, now)
     chatting = us["phone"]["chat_left"] > 0 and us["silence"] < 0.05
     gap = 3 + 8 * draw(seed, now, "gap") if chatting else (25 + 110 * draw(seed, now, "gap")) / (0.6 + 0.5 * us["talkative"])
@@ -73,4 +73,4 @@ def you_say(db, seed, world, state, now, words, tone, plan=None, plan_days=None)
     if not (doing and doing["option"] in ("sleep", "nap")):
         us = load(db, seed, now)
         busy = 12 if doing and doing["option"] == "work" else 4
-        set_next_look(db, now + 1 + int(busy * (1 + 6 * us["total"]["hurt"]) * draw(seed, now, "notices")))
+        set_next_look(db, now + 1 + int(busy * (1 + 6 * us["upset"]) * draw(seed, now, "notices")))

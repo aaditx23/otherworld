@@ -10,21 +10,22 @@ import re
 from body.outside.clock import DAY
 
 FADED = 0.05                      # below this a memory does not come up by itself
+NEVER_BELOW = 0.2                 # a core memory keeps this much of its weight, in the background
 COMMON = set("the a an and or but for with was were are you your i'm it's its this that have has had not just how "
              "what when who did does can all out get got going been from they them she her his him too really very "
              "there then than about into over some more much like know think will would could should yes okay haha "
              "hahaha one day today now time good nice great love".split())
 
 
-def keep(db, event, words, about, importance, tone):
+def keep(db, event, words, about, importance, tone, core=0, guard=0):
     same = db.execute("SELECT * FROM memory WHERE words = ?", (words,)).fetchone()
     if same:                                            # it happened again: one stronger memory, not two
         db.execute("UPDATE memory SET recalled_at = ?, recalls = recalls + 1, importance = max(importance, ?) WHERE id = ?",
                    (event["minute"], importance, same["id"]))
         return
-    row = db.execute("INSERT INTO memory (person_id, minute, words, about, importance, tone, event_id, recalled_at, recalls)"
-                     " VALUES (1, ?, ?, ?, ?, ?, ?, ?, 0)",
-                     (event["minute"], words, " ".join(sorted(set(about))), importance, tone, event["id"], event["minute"])).lastrowid
+    row = db.execute("INSERT INTO memory (person_id, minute, words, about, importance, tone, event_id, recalled_at, recalls, core, guard)"
+                     " VALUES (1, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?)",
+                     (event["minute"], words, " ".join(sorted(set(about))), importance, tone, event["id"], event["minute"], core, guard)).lastrowid
     db.execute("INSERT INTO memory_words (rowid, words, about) VALUES (?, ?, ?)", (row, words, " ".join(about)))
 
 
@@ -36,11 +37,13 @@ def tags(text):
 def strength(memory, now):
     """Big moments last for months, small ones for weeks, and recalling one renews it."""
     halves_in = 12 * (1 + 10 * memory["importance"] ** 2) * (1 + 0.5 * min(6, memory["recalls"]))
-    return memory["importance"] * 0.5 ** ((now - memory["recalled_at"]) / DAY / halves_in)
+    now_left = memory["importance"] * 0.5 ** ((now - memory["recalled_at"]) / DAY / halves_in)
+    core = "core" in memory.keys() and memory["core"]
+    return max(now_left, NEVER_BELOW * memory["importance"]) if core else now_left
 
 
-def recall(db, now, cue="", most=6, older_than=0):
-    """The few memories that fit best now, each with the reasons it came up."""
+def recall(db, now, cue="", most=6, older_than=0, trust=1):
+    """The few memories that fit best now, each with the reasons it came up. With less trust, private ones stay out."""
     pool, limit = {}, now - older_than * DAY
     for query in ("ORDER BY minute DESC, id DESC LIMIT 40", "ORDER BY importance DESC, id DESC LIMIT 40",
                   "ORDER BY recalled_at DESC, id DESC LIMIT 20"):
@@ -55,6 +58,8 @@ def recall(db, now, cue="", most=6, older_than=0):
             pool[row["id"]] = (dict(row), row["fit"] / found[0]["fit"] if found[0]["fit"] else 1.0)
     options = []
     for memory, fit in pool.values():
+        if memory["guard"] > trust:
+            continue
         parts = {"strength": round(strength(memory, now), 3), "fits": round(0.8 * fit, 3)}
         if parts["strength"] >= FADED or fit > 0.5:     # a good reminder brings back even a faded one
             options.append({**memory, "parts": parts, "score": round(sum(parts.values()), 3)})

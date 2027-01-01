@@ -4,14 +4,23 @@ import json
 
 from body.brain import mind as minds
 from body.brain.choose import pick
+from body.brain.crossroads import come_to_one
 from body.brain.day_to_day import score_all
+from body.brain.growth import grow
+from body.brain.news import collect_news
 from body.brain.sleep import tidy_the_day
 from body.diary.record import add_event, pack
 from body.hands import work
 from body.heart import friendship
+from body.heart.company import with_this_inside
+from body.heart.feelings import urges
+from body.heart.sides import daily_urges
+from body.heart.stirring import mull
+from body.heart.temper import with_someone
 from body.outside.clock import DAY, day_of
 from body.outside.town import is_raining
 from body.senses import noticing, phone
+from body.senses.inside import notice_self
 from body.vitals import needs
 from body.vitals.illness import fall_ill, is_ill
 from body.voice.speak import tell_someone_else
@@ -39,7 +48,10 @@ def start_action(db, seed, world, profile, state):
     now = state["minute"]
     mind = minds.load(db, world, now)
     us = friendship.load(db, seed, now)
-    mind["mood"] = us["mood"] if us else 0
+    wishes, towards = urges(profile, us["feelings"]) if us else ({}, {})
+    for want, sides in daily_urges(profile).items():
+        wishes.setdefault(want, {}).update(sides)
+    mind["urges"] = wishes, towards
     fall_ill(db, seed, world, now)
     options = score_all(seed, world, profile, state, recent_actions(db, now), mind)
     chosen = pick(seed, now, options)
@@ -84,9 +96,27 @@ def finish_action(db, seed, world, profile, state):
     result = work.after_action(db, seed, world, profile, state, world["actions"][name], name, person)
     if result:
         data["result"] = result
+    if result in work.WENT_WRONG:
+        data |= {"means": "set_back", "weight": 0.35}
     add_event(db, now, "finish", doing["text"], data, cause_id=doing["event_id"])
     if person and phone.next_moment(db) is not None:
         tell_someone_else(db, now, person, doing["event_id"])
     if name == "sleep" and phone.next_moment(db) is not None:
         tidy_the_day(db, world, now)
+    if name == "sleep":
+        grow(db, world, profile, now)
     state["minute"], state["doing"] = now, None
+    if name not in ("sleep", "nap") and phone.next_moment(db) is not None:
+        let_it_sink_in(db, seed, world, profile, state, now, person, doing["event_id"])
+
+
+def let_it_sink_in(db, seed, world, profile, state, now, person, cause):
+    """How what just happened lands, and what that does to the people nearby and to what was felt already."""
+    notice_self(db, state, now)
+    us = friendship.load(db, seed, now)
+    come_to_one(db, seed, world, profile, us, state, now, cause)
+    collect_news(db, seed, world, profile, us, state)
+    if person:
+        if not with_someone(db, seed, world, profile, now, person, cause):
+            with_this_inside(db, seed, world, profile, state, now, person, cause)
+    mull(db, seed, profile, friendship.load(db, seed, now), state, now, alone=not person)

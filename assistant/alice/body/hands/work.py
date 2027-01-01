@@ -10,6 +10,7 @@ from body.brain.goals import wood
 from body.brain.mind import fact
 from body.diary.record import add_event
 from body.heart.closeness import grow_closer
+from body.heart.nature import toward
 from body.outside.chance import draw
 from body.outside.clock import DAY
 from body.outside.town import hours_a_week
@@ -20,6 +21,7 @@ SERVES = {"ask": "learn", "lesson": "learn", "buy": "learn", "book": "learn", "a
           "materials": "make", "make": "make", "earn": "save", "pay": "save", "help": "befriend"}
 ASK_AGAIN_AFTER = 14 * DAY
 SPEED = {"lesson": 1.6, "book": 1.0, "alone": 0.4, "make": 1.0}
+WENT_WRONG = ("gets stuck", "spoils a piece")
 STUCK = {"lesson": 0.15, "book": 0.27, "alone": 0.45, "make": 0.1}
 
 
@@ -141,7 +143,7 @@ def after_action(db, seed, world, profile, state, action, name, person):
 def ask(db, seed, world, profile, mind, row, what, person, now, cause):
     someone = world["people"][person]
     level = someone.get("teaches", {}).get(what, 0)
-    chance = (someone.get("agrees", 0) + 0.4 * (profile["traits"]["agreeableness"] - 0.5)
+    chance = (someone.get("agrees", 0) + 0.4 * (toward(profile, "agreeableness", mind["closeness"].get(person, 0)) - 0.5)
               + 0.4 * mind["closeness"].get(person, 0))
     agreed = level > row["step"] and draw(seed, now, person, "agrees") < chance
     if agreed:
@@ -150,7 +152,12 @@ def ask(db, seed, world, profile, mind, row, what, person, now, cause):
         text = f"{person} knows {what} but would rather not teach"
     else:
         text = f"{person} cannot help with this part of {what}"
-    news = {"news": {"weight": 0.35, "good": True, "words": say_it(world, "news", "teacher", person=person, what=what)}} if agreed else {}
+    news = {}
+    if agreed:
+        news = {"news": {"weight": 0.35, "good": True, "words": say_it(world, "news", "teacher", person=person, what=what)},
+                "mark": "kindness", "with": person}
+    elif level > row["step"]:
+        news = {"mark": "refused", "means": "refused", "weight": 0.35, "with": person}
     event = add_event(db, now, "told", text, news, cause_id=cause)
     minds.learn_fact(db, now, person, f"teaches {what}", level, f"told by {person}", event)
     minds.learn_fact(db, now, person, f"agreed {what}", agreed, f"told by {person}", event)
@@ -192,7 +199,7 @@ def work(db, seed, world, profile, state, row, goal, way, doing, now, cause):
         goals.finish(db, world, row, now, cause)
         return f"finishes it and sells it for {goal['earns']} coins" if "earns" in goal else "finishes it"
     add_event(db, now, "step", f"has learned {step}", {"news": {
-        "weight": 0.4, "good": True, "words": say_it(world, "news", "learned", what=goal["what"], step=step)}}, cause_id=cause)
+        "weight": 0.4, "good": True, "words": say_it(world, "news", "learned", what=goal["what"], step=step)}, "mark": "learned"}, cause_id=cause)
     goals.set_motivation(db, row, 0.12)
     db.execute("UPDATE goal SET step = step + 1, hours = 0 WHERE id = ?", (row["id"],))
     if level == len(skill["steps"]):

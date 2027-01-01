@@ -1,0 +1,256 @@
+# The base: how one feeling can lead to another, and how several can mix into something new.
+# Most of the time, nothing follows. Change these for one person in character/heart.toml, where
+# off = true takes one away.
+#
+# from     the feeling behind it. With several, all of them have to be there at once
+# to       what it turns into
+# chance   how often, for an ordinary person in an ordinary state, when the feeling is strong
+# share    how strong the new one is, next to the one behind it
+# close    only when it is about someone who matters
+# leans    what makes it likelier, as in meanings.toml
+#          also hiding: how much is felt that nobody has been told about
+# text     what goes on inside
+
+[anger_to_guilt]
+from = ["angry"]
+to = "guilty"
+chance = 0.25
+share = 0.6
+close = true
+leans = { agreeableness = 1.6, tired = -0.5 }
+text = "being this angry with someone who matters"
+
+[hurt_to_anger]
+from = ["hurt"]
+to = "angry"
+chance = 0.12
+share = 0.8
+leans = { agreeableness = -1.5, tired = 1, hungry = 0.7, neuroticism = 0.6 }
+text = "it should not have been allowed to hurt"
+
+[shame_to_anger]
+from = ["ashamed"]
+to = "angry"
+chance = 0.12
+share = 0.7
+leans = { agreeableness = -1.6, tired = 0.8, vanity = 1.5 }
+text = "someone else has to be to blame"
+
+[guilt_to_shame]
+from = ["guilty"]
+to = "ashamed"
+chance = 0.15
+share = 0.6
+leans = { neuroticism = 1.5, confidence = -1.5 }
+text = "what kind of person does that"
+
+[envy_to_shame]
+from = ["envious"]
+to = "ashamed"
+chance = 0.3
+share = 0.6
+leans = { agreeableness = 1.6, closeness = 0.5, kindness = 1 }
+text = "it is ugly to envy someone who matters"
+
+[jealousy_to_shame]
+from = ["jealous"]
+to = "ashamed"
+chance = 0.2
+share = 0.5
+leans = { agreeableness = 1.4, conscientiousness = 0.6 }
+text = "nobody owns their friends"
+
+[jealousy_to_anger]
+from = ["jealous"]
+to = "angry"
+chance = 0.15
+share = 0.7
+leans = { agreeableness = -1.6 }
+text = "so that is how little it meant"
+
+[sadness_to_loneliness]
+from = ["down"]
+to = "lonely"
+chance = 0.15
+share = 0.7
+leans = { extraversion = 1, needs_company = 1.5 }
+text = "nobody is here to tell"
+
+[loneliness_to_longing]
+from = ["lonely"]
+to = "nostalgic"
+chance = 0.2
+share = 0.8
+leans = { openness = 0.6, closeness = 0.6 }
+text = "it was not always this quiet"
+
+[longing_to_sadness]
+from = ["nostalgic"]
+to = "down"
+chance = 0.15
+share = 0.6
+leans = { neuroticism = 1.2, down = 1, lonely = 1 }
+text = "it is not coming back"
+
+[worry_to_fear]
+from = ["worried"]
+to = "afraid"
+chance = 0.12
+share = 0.7
+leans = { neuroticism = 1.6, tired = 0.8 }
+text = "imagining how bad it could be"
+
+[frustration_to_anger]
+from = ["frustrated"]
+to = "angry"
+chance = 0.15
+share = 0.9
+leans = { tired = 1.5, hungry = 1.2, agreeableness = -1, temper = 1.5, patience = -1 }
+text = "one thing too many"
+
+[embarrassment_to_laughter]
+from = ["embarrassed"]
+to = "amused"
+chance = 0.3
+share = 0.9
+leans = { confidence = 1.4, extraversion = 0.8, neuroticism = -1.2 }
+text = "all right, it was funny"
+
+[embarrassment_to_shame]
+from = ["embarrassed"]
+to = "ashamed"
+chance = 0.08
+share = 0.6
+leans = { confidence = -1.6, neuroticism = 1.4 }
+text = "going over it again and again"
+
+[pride_to_hope]
+from = ["proud"]
+to = "hopeful"
+chance = 0.25
+share = 0.7
+leans = { confidence = 1.2, neuroticism = -0.8 }
+text = "if this worked, what else could"
+
+[curiosity_to_excitement]
+from = ["curious"]
+to = "excited"
+chance = 0.25
+share = 0.8
+leans = { openness = 1.2 }
+text = "wanting to find out"
+
+[boredom_to_curiosity]
+from = ["bored"]
+to = "curious"
+chance = 0.3
+share = 0.9
+leans = { openness = 1.6 }
+text = "there must be something new to do"
+
+[relief_to_gratitude]
+from = ["relieved"]
+to = "grateful"
+chance = 0.15
+share = 0.7
+close = true
+leans = { agreeableness = 1.2 }
+text = "it could have gone another way"
+
+# --- Mixtures
+[hurt_and_anger]
+from = ["hurt", "angry"]
+to = "bitter"
+chance = 0.15
+share = 0.7
+leans = { agreeableness = -1.8, trust = -1 }
+text = "not letting this go"
+
+[joy_and_sadness]
+from = ["happy", "down"]
+to = "nostalgic"
+chance = 0.2
+share = 0.7
+text = "glad and sad about it at once"
+
+[joy_and_gratitude]
+from = ["happy", "grateful"]
+to = "tender"
+chance = 0.3
+share = 0.8
+leans = { agreeableness = 1 }
+text = "lucky to have people like this"
+
+[worry_and_guilt]
+from = ["worried", "guilty"]
+to = "afraid"
+chance = 0.2
+share = 0.8
+leans = { neuroticism = 1.4 }
+text = "what if it cannot be put right"
+
+[worry_and_frustration]
+from = ["worried", "frustrated"]
+to = "overwhelmed"
+chance = 0.25
+share = 1.0
+leans = { neuroticism = 1.2, tired = 1.2 }
+text = "too much at once"
+
+[sadness_and_shame]
+from = ["down", "ashamed"]
+to = "overwhelmed"
+chance = 0.2
+share = 0.9
+leans = { confidence = -1.2, tired = 1 }
+text = "hiding under a blanket sounds right"
+
+[fear_and_anger]
+from = ["afraid", "angry"]
+to = "jealous"
+chance = 0.2
+share = 0.8
+close = true
+leans = { closeness = 1, trust = -1.5 }
+text = "afraid of losing someone, and angry about it"
+
+# --- What they think of feeling something
+[fear_to_shame]
+from = ["afraid"]
+to = "ashamed"
+chance = 0.1
+share = 0.6
+leans = { vanity = 1.5, confidence = -1.5, courage = 1, hiding = 0.7 }
+text = "a grown person should not be this afraid"
+
+[loneliness_to_shame]
+from = ["lonely"]
+to = "ashamed"
+chance = 0.08
+share = 0.6
+leans = { confidence = -2, neuroticism = 1.5, hiding = 1 }
+text = "other people do not seem to have this"
+
+[sadness_to_guilt]
+from = ["down"]
+to = "guilty"
+chance = 0.07
+share = 0.5
+leans = { agreeableness = 1.5, kindness = 1, neuroticism = 1 }
+text = "others have it so much worse"
+
+[joy_and_worry]
+from = ["happy", "worried"]
+to = "guilty"
+chance = 0.15
+share = 0.6
+leans = { kindness = 1.5, closeness = 1 }
+text = "it feels wrong to have a good day right now"
+
+[hidden_to_loneliness]
+from = ["hurt"]
+to = "lonely"
+chance = 0.02
+share = 0.7
+leans = { hiding = 8, trust = -1 }
+text = "nobody even knows"

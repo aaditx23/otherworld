@@ -17,4 +17,4 @@ def fall_ill(db, seed, world, now):
     if is_ill(seed, world, day_of(now)) and not db.execute(
             "SELECT 1 FROM event WHERE kind = 'ill' AND minute > ?", (now - 10 * DAY,)).fetchone():
         news = {"weight": 0.5, "good": False, "words": say_it(world, "news", "ill")}
-        add_event(db, now, "ill", "comes down with something", {"news": news, "because": "illness comes by chance"})
+        add_event(db, now, "ill", "comes down with something", {"news": news, "means": "ill", "because": "illness comes by chance"})

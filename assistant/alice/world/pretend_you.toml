@@ -7,6 +7,8 @@ first = ["oi. what are you up to", "saw a goose. thought of you", "how's my favo
 warm = ["haha amazing, tell me everything!", "NO WAY. love that", "you're such an idiot, I miss you", "that made my day"]
 flat = ["nice", "ok", "cool"]
 sorry = ["sorry, crazy few days. I should have answered", "I'm so sorry I missed this"]
+ask = ["hey. are you really ok?", "no jokes for a second. how are you actually doing?"]
+listening = ["oh. thank you for telling me", "I'm here. tell me more if you want", "that sounds hard. I don't think less of you, you know"]     # after being told something hard
 hard_time = ["sorry I vanished. my dad has been in hospital"]
 
 [[plans]]

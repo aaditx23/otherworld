@@ -1,0 +1,39 @@
+# What made Marco who he is, before his life begins. Read once, at birth.
+# The one in alice/character/past.toml explains what each line does.
+
+[people.Nico]
+who = "his younger brother, who went out alone one morning and was never found"
+
+[people.Elsa]
+who = "his wife for nineteen years. She left, and was right to"
+
+[[memories]]
+age = 12
+what = "pulled in his first net alone"
+words = "I was twelve when I pulled my first net in alone. My father said 'hm'. Best thing he ever said to me"
+importance = 0.6
+good = true
+about = ["net", "father", "boat"]
+left = ["paying_your_way"]
+
+[[memories]]
+age = 26
+what = "waited three days on the bank for his brother"
+words = "I had a brother. Nico. Went out one morning and I was too tired to go with him. I waited three days"
+importance = 1.0
+good = false
+with = ["Nico"]
+about = ["brother", "drowned", "river", "storm"]
+left = ["the_ones_who_do_not_come_back", "phones"]
+trust_needed = 0.7
+
+[[memories]]
+age = 48
+what = "came home to an empty house after his wife left"
+words = "Elsa asked me to talk to her for nineteen years. Then she stopped asking"
+importance = 0.8
+good = false
+with = ["Elsa"]
+about = ["wife", "marriage", "empty", "house"]
+left = ["keeping_your_word"]
+trust_needed = 0.75

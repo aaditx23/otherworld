@@ -438,99 +438,364 @@ gives = { fun = 0.03 }
 # is part of their character: see [moments] in character/voice.toml. Moments they have
 # no words for still happen, but are not worth telling. weight: how much it matters.
 # hours: when it can happen, if not at any time.
+# kind: what it is, so that it can be taken in different ways. See body/heart/base/meanings.toml.
 [[moments]]
 place = "market"
 text = "sees a dog run off with a whole baguette"
+kind = "funny"
 weight = 0.3
 
 [[moments]]
 place = "market"
 text = "gets a free bag of plums from a stallholder"
+kind = "lucky"
 weight = 0.25
 
 [[moments]]
 place = "market"
 text = "waves at a stranger, thinking it was someone else"
+kind = "embarrassing"
 weight = 0.3
 
 [[moments]]
 place = "workshop"
 text = "glues a sleeve to a chair leg"
+kind = "embarrassing"
 weight = 0.35
 
 [[moments]]
 place = "workshop"
 text = "is praised by the boss for a perfect joint"
+kind = "praised"
 weight = 0.45
 
 [[moments]]
 place = "workshop"
 text = "ruins an order and has to stay calm about it"
+kind = "mistake"
 weight = 0.5
 good = false
 
 [[moments]]
 place = "workshop"
 text = "is snapped at by a customer"
+kind = "insulted"
 weight = 0.4
 good = false
 
 [[moments]]
 place = "river"
 text = "watches a heron catch a fish"
+kind = "beautiful"
 weight = 0.25
 
 [[moments]]
 place = "river"
 text = "passes the spot where the old school crowd used to swim"
+kind = "old_times"
 weight = 0.4
 good = false
 
 [[moments]]
 place = "river"
 text = "slips and sits down in the mud"
+kind = "embarrassing"
 weight = 0.3
 
 [[moments]]
 place = "river"
 text = "lands the biggest fish of the season"
+kind = "finished"
 weight = 0.45
 
 [[moments]]
 place = "river"
 text = "finds the nets cut"
+kind = "wronged"
 weight = 0.5
 good = false
 
 [[moments]]
 place = "market"
 text = "is overcharged for rope"
+kind = "wronged"
 weight = 0.35
 good = false
 
 [[moments]]
 place = "pub"
 text = "wins the pub quiz on a pure guess"
+kind = "lucky"
 weight = 0.45
 
 [[moments]]
 place = "pub"
 text = "hears an old school song on the jukebox"
+kind = "old_times"
 weight = 0.4
 
 [[moments]]
 place = "home"
 text = "burns the toast and sets off the alarm"
+kind = "embarrassing"
 weight = 0.3
 
 [[moments]]
 place = "home"
 text = "finds an old school photo behind a drawer"
+kind = "old_times"
 weight = 0.45
 
 [[moments]]
 place = "home"
 hours = [[20, 24]]
 text = "sits at the window, feeling a bit alone"
+kind = "alone"
 weight = 0.45
 good = false
+
+# Moments that could go either way, because two or more sides of someone want different things.
+# Which way they go depends on who they are and how their day is. Nobody always does the right thing.
+# someone: needs a person they know to be there, named {person}. weight: how much it matters.
+# acts_on: the good or bad side behind this way, from body/heart/base/sides.toml. usual: how common it is for anyone.
+# leans: what makes it likelier, as in meanings.toml. coins: what it brings or costs. closer: what it does between the two.
+# heard: {person} was there and knows. Without it, a wrong stays a secret until someone is told.
+[[crossroads]]
+place = "market"
+text = "is given too much change at a stall"
+weight = 0.4
+[crossroads.ways.give_it_back]
+acts_on = "honesty"
+text = "hands the extra coins back"
+usual = 0.1
+[crossroads.ways.keep_it]
+acts_on = "greed"
+text = "says nothing and keeps the extra coins"
+coins = 3
+leans = { tired = 0.5, angry = 0.7 }
+
+[[crossroads]]
+place = "market"
+text = "is asked for a few coins by a traveller with worn-out shoes"
+weight = 0.4
+[crossroads.ways.give]
+acts_on = "generosity"
+text = "gives what is there"
+coins = -2
+leans = { tender = 1, happy = 0.5 }
+[crossroads.ways.look_away]
+acts_on = "cowardice"
+text = "looks the other way until it is over"
+usual = 0.2
+[crossroads.ways.send_off]
+acts_on = "cruelty"
+text = "says something unkind about the shoes"
+usual = -0.7
+leans = { angry = 1.5, hungry = 0.5 }
+
+[[crossroads]]
+place = "market"
+someone = true
+text = "sees {person} struggling to pack up, with somewhere else to be"
+weight = 0.4
+[crossroads.ways.help]
+acts_on = "kindness"
+text = "stays and helps {person} carry everything"
+closer = 0.03
+leans = { closeness = 1, tired = -1 }
+[crossroads.ways.slip_past]
+acts_on = "laziness"
+text = "slips past before {person} looks up"
+leans = { tired = 1 }
+
+[[crossroads]]
+place = "workshop"
+text = "finds a mistake in a finished order that nobody else has noticed"
+weight = 0.5
+[crossroads.ways.own_up]
+acts_on = "honesty"
+text = "owns up to it"
+usual = 0.2
+leans = { courage = 1, afraid = -1 }
+[crossroads.ways.redo]
+acts_on = "diligence"
+text = "stays late and does it again"
+leans = { tired = -1.5 }
+[crossroads.ways.hope]
+acts_on = "deceit"
+text = "covers it up and hopes for the best"
+leans = { cowardice = 1, tired = 1 }
+
+[[crossroads]]
+place = "workshop"
+text = "is praised for something a colleague did"
+weight = 0.45
+[crossroads.ways.say_whose]
+acts_on = "honesty"
+text = "says whose work it really was"
+usual = 0.1
+leans = { humility = 1 }
+[crossroads.ways.enjoy]
+acts_on = "vanity"
+text = "smiles and lets it stand"
+leans = { ashamed = 0.7, envious = 1 }
+
+[[crossroads]]
+place = "workshop"
+text = "is asked the same question by the new apprentice for the fifth time"
+weight = 0.35
+[crossroads.ways.explain]
+acts_on = "patience"
+text = "explains it once more, slowly"
+usual = 0.1
+leans = { kindness = 0.5, tired = -0.5 }
+[crossroads.ways.bark]
+acts_on = "temper"
+text = "barks at the poor thing"
+leans = { tired = 1, hungry = 1, angry = 1.5, frustrated = 1.5 }
+
+[[crossroads]]
+place = "river"
+text = "sees a stranger fail to get a heavy boat up the bank"
+weight = 0.4
+[crossroads.ways.help]
+acts_on = "kindness"
+text = "goes over and pulls"
+usual = 0.2
+leans = { tired = -0.7 }
+[crossroads.ways.leave_it]
+acts_on = "laziness"
+text = "pretends to look at the water"
+leans = { tired = 0.7, extraversion = -0.5 }
+[crossroads.ways.watch]
+acts_on = "cruelty"
+text = "sits down to watch the show"
+usual = -0.3
+leans = { amused = 1 }
+
+[[crossroads]]
+place = "river"
+text = "finds a purse in the grass, with coins and a name in it"
+weight = 0.5
+[crossroads.ways.return_it]
+acts_on = "honesty"
+text = "brings it back to its owner"
+usual = 0.4
+[crossroads.ways.empty_it]
+acts_on = "greed"
+text = "keeps the coins and leaves the purse"
+coins = 8
+
+[[crossroads]]
+place = "river"
+text = "sees some children throw stones at the ducks"
+weight = 0.45
+[crossroads.ways.step_in]
+acts_on = "courage"
+text = "goes over and puts a stop to it"
+usual = 0.2
+leans = { angry = 0.7, kindness = 1 }
+[crossroads.ways.walk_on]
+acts_on = "cowardice"
+text = "walks on a little faster"
+
+[[crossroads]]
+place = "pub"
+someone = true
+text = "hears people make fun of {person}, who is just out of earshot"
+weight = 0.5
+[crossroads.ways.stand_up]
+acts_on = "loyalty"
+text = "tells them to stop"
+closer = 0.02
+leans = { closeness = 1.5, courage = 1 }
+[crossroads.ways.say_nothing]
+acts_on = "cowardice"
+text = "stares into a glass and says nothing"
+usual = 0.2
+[crossroads.ways.join_in]
+acts_on = "cruelty"
+text = "laughs along, and adds one"
+closer = -0.02
+leans = { envious = 1, bitter = 1, closeness = -1.5 }
+
+[[crossroads]]
+place = "pub"
+someone = true
+text = "hears {person} talk about a stroke of luck"
+weight = 0.4
+[crossroads.ways.be_glad]
+acts_on = "generosity"
+text = "buys {person} a drink on it"
+coins = -2
+closer = 0.02
+leans = { closeness = 1, happy = 0.5 }
+[crossroads.ways.sour]
+acts_on = "envy"
+text = "says that some people have it easy"
+heard = true
+closer = -0.02
+leans = { down = 1, ashamed = 0.7 }
+
+[[crossroads]]
+place = "pub"
+text = "tells a good story, and everyone wants to know how it ended"
+weight = 0.35
+[crossroads.ways.as_it_was]
+acts_on = "honesty"
+text = "tells it as it was"
+usual = 0.2
+[crossroads.ways.better]
+acts_on = "vanity"
+text = "comes out of it rather better than it happened"
+
+[[crossroads]]
+place = "home"
+text = "remembers a promise to mend the neighbour's fence"
+weight = 0.4
+[crossroads.ways.do_it]
+acts_on = "diligence"
+text = "fetches the hammer"
+leans = { tired = -1, overwhelmed = -1 }
+[crossroads.ways.tomorrow]
+acts_on = "laziness"
+text = "decides that tomorrow is also a day"
+leans = { tired = 1, overwhelmed = 1, down = 0.5 }
+
+[[crossroads]]
+place = "home"
+text = "is brought a letter that belongs next door, already half open"
+weight = 0.35
+[crossroads.ways.pass_it_on]
+acts_on = "honesty"
+text = "takes it next door unread"
+usual = 0.1
+[crossroads.ways.read_it]
+acts_on = "deceit"
+text = "reads it first"
+leans = { curious = 1, bored = 1.2 }
+
+[[crossroads]]
+place = "home"
+text = "breaks a jug that was only borrowed"
+weight = 0.45
+[crossroads.ways.say_so]
+acts_on = "honesty"
+text = "goes over and says so"
+[crossroads.ways.glue_it]
+acts_on = "deceit"
+text = "glues it and gives it back without a word"
+leans = { cowardice = 1 }
+
+[[crossroads]]
+place = "home"
+text = "hears someone crying on the other side of the wall"
+weight = 0.5
+[crossroads.ways.knock]
+acts_on = "kindness"
+text = "knocks with a cup of tea"
+leans = { courage = 1, lonely = 1 }
+[crossroads.ways.keep_still]
+acts_on = "cowardice"
+text = "keeps very still, and does nothing"
+usual = 0.2

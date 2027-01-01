@@ -2,6 +2,8 @@
 
 from body.brain import mind as minds
 from body.hands import work
+from body.heart import nature
+from body.heart.feelings import urge_parts
 from body.outside.chance import draw
 from body.outside.clock import DAY, day_of, hour_of, weekday_of
 from body.outside.town import in_hours, is_away, is_raining, is_there, walk_minutes
@@ -55,6 +57,9 @@ def score_one(seed, world, profile, state, recent, mind, name, action):
     planned = minutes = round(planned)
 
     # 2. Is it possible at all?
+    crossed, deep = nature.pulls(profile, name)
+    if crossed:
+        return blocked(crossed)
     if place != "home" and is_ill(seed, world, day_of(now)):
         return blocked("too ill to go out")
     if "goal" in action:
@@ -109,27 +114,26 @@ def score_one(seed, world, profile, state, recent, mind, name, action):
     parts = {"needs": relief(levels, gives, world)}
     if "goal" in action:
         parts |= goal_parts
-    if mind.get("mood") and "goal" in action:
-        parts["mood"] = 8 * mind["mood"]            # feeling good helps, feeling low makes it harder
-    elif mind.get("mood", 0) < 0 and "person" in action:
-        parts["mood"] = -10 * mind["mood"]          # and low moods send people to other people
     if "shifts" in action:
         parts["duty"] = 80 * traits["conscientiousness"]
     if "closer" in action and mind["closeness"].get(action["person"]):
         parts["fondness"] = 8 * mind["closeness"][action["person"]]
     if gives.get("company"):                        # company cheers some and tires others
-        parts["sociable"] = 100 * (traits["extraversion"] - 0.5) * gives["company"]
+        outgoing = nature.toward(profile, "extraversion", mind["closeness"].get(action.get("person"), 0))
+        parts["sociable"] = 100 * (outgoing - 0.5) * gives["company"]
     if "usual" in action:
         parts["habit"] = 15 if in_hours(hour, action["usual"]) else -10
     if hour >= 22 or hour < 5:                      # the body clock, separate from tiredness
         parts["night"] = 25 if name == "sleep" else -15 - 25 * (1 - levels["rest"])
     if name in profile["likes"] or name.split(":")[0] in profile["likes"]:
         parts["liking"] = 12 * profile["likes"].get(name, profile["likes"].get(name.split(":")[0], 0))
+    parts |= deep                                   # what they believe in, and what they are afraid of
     if not action.get("routine"):
         times = recent.get(name, [])
         idle_days = (now - times[-1]) / DAY if times else 7
         parts["novelty"] = 12 * traits["openness"] * min(1, idle_days / 7)
         parts["boredom"] = -18 * traits["openness"] * sum(max(0, 1 - (now - t) / (2 * DAY)) for t in times)  # wears off
+    parts |= urge_parts(mind.get("urges", ({}, {})), what_it_offers(world, name, action, recent, now), action.get("person"))
     parts["effort"] = -0.5 * walk
     if action.get("goal") in ("buy", "materials", "pay"):               # a rare, big purchase: compare with savings
         parts["price"] = -30 * action["cost"] / state["coins"]
@@ -140,3 +144,18 @@ def score_one(seed, world, profile, state, recent, mind, name, action):
     parts = {part: round(value, 2) for part, value in parts.items()}
     return {**option, "minutes": minutes, "gives": gives, "parts": parts,
             "score": round(sum(parts.values()), 2)}
+
+
+def what_it_offers(world, name, action, recent, now):
+    """What an option holds for someone who feels like effort, people, fresh air, comfort or something new."""
+    if name in ("sleep", "nap"):
+        return {}
+    place = world["places"][action["place"]]
+    offers = {"effort": 1 if "goal" in action else 0.5 if "shifts" in action else 0, "people": 1 if "person" in action else 0,
+              "outside": 1 if place.get("outdoors") else 0}
+    if "food" in action["gives"]:
+        return offers
+    times = recent.get(name, [])
+    offers["comfort"] = 1 if action["place"] == "home" and not offers["effort"] and "person" not in action else 0
+    offers["new"] = 0 if action.get("routine") else min(1, (now - times[-1]) / DAY / 7) if times else 1
+    return offers

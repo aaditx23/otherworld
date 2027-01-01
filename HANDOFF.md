@@ -16,10 +16,13 @@ Last updated: 1 January 2027
 ## Where things stand
 
 The person works without a language model. Alice has needs, work, goals, feelings, a friendship with
-the owner over text, and memories. All of it is ordinary Python code with rules and repeatable chance.
+the owner over text, and memories. New lives also begin with values, fears and a past, and everyone's nature slowly changes. They have 26 feelings, which depend on what
+something means to them, sometimes lead to each other, and change what they do. Everyone also has the same 16 good and bad sides in different amounts, and what they show others is not always what they feel. All of it is ordinary Python code with rules and repeatable chance.
 She picks her lines from a list and cannot understand free text yet.
 
-**Next step: a real voice.** See [below](#next-step-a-real-voice).
+**Next step:** a body that the person is aware of, with an appearance. Talk it through with the owner before building. The mind came
+first and all five agreed parts are built: many feelings, meaning, feelings that sometimes stir each other, good and bad sides in
+everyone, and showing or hiding what is felt. After the body comes [a real voice](#after-that-a-real-voice).
 
 ## Working on two computers
 
@@ -63,6 +66,14 @@ For experiments, never use her real life. Start a trial with `--save` and `--pre
 | Structure | The body is a framework that holds nobody. Character, world and life are plugged in from outside |
 | One folder is one person | A new person is a clone of the folder without the life |
 | Voice and nature | Voice can change at any time. Nature is set at birth and only changed by what they live through |
+| How far people change | They stay who they are, and become warm to a few. Changing at the core is rare but possible, and takes years |
+| Person before world | Work on the person first. Recreated characters live an ordinary life in the town for now |
+| A person, not an agent | They exist for nobody's task. To them, everything that happens is real: no undo, no reset, no knowing it is simulated |
+| Feelings depend | There are no fixed chains. Whether one feeling leads to another depends on the person, the moment and how strong it is. Mostly nothing follows |
+| Good and bad sides | Everyone has all of them, in different amounts. They are separate, not one dial from good to bad. Life and their own morals move them |
+| Showing and hiding | Decided per feeling and per person. Hiding it does not remove it. They may keep secrets from the owner, who can still look inside for now |
+| Mind before body | Finish mind and emotion first, then a body they are aware of |
+| Modular | Everyone shares a base, and a character file holds only what is different |
 | Time | The engine's own fast time for now. Real time comes much later |
 | Texting | Stays inside the engine for now. Real texting comes much later |
 | Language model | llama.cpp with Vulkan, one shared `llama-server`, on the home desktop. Not started |
@@ -82,17 +93,25 @@ These were expensive to get right. Tests guard most of them.
 - **Nobody knows what they were never told.** Each known fact stores its source.
 - **The body holds no name, no "she" and no line of speech.** A test fails if one leaks in.
 - **Older lives must open in newer code.** `upgrade()` in `body/diary/store.py` brings them up to date.
+- **Nature changes slowly.** One bad day must not show, and one friend must not change how someone treats everybody. The numbers
+  are at the top of `body/brain/growth.py`. Every change lists the events behind it.
+- **Feelings stay in proportion.** Most stir nothing, brooding stops after two weeks, and old hurts weigh on the mood less than fresh
+  ones. Without this, one unanswered text grew for four months. The numbers are in `body/heart/stirring.py` and `body/heart/base/`.
+- **Nobody is only good or only bad.** An ordinary person does the good thing about half the time, a mean one still sometimes. Doing what
+  they always do must not change them: only acting unlike themselves does. Otherwise everyone slowly turns into a saint.
+- **What is shown never changes what is felt.** Trust, hurt and choices go by the real feeling. Only the wording of a text goes by what is
+  shown (`upset_you_can_see` in `body/heart/showing.py`). Secrets only reach the owner through `own_up`.
 - **No claims of consciousness or real feelings.**
 
 ## How to change things safely
 
-- `sh assistant/run_tests.sh` runs all 32 tests: about 30 seconds on the desktop, two and a half minutes on the laptop.
+- `sh assistant/run_tests.sh` runs all 72 tests, in about five minutes on the laptop.
 - **When the behaviour should stay the same**, live several lives with the old and the new code, using different
   seeds and pretend friends, and compare every table row by row. The move to the body structure was checked this way.
 - **When the behaviour should change**, live a few trial years and read what happens. Numbers alone miss oddities.
 - `alice/body` and `marco/body` are separate copies and should stay the same. After changing one, replace the other.
 
-## Next step: a real voice
+## After that: a real voice
 
 1. **Test the models** on the home desktop, with the [test plan](research/02-models.md#test-plan). Ditto-8B goes first, then
    Qwen3.5-9B, Gemma 4 E4B, Ministral 3 8B, and Qwen3.5-4B as the small one. Setup and settings are in
@@ -120,9 +139,21 @@ desktop running.
 
 - She has only been tested with a pretend friend, so nobody knows yet whether she *feels* real.
 - Long chats repeat, and after a year or two so do her goals and small moments.
-- She never forgets a plan, replies late or has to apologise.
+- The Alice who is already living began before values, fears and the past existed. Her traits can grow, but she has none of those.
+- Growth was only tried with pretend friends. Whether its pace feels right over months of real texting is unknown.
+- Under `[in_words]` in `who.toml`, contradictions, habits and opinions steer nothing until there is a language model.
+- She never forgets a plan or replies late. She can snap and apologise, but what sets her off is still a short list of events.
+- People in town do not react to being snapped at, except by being a little less close.
+- There are 16 moments that could go either way, so they repeat after some months. They may own up to a glued jug, but nobody ever
+  finds out by themselves.
+- Only what goes wrong at such a moment can become a secret. Snapping at someone or giving up does not.
+- When they say how they feel, the words are general ("not my best day"). Saying what it is about needs the language model.
+- People in town listen or shrug by chance. They do not pass a secret on.
+- Jealousy and envy are rare, because little happens yet that would cause them.
+- Without a friend to text, a life has no feelings at all: they are only worked through when there is a phone.
 - Lessons come from fixed patterns. She keeps what you tell her but does not understand it.
 - Nobody has checked that the same seed gives the same life on Linux and on Windows. Rounding could differ slightly.
   Going on with a life on the other computer is fine either way, because what was lived is saved.
-- `run_tests.sh marco` fails two tests, on both old and new code, because they expect Alice's goals and small moments.
+- `run_tests.sh marco` fails two tests, because they expect someone like Alice. One wants her small moments. In the other, a healthy month,
+  he goes hungry a little too long, and when he is ill he is lonely, because he never phones anyone.
 - Changing the wording of a lesson in `voice.toml` makes her "learn" it again in the new words.

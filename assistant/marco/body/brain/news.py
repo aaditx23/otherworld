@@ -5,20 +5,31 @@ import math
 
 from body.brain import memory
 from body.heart.feelings import feel
+from body.heart.meaning import take, what_it_was
+from body.heart.nature import touch
+from body.heart.secrets import keep_quiet_about
 from body.outside.chance import draw
 from body.outside.clock import DAY, day_of
 
 
-def collect_news(db, us):
+def collect_news(db, seed, world, profile, us, state):
     """Turn what happened since the last look into feelings and things to tell."""
     last = us["phone"]["seen_event"]
     for event in db.execute("SELECT * FROM event WHERE id > ? ORDER BY id", (last,)).fetchall():
         last = event["id"]
-        news = json.loads(event["data"]).get("news")
+        data = json.loads(event["data"])
+        news = data.get("news")
+        if event["kind"] == "stirred":                   # the past brings its own feelings along
+            for name, share in sorted(data.get("feels", {}).items()):
+                feel(db, profile, event["minute"], name, data["weight"] * share, event["text"], event["id"])
         if news:
             db.execute("INSERT INTO news (person_id, event_id, minute, weight, good, words) VALUES (1, ?, ?, ?, ?, ?)",
                        (event["id"], event["minute"], news["weight"], news["good"], news["words"]))
-            feel(db, event["minute"], "happy" if news["good"] else "down", news["weight"], event["text"], event["id"])
+        if (news or "means" in data) and event["kind"] != "stirred":
+            more = touch(db, profile, us, event["minute"], event["id"], data.get("mark"), event["text"])
+            take(db, seed, profile, us, state, event["minute"], what_it_was(event, data), data.get("weight", (news or data)["weight"]) * more,
+                 event["text"] + (f", {data['result']}" if "result" in data else ""), event["id"], data.get("with"), data.get("acts_on"))
+            keep_quiet_about(db, world, event, data)
     db.execute("UPDATE phone SET seen_event = ? WHERE person_id = 1", (last,))
 
 

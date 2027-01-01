@@ -82,6 +82,8 @@ class PersonTest(unittest.TestCase):
         character |= {"name": "Robin", "traits": {**character["traits"], "extraversion": 0.2}}
         for part, lines in world["voice"].items():
             world["voice"][part] = {k: "ZZ " + v if isinstance(v, str) else ["ZZ " + line for line in v] for k, v in lines.items() if part != "ago"} or lines
+        for memory in character["past"]["memories"]:
+            memory["words"] = "ZZ " + memory["words"]
         world["voice"]["moments"] = {}                       # nothing small is worth telling them about
         db = store.create(self.folder / "robin.db", "1", copy.deepcopy(world), character)
         self.addCleanup(db.close)
@@ -93,7 +95,7 @@ class PersonTest(unittest.TestCase):
             self.assertTrue(words.startswith("ZZ "), words)
         self.assertFalse(db.execute("SELECT 1 FROM event WHERE text LIKE '%works at%' OR text LIKE 'she:%'").fetchone())
         self.assertTrue(db.execute("SELECT 1 FROM event WHERE text LIKE 'they:%'").fetchone())
-        self.assertTrue(db.execute("SELECT 1 FROM event WHERE kind = 'moment' AND data = '{}'").fetchone())
+        self.assertTrue(db.execute("SELECT 1 FROM event WHERE kind = 'moment' AND instr(data, 'news') = 0").fetchone())
 
 
 if __name__ == "__main__":

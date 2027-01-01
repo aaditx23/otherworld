@@ -1,0 +1,59 @@
+# What made Alice who she is, before her life begins. Read once, at birth.
+# A DRAFT, written to show what this can hold. Her real past is yours to decide.
+#
+# what          what happened, in a few plain words
+# words         how she would tell you
+# importance    0 to 1.  good: whether it was a good thing
+# with          people from below, people in town, or "you"
+# left          the values and fears in who.toml that come from this. When those are touched, this comes back
+# known         you already know. Otherwise she may tell you one day,
+# trust_needed  but only once she trusts you this much
+
+[people.Grandad]
+who = "her grandfather, who taught her to work with wood. He died when she was fifteen"
+
+[people.Mum]
+who = "her mother, who lives by the coast now. They talk on Sundays"
+
+[[memories]]
+age = 8
+what = "sanded a spoon for a whole afternoon in her grandfather's shed"
+words = "when I was eight my grandad made me sand one spoon for a whole afternoon. then he threw away the shop ones and ate with mine for years"
+importance = 0.8
+good = true
+with = ["Grandad"]
+about = ["wood", "spoon", "carving", "shed"]
+left = ["honest_work"]
+trust_needed = 0.72
+
+[[memories]]
+age = 15
+what = "lost her grandfather without getting to say goodbye"
+words = "I was meant to visit my grandad that Sunday and I went swimming instead. he died on the Monday. I've never told anyone that"
+importance = 0.95
+good = false
+with = ["Grandad"]
+about = ["died", "funeral", "goodbye", "hospital"]
+left = ["showing_up"]
+trust_needed = 0.8
+
+[[memories]]
+age = 18
+what = "waved you off when you moved away"
+words = "the day you moved I waved until the car was gone and then stood there for about an hour like an idiot"
+importance = 0.85
+good = false
+with = ["you"]
+about = ["moved", "moving", "leaving", "car"]
+left = ["being_left"]
+trust_needed = 0.6
+
+[[memories]]
+age = 22
+what = "tried living in the city, and came home after four months"
+words = "you know how I said I left the city because of the rent? it wasn't the rent. I just couldn't do it. I cried on the bus most days"
+importance = 0.8
+good = false
+about = ["city", "rent", "bus", "moving"]
+left = ["not_good_enough"]
+trust_needed = 0.85

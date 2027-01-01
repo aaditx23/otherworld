@@ -6,11 +6,12 @@ import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
 
-from body.brain import goals
-from body.diary.tables import FRIEND_SCHEMA, GOAL_SCHEMA, MEMORY_SCHEMA, SCHEMA, WANT_SCHEMA
+from body.brain import goals, past
+from body.diary.tables import FACE_SCHEMA, FRIEND_SCHEMA, GOAL_SCHEMA, HEART_SCHEMA, MEMORY_SCHEMA, NATURE_SCHEMA, SCHEMA, WANT_SCHEMA
 from body.doctor.birth_check import problems
 from body.folder import read_world
-from body.heart import friendship
+from body.heart import friendship, nature
+from body.heart.feelings import fades_out
 
 if os.name == "nt":
     import msvcrt
@@ -50,7 +51,25 @@ def upgrade(db):
             run_all(db, FRIEND_SCHEMA)
         if "memory" not in tables:
             run_all(db, MEMORY_SCHEMA)
+        if "nature" not in tables:
+            run_all(db, NATURE_SCHEMA)
+            nature.begin(db, json.loads(db.execute("SELECT profile FROM person").fetchone()[0]),
+                         db.execute("SELECT minute FROM world").fetchone()[0])
+        if "gone_at" not in {row["name"] for row in db.execute("PRAGMA table_info(feeling)")}:
+            run_all(db, HEART_SCHEMA)
+            deepen_feelings(db)
+        if "shown" not in tables:
+            run_all(db, FACE_SCHEMA)
         move_words_out(db)
+
+
+def deepen_feelings(db):
+    """Feelings from before they knew whom they were about."""
+    for f in db.execute("SELECT * FROM feeling").fetchall():
+        yours = f["name"] in ("hurt", "worried", "relieved")
+        db.execute("UPDATE feeling SET about = ?, pleasant = ?, against = ?, gone_at = ? WHERE id = ?",
+                   ("you" if yours else None, 1 if f["name"] in ("happy", "relieved") else -1, 1 if f["name"] == "hurt" else 0,
+                    fades_out(f["minute"], f["strength"], f["half_life"]), f["id"]))
 
 
 def connect(path):
@@ -80,14 +99,16 @@ def create(path, seed, world, character):
         world["actions"] = {k: v for k, v in world["actions"].items() if k != "work"}
     needs = {name: 0.7 for name in world["needs"]}
     with db:
-        run_all(db, SCHEMA + GOAL_SCHEMA + WANT_SCHEMA + FRIEND_SCHEMA + MEMORY_SCHEMA)
+        run_all(db, SCHEMA + GOAL_SCHEMA + WANT_SCHEMA + FRIEND_SCHEMA + MEMORY_SCHEMA + NATURE_SCHEMA + HEART_SCHEMA + FACE_SCHEMA)
         db.execute("INSERT INTO world VALUES (1, ?, ?, ?)", (str(seed), start, json.dumps(world)))
         db.execute("INSERT INTO person VALUES (1, ?, ?)", (character["name"], json.dumps(character)))
         db.execute(
             "INSERT INTO person_state VALUES (1, ?, 'home', ?, ?, NULL)",
             (start, character["coins"], json.dumps(needs)),
         )
+        past.begin(db, character)
         goals.begin(db, world, character, start)
+        nature.begin(db, character, start)
         friendship.begin(db, world, character, start)
     return db
 

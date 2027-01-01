@@ -29,6 +29,8 @@ def gather(db):
         order.append(name)
         days.setdefault(day_of(data["from"]), []).append(name)
         for need, low in data["low"].items():
+            if need == "rest" and name in ("sleep", "nap"):
+                continue                                # going to bed tired is the cure, not the problem
             critical[need] += minutes_below(data["before"][need], low, minutes)
             lowest[need] = min(lowest.get(need, 1), low)
     streak = best = 0

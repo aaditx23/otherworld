@@ -9,6 +9,7 @@ from body.brain import goals
 from body.brain import mind as minds
 from body.diary.record import add_event
 from body.hands.act import finish_action, start_action
+from body.heart.nature import as_now
 from body.outside.clock import DAY
 from body.senses import phone as phones
 from body.vitals import needs
@@ -17,8 +18,9 @@ from body.vitals import needs
 def load(db):
     world = db.execute("SELECT * FROM world").fetchone()
     person = db.execute("SELECT * FROM person WHERE id = 1").fetchone()
+    profile = as_now(db, json.loads(person["profile"]))
     db.rollback()                               # end the read, so others are not held up
-    return world["seed"], json.loads(world["content"]), json.loads(person["profile"])
+    return world["seed"], json.loads(world["content"]), profile
 
 
 def get_state(db):

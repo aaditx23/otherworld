@@ -1,6 +1,6 @@
 """Where this person's things are. Everything personal lies outside the body.
 
-character/  who they are and how they put things
+character/  who they are, what made them, and how they put things
 world/      where they live
 life/       what they have lived so far
 """
@@ -17,7 +17,13 @@ def read_toml(path):
 
 
 def read_character():
-    return read_toml("character/who.toml")
+    """Who they are when life begins. What happened before that is optional."""
+    character = read_toml("character/who.toml")
+    if (ROOT / "character/past.toml").exists():
+        character["past"] = read_toml("character/past.toml")
+    if (ROOT / "character/heart.toml").exists():
+        character["heart"] = read_toml("character/heart.toml")
+    return character
 
 
 def read_world(pretend_you=None):

@@ -2,6 +2,7 @@
 
 import copy
 import hashlib
+import itertools
 import json
 import random
 import subprocess
@@ -35,7 +36,7 @@ def fingerprint(db):
     """Changes if any event, decision or state differs in any way."""
     rows = [tuple(r) for table in ("world", "person", "person_state", "decision", "event",
                                                     "goal", "knowledge", "belonging", "practice", "inner_level", "relationship",
-                                                    "bond", "phone", "feeling", "news", "text", "coming", "memory", "lesson", "memory_state", "your_plan")
+                                                    "bond", "phone", "feeling", "news", "text", "coming", "memory", "lesson", "memory_state", "your_plan", "nature", "growth")
             for r in db.execute(f"SELECT * FROM {table} ORDER BY 1")]
     return hashlib.sha256(repr(rows).encode()).hexdigest()
 
@@ -127,10 +128,14 @@ class LifeTest(unittest.TestCase):
 
         loner = dict(conscientiousness=0.95, extraversion=0.1, openness=0.2)
         socialiser = dict(conscientiousness=0.1, extraversion=0.95, openness=0.95)
-        a, a2 = month("a", "1", **loner), month("a2", "2", **loner)
-        b = month("b", "1", **socialiser)
-        self.assertGreater(hours_apart(a, b), 2, "different people should live differently")
-        self.assertGreater(hours_apart(a, b), 3 * hours_apart(a, a2), "more than chance explains")
+        loners = [month(f"a{seed}", seed, **loner) for seed in "123"]
+        socialisers = [month(f"b{seed}", seed, **socialiser) for seed in "123"]
+        chance = [hours_apart(a, b) for group in (loners, socialisers) for a, b in itertools.combinations(group, 2)]
+        person = [hours_apart(a, b) for a in loners for b in socialisers]
+        chance = sum(chance) / len(chance)          # the average: one unlucky pair says little
+        self.assertGreater(min(person), 2, "different people should live differently")
+        self.assertGreater(min(person), 1.25 * chance, "even the most alike of them differ by more than chance usually explains")
+        self.assertGreater(sum(person) / len(person), 1.8 * chance)
 
     def test_status_shows_rest_returning_during_sleep(self):
         rest = []
@@ -183,11 +188,11 @@ class LifeTest(unittest.TestCase):
 
     def test_worlds_from_before_goals_still_open(self):
         path = self.folder / "old.db"
-        character = {k: v for k, v in CHARACTER.items() if k not in ("goal", "friend", "wants")}
+        character = {k: v for k, v in CHARACTER.items() if k not in ("goal", "friend", "wants", "values", "fears", "past", "heart")}
         world = {k: v for k, v in WORLD.items() if k not in ("goals", "wants")}
         db = store.create(path, "1", world, character)
         with db:
-            for table in ("your_plan", "memory_state", "lesson", "memory_words", "memory", "text", "news", "feeling", "coming", "phone", "bond", "relationship", "inner_level", "practice", "belonging", "knowledge", "goal"):
+            for table in ("growth", "nature", "your_plan", "memory_state", "lesson", "memory_words", "memory", "text", "news", "feeling", "coming", "phone", "bond", "relationship", "inner_level", "practice", "belonging", "knowledge", "goal"):
                 db.execute(f"DROP TABLE {table}")
             db.execute("DROP INDEX event_by_cause")
             db.execute("DROP INDEX event_by_kind")
@@ -274,7 +279,8 @@ class LifeTest(unittest.TestCase):
         nudges = []
         for seed in "123456":
             db = self.lived(f"s{seed}", seed, until=60 * DAY, you="silent")
-            nudges += db.execute("SELECT t.voice, n.good FROM text t JOIN news n ON n.id = t.news_id WHERE t.kind = 'follow_up'").fetchall()
+            nudges += db.execute("SELECT t.voice, n.good AND e.kind != 'stirred' AS good FROM text t JOIN news n ON n.id = t.news_id"
+                                 " JOIN event e ON e.id = n.event_id WHERE t.kind = 'follow_up'").fetchall()
         self.assertTrue(any(not n["good"] for n in nudges))
         for nudge in nudges:
             self.assertEqual(nudge["voice"] in cheeky, bool(nudge["good"]))

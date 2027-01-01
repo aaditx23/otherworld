@@ -1,0 +1,463 @@
+# The base: what the same thing can mean to different people, or to one person on different days.
+# When something happens, the meanings listed for it compete. What fits this person and this moment best
+# usually wins, with some chance. Change or add meanings for one person in character/heart.toml.
+#
+# text   how it is taken
+# usual  how common this is for anyone. Most things are 0 to 2
+# leans  what makes it likelier (or less likely, below 0). Any of:
+#        a trait, a side from sides.toml, trust, closeness, confidence, a value or fear from who.toml, any feeling already there,
+#        or a state: tired, hungry, needs_company, needs_fun
+#        for did_wrong and did_right also by_ and a side, such as by_temper: when it came from that side
+# feels  the feelings it brings, as a share of how much the thing matters
+# forgives  for an apology: how much likelier it is accepted on the spot
+# trust  how much it changes trust in you. Left out: the usual amount for what happened
+#
+# The names in [brackets] are things that happen: [what happened.meaning]
+
+# --- You and them
+[let_down.busy]
+text = "you must have had a lot on"
+usual = 1.2
+leans = { trust = 3, agreeableness = 1.5, neuroticism = -1, hurt = -3, tired = -0.5, patience = 1 }       # wears thin after a few times
+feels = { hurt = 0.55, disappointed = 0.4 }
+trust = 0.5
+[let_down.not_important]
+text = "it did not matter to you"
+usual = 1
+leans = { trust = -2, confidence = -1, neuroticism = 1, down = 1 }
+feels = { hurt = 1.1, down = 0.3 }
+[let_down.careless]
+text = "you could not be bothered"
+usual = 0.4
+leans = { trust = -2, agreeableness = -3, angry = 1.5, hurt = 1, tired = 0.5, temper = 1.5 }
+feels = { angry = 0.9, hurt = 0.7 }
+trust = 1.4
+[let_down.said_too_much]
+text = "it was too much to put on you"
+usual = 0
+leans = { confidence = -2, neuroticism = 2, ashamed = 2, agreeableness = 1 }
+feels = { ashamed = 0.5, hurt = 0.5 }
+trust = 0.3
+[let_down.someone_better]
+text = "you have other people to talk to now"
+usual = -0.4
+leans = { neuroticism = 2, trust = -2, closeness = 1.5, jealous = 2, lonely = 1, envy = 1.5 }
+feels = { jealous = 0.8, hurt = 0.6 }
+
+[brushed_off.long_day]
+text = "you were probably tired"
+usual = 1.2
+leans = { trust = 2.5, agreeableness = 1.5, hurt = -3, patience = 1 }
+feels = { hurt = 0.5, disappointed = 0.4 }
+trust = 0.5
+[brushed_off.not_interested]
+text = "you were not interested"
+usual = 1
+leans = { trust = -2, confidence = -1, down = 1 }
+feels = { hurt = 1.0, down = 0.2 }
+[brushed_off.rude]
+text = "that was rude"
+usual = 0.3
+leans = { agreeableness = -3, angry = 2, tired = 0.8, hungry = 0.5, temper = 2, vanity = 1 }
+feels = { angry = 1.0, hurt = 0.5 }
+trust = 1.3
+[brushed_off.silly_me]
+text = "it was silly to make so much of it"
+usual = 0
+leans = { confidence = -2.5, neuroticism = 1.5, ashamed = 2 }
+feels = { embarrassed = 0.8, hurt = 0.5 }
+trust = 0.3
+
+[gone_quiet.something_happened]
+text = "something may have happened to you"
+usual = 1.5
+leans = { trust = 2, agreeableness = 1.5 }
+feels = { worried = 1.0 }
+[gone_quiet.cross_with_me]
+text = "you may be upset about something that was said"
+usual = 0.2
+leans = { neuroticism = 2, confidence = -2, guilty = 3 }
+feels = { worried = 0.7, afraid = 0.4 }
+[gone_quiet.drifting]
+text = "this is how people drift apart"
+usual = 0.2
+leans = { trust = -2, neuroticism = 1, lonely = 1, down = 1 }
+feels = { afraid = 0.6, down = 0.4, worried = 0.5 }
+
+[came_back.good_to_have_you]
+text = "what matters is that you are here"
+usual = 1.5
+leans = { agreeableness = 2, trust = 1, closeness = 1 }
+feels = { relieved = 1.0, tender = 0.3 }
+[came_back.about_time]
+text = "you cannot just walk back in"
+usual = 0
+leans = { agreeableness = -2, hurt = 2, angry = 2, bitter = 3, temper = 1 }
+feels = { relieved = 0.6, angry = 0.5 }
+
+[cared.seen]
+text = "you really listened"
+usual = 1.5
+leans = { trust = 1 }
+feels = { happy = 1.0, grateful = 0.4 }
+[cared.close]
+text = "nobody else gets it like you do"
+usual = 0.3
+leans = { closeness = 2, lonely = 2 }
+feels = { happy = 0.8, tender = 0.7 }
+[cared.just_polite]
+text = "you were only being nice"
+usual = -0.5
+leans = { trust = -2.5, confidence = -2, hurt = 1 }
+feels = { happy = 0.3 }
+
+[your_apology.means_it]
+text = "you mean it"
+usual = 1.3
+leans = { trust = 2, agreeableness = 1.5, bitter = -2, kindness = 1 }
+feels = { relieved = 0.5, tender = 0.3 }
+[your_apology.only_words]
+text = "words are easy"
+usual = 0
+leans = { trust = -2, agreeableness = -2, bitter = 2, angry = 1 }
+feels = { disappointed = 0.2 }
+forgives = 0.3
+
+[your_hard_time.poor_you]
+text = "you are carrying something heavy"
+usual = 1.5
+leans = { agreeableness = 1 }
+feels = { worried = 1.0, tender = 0.4 }
+[your_hard_time.misjudged_you]
+text = "you were struggling all along, and were thought badly of"
+usual = -1
+leans = { hurt = 4, angry = 3, bitter = 2, agreeableness = 1 }
+feels = { worried = 1.0, guilty = 0.7 }
+
+[your_good_news.glad]
+text = "you deserve it"
+usual = 1.6
+leans = { closeness = 1.5, agreeableness = 1.5, generosity = 1 }
+feels = { happy = 1.0, excited = 0.3 }
+[your_good_news.left_behind]
+text = "everyone else gets somewhere"
+usual = -0.5
+leans = { confidence = -2.5, agreeableness = -1, down = 2, ashamed = 2, envy = 3 }
+feels = { happy = 0.5, envious = 0.8 }
+
+# --- Their own doings
+[decided.cannot_wait]
+text = "this is going to be good"
+usual = 1
+leans = { openness = 1.5, confidence = 1.5 }
+feels = { excited = 0.9, curious = 0.3 }
+[decided.hope_so]
+text = "it could still go wrong"
+usual = 0.4
+leans = { neuroticism = 2, confidence = -2 }
+feels = { excited = 0.4, afraid = 0.4 }
+
+[finished.earned]
+text = "all that work was worth it"
+usual = 1.2
+leans = { confidence = 2, conscientiousness = 1, diligence = 1 }
+feels = { proud = 0.9, happy = 0.5 }
+[finished.got_away_with_it]
+text = "that was mostly luck"
+usual = 0
+leans = { confidence = -3, neuroticism = 1.5, humility = 1 }
+feels = { relieved = 0.8, happy = 0.3 }
+
+[gave_up.not_for_me]
+text = "it was not meant to be, and that is fine"
+usual = 0.7
+leans = { neuroticism = -2, confidence = 1 }
+feels = { down = 0.5, relieved = 0.4 }
+[gave_up.failed]
+text = "this is what always happens"
+usual = 0.5
+leans = { neuroticism = 2, confidence = -2.5, ashamed = 1 }
+feels = { ashamed = 0.7, down = 0.6 }
+[gave_up.never_had_a_chance]
+text = "nobody could have done it like that"
+usual = 0.2
+leans = { agreeableness = -2, angry = 2, vanity = 2.5 }
+feels = { angry = 0.5, disappointed = 0.6 }
+
+[learned.getting_there]
+text = "it is starting to make sense"
+usual = 1
+feels = { proud = 0.7, curious = 0.5 }
+
+[set_back.part_of_it]
+text = "that is part of learning"
+usual = 1.4
+leans = { neuroticism = -1.5, confidence = 1.5, tired = -1, patience = 1.5 }
+[set_back.annoying]
+text = "why does this never just work"
+usual = 0.6
+leans = { tired = 1.5, hungry = 1, neuroticism = 1, agreeableness = -1, temper = 1 }
+feels = { frustrated = 1.0 }
+[set_back.clumsy]
+text = "these hands are useless"
+usual = -0.2
+leans = { confidence = -2.5, ashamed = 2, down = 1 }
+feels = { frustrated = 0.5, ashamed = 0.4 }
+
+[did_wrong.unfair]
+text = "nobody deserves to be treated like that"
+usual = -0.4
+leans = { kindness = 2, agreeableness = 1, by_temper = 1.3, by_cruelty = 1.3, by_envy = 0.9 }
+feels = { guilty = 1.0 }
+[did_wrong.should_have]
+text = "it would have been so easy to do the right thing"
+usual = 0
+leans = { conscientiousness = 1, courage = 1, by_cowardice = 1.2, by_laziness = 0.6 }
+feels = { guilty = 0.6, ashamed = 0.4 }
+[did_wrong.found_out]
+text = "what if it comes out"
+usual = -0.9
+leans = { neuroticism = 2, cowardice = 1.5, by_deceit = 1.6, by_greed = 1.4, by_vanity = 0.5 }
+feels = { afraid = 0.7, guilty = 0.4 }
+[did_wrong.only_human]
+text = "everyone does that now and then"
+usual = 0.5
+leans = { tired = 0.7, neuroticism = -1.5, humility = 0.5, by_laziness = 0.5, by_vanity = 0.6 }
+feels = { guilty = 0.25 }
+[did_wrong.awful_person]
+text = "only an awful person does that"
+usual = -0.7
+leans = { neuroticism = 2.5, confidence = -2.5, ashamed = 2, down = 1, by_cruelty = 0.6, by_envy = 0.5 }
+feels = { ashamed = 0.8, guilty = 0.5 }
+[did_wrong.deserved]
+text = "it had to be said"
+usual = -0.9
+leans = { agreeableness = -2, angry = 1.5, bitter = 2, cruelty = 2, by_temper = 1.2, by_envy = 0.8 }
+feels = { angry = 0.2 }
+[did_wrong.nobody_saw]
+text = "nobody will ever know"
+usual = -0.9
+leans = { deceit = 3, conscientiousness = -1, by_deceit = 1, by_greed = 1, by_laziness = 0.3 }
+feels = { relieved = 0.5, guilty = 0.15 }
+[did_wrong.why_bother]
+text = "why should it always be someone else who gets away with it"
+usual = -0.9
+leans = { greed = 2, envy = 2, bitter = 1.5, tired = 0.5, by_greed = 1 }
+feels = { relieved = 0.3, bitter = 0.3 }
+
+[did_right.right_thing]
+text = "it was the right thing to do"
+usual = 0.3
+leans = { confidence = 1, conscientiousness = 1, by_courage = 0.6, by_loyalty = 0.6 }
+feels = { proud = 0.8 }
+[did_right.nothing_special]
+text = "anyone would have done the same"
+usual = 0.2
+leans = { humility = 3, by_honesty = 0.4, by_diligence = 0.5 }
+feels = { relieved = 0.3 }
+[did_right.someones_day]
+text = "that made a difference to someone"
+usual = -0.7
+leans = { kindness = 1, lonely = 1, by_kindness = 1.3, by_generosity = 1.3, by_loyalty = 0.5 }
+feels = { happy = 0.7, tender = 0.4 }
+[did_right.clear_head]
+text = "better this way than lying awake over it"
+usual = -0.7
+leans = { neuroticism = 1.5, guilty = 1, by_honesty = 1.1, by_humility = 1.5 }
+feels = { relieved = 0.7 }
+[did_right.did_anyone_see]
+text = "a pity nobody saw that"
+usual = -0.3
+leans = { vanity = 4, humility = -1 }
+feels = { proud = 0.9, disappointed = 0.3 }
+[did_right.always_me]
+text = "why is it always the same person who does the right thing"
+usual = -0.5
+leans = { tired = 1.5, envy = 1.5, bitter = 2, humility = -1, by_diligence = 0.6, by_patience = 0.6 }
+feels = { frustrated = 0.6, proud = 0.3 }
+
+[ill.nuisance]
+text = "of all the times to be ill"
+usual = 1
+feels = { down = 0.7, frustrated = 0.3 }
+
+# --- Other people
+[kindness.generous]
+text = "that was kind"
+usual = 1
+feels = { grateful = 0.9, excited = 0.4 }
+
+[refused.fair_enough]
+text = "they have their reasons"
+usual = 1
+leans = { agreeableness = 1.5, confidence = 1 }
+feels = { disappointed = 0.7 }
+[refused.not_wanted]
+text = "asking was a mistake"
+usual = 0
+leans = { confidence = -2.5, neuroticism = 1.5, vanity = 1 }
+feels = { embarrassed = 0.8, hurt = 0.2 }
+
+[noticed.who_is_that]
+text = "someone new, with a story"
+usual = 1
+feels = { curious = 1.0 }
+
+# --- Small moments. world/town.toml says which kind each one is
+[good_thing.nice]
+text = "a good thing"
+usual = 1
+feels = { happy = 1.0 }
+[bad_thing.sad]
+text = "a sad thing"
+usual = 1
+feels = { down = 1.0 }
+[funny.laugh]
+text = "too good not to laugh at"
+usual = 1
+feels = { amused = 1.0, happy = 0.5 }
+[lucky.today_is_good]
+text = "some days are on your side"
+usual = 1
+feels = { happy = 1.0, excited = 0.3 }
+[beautiful.stop_and_look]
+text = "worth stopping for"
+usual = 1
+leans = { openness = 1 }
+feels = { happy = 0.7, curious = 0.4 }
+
+[embarrassing.laugh_it_off]
+text = "funny, give it an hour"
+usual = 0.8
+leans = { extraversion = 1.5, confidence = 2, neuroticism = -1.5 }
+feels = { amused = 0.9, embarrassed = 0.4 }
+[embarrassing.everyone_saw]
+text = "everyone saw"
+usual = 0.5
+leans = { neuroticism = 2.5, confidence = -2, tired = 0.5 }
+feels = { embarrassed = 1.3, ashamed = 0.2 }
+
+[praised.well_earned]
+text = "good work, and it was noticed"
+usual = 1
+leans = { confidence = 2, vanity = 1 }
+feels = { proud = 1.0, happy = 0.4 }
+[praised.if_they_knew]
+text = "if they knew how close it was to going wrong"
+usual = 0
+leans = { confidence = -3, neuroticism = 1, humility = 1 }
+feels = { happy = 0.5, embarrassed = 0.5 }
+
+[insulted.their_problem]
+text = "that says more about them"
+usual = 0.7
+leans = { confidence = 2, neuroticism = -2, agreeableness = 0.5, patience = 1 }
+feels = { frustrated = 0.6 }
+[insulted.how_dare_they]
+text = "nobody gets to talk like that"
+usual = 0.6
+leans = { agreeableness = -2, angry = 2, tired = 1, hungry = 0.7, vanity = 2, temper = 1.5 }
+feels = { angry = 1.3 }
+[insulted.maybe_true]
+text = "maybe they were right"
+usual = 0
+leans = { confidence = -3, neuroticism = 1.5, ashamed = 1 }
+feels = { ashamed = 0.6, down = 0.5 }
+
+[mistake.it_happens]
+text = "it happens to everyone"
+usual = 0.8
+leans = { neuroticism = -2, confidence = 1.5 }
+feels = { frustrated = 0.7, down = 0.3 }
+[mistake.should_know_better]
+text = "this should not happen any more"
+usual = 0.6
+leans = { conscientiousness = 2, neuroticism = 1, confidence = -1.5 }
+feels = { ashamed = 0.6, down = 0.6 }
+
+[wronged.someone_did_this]
+text = "someone did this on purpose"
+usual = 0.8
+leans = { agreeableness = -1.5 }
+feels = { angry = 1.1, down = 0.3 }
+[wronged.the_way_it_goes]
+text = "that is how it goes"
+usual = 0.5
+leans = { neuroticism = -1, agreeableness = 1 }
+feels = { disappointed = 0.8 }
+
+[old_times.good_days]
+text = "those were good days"
+usual = 1
+leans = { happy = 1, closeness = 1 }
+feels = { nostalgic = 1.0, happy = 0.5 }
+[old_times.gone]
+text = "that is gone now"
+usual = 0.6
+leans = { down = 2, lonely = 1.5, neuroticism = 1 }
+feels = { nostalgic = 0.7, down = 0.8 }
+
+[alone.too_quiet]
+text = "it is too quiet"
+usual = 1
+leans = { extraversion = 2, needs_company = 2, down = 1 }
+feels = { lonely = 1.0, down = 0.4 }
+[alone.peaceful]
+text = "quiet, for once"
+usual = 0.4
+leans = { extraversion = -3, needs_company = -2 }
+feels = { relieved = 0.5 }
+
+[restless.need_something]
+text = "every day is the same"
+usual = 1
+feels = { bored = 1.0 }
+
+# --- After showing something, or having it seen
+[understood.lighter]
+text = "it is lighter now that someone knows"
+usual = 1
+leans = { trust = 1, closeness = 0.5 }
+feels = { relieved = 0.9, grateful = 0.5 }
+[understood.close]
+text = "there are not many people to say this to"
+usual = 0
+leans = { closeness = 2, lonely = 1.5, down = 1 }
+feels = { tender = 0.9, grateful = 0.5 }
+[understood.too_much]
+text = "that should have stayed inside"
+usual = -0.5
+leans = { vanity = 1.5, trust = -2, extraversion = -1.5, neuroticism = 1 }
+feels = { embarrassed = 0.6, relieved = 0.3 }
+
+[judged.never_again]
+text = "never saying anything like that again"
+usual = 0.2
+leans = { trust = -2, vanity = 1, extraversion = -1 }
+feels = { hurt = 0.7, embarrassed = 0.5 }
+[judged.fair_enough]
+text = "what is there to say to that, anyway"
+usual = 0.3
+leans = { trust = 2, humility = 1, agreeableness = 1 }
+feels = { disappointed = 0.4 }
+[judged.looks_down]
+text = "this will be remembered"
+usual = 0
+leans = { confidence = -2, neuroticism = 2, ashamed = 1.5 }
+feels = { ashamed = 0.8, hurt = 0.4 }
+
+[seen_through.caught]
+text = "it was not supposed to show"
+usual = 0.2
+leans = { vanity = 1.5, trust = -0.5, extraversion = -1 }
+feels = { embarrassed = 0.7 }
+[seen_through.noticed]
+text = "someone noticed"
+usual = 0.3
+leans = { closeness = 1.5, lonely = 2, down = 1 }
+feels = { tender = 0.6, relieved = 0.5 }
+[seen_through.leave_me]
+text = "why can people not leave it alone"
+usual = -0.5
+leans = { agreeableness = -1.5, temper = 1, tired = 0.7, angry = 1 }
+feels = { frustrated = 0.7 }

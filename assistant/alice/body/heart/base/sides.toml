@@ -1,0 +1,133 @@
+# The base: the good and bad sides everyone has. Nobody is without any of them. People differ in how much
+# of each they have, and life moves the amounts. Both of a pair can be strong in the same person.
+# A character changes what is different about them in character/heart.toml: [sides.NAME] with level = 0 to 1.
+#
+# good      whether it is a good side. Acting on a bad one can weigh on someone
+# text      what it looks like
+# against   its opposite. Acting on one wears the other down a little
+# from      which traits someone is born with more of it. A trait at 1 adds half of this, at 0 takes half off
+# level     where it starts, if not at 0.5 and moved by traits
+# moves     what it pulls towards every day, as for feelings in feelings.toml
+# grows     what life does to it: what happened = how much. The names are the ones touched_by uses in who.toml
+
+[kindness]
+good = true
+text = "going out of the way for others"
+against = "cruelty"
+from = { agreeableness = 0.8 }
+grows = { kindness = 0.4, let_down = -0.3 }
+
+[honesty]
+good = true
+text = "telling it straight, even when it costs"
+against = "deceit"
+from = { conscientiousness = 0.5, agreeableness = 0.2 }
+grows = { kindness = 0.15 }
+
+[courage]
+good = true
+text = "doing it although it is frightening"
+against = "cowardice"
+from = { neuroticism = -0.6, extraversion = 0.2 }
+moves = { new = 0.3 }
+grows = { finished = 0.4, gave_up = -0.3 }
+
+[patience]
+good = true
+text = "letting things take their time"
+against = "temper"
+from = { agreeableness = 0.4, neuroticism = -0.5 }
+grows = { learned = 0.3 }
+
+[generosity]
+good = true
+text = "giving without counting"
+against = "greed"
+from = { agreeableness = 0.6, extraversion = 0.2 }
+grows = { kindness = 0.3, let_down = -0.15 }
+
+[humility]
+good = true
+text = "knowing when to say: that was wrong of me"
+against = "vanity"
+from = { agreeableness = 0.4, extraversion = -0.2 }
+grows = { gave_up = 0.2 }
+
+[diligence]
+good = true
+text = "doing it properly when nobody looks"
+against = "laziness"
+from = { conscientiousness = 0.9 }
+moves = { effort = 0.5 }
+grows = { finished = 0.5, learned = 0.2 }
+
+[loyalty]
+good = true
+text = "standing by people when it is awkward"
+against = "envy"
+from = { agreeableness = 0.5, conscientiousness = 0.3 }
+grows = { kindness = 0.3, came_back = 0.2, let_down = -0.3 }
+
+[cruelty]
+good = false
+text = "enjoying a little that it hurts"
+against = "kindness"
+level = 0.25
+from = { agreeableness = -0.5 }
+grows = { let_down = 0.2, kindness = -0.2 }
+
+[deceit]
+good = false
+text = "bending the truth when it is easier"
+against = "honesty"
+level = 0.35
+from = { conscientiousness = -0.4, agreeableness = -0.2 }
+
+[cowardice]
+good = false
+text = "looking away and hoping it passes"
+against = "courage"
+level = 0.45
+from = { neuroticism = 0.6, extraversion = -0.2 }
+moves = { new = -0.3 }
+grows = { gave_up = 0.3, finished = -0.3 }
+
+[temper]
+good = false
+text = "boiling over before thinking"
+against = "patience"
+level = 0.4
+from = { neuroticism = 0.5, agreeableness = -0.5 }
+
+[greed]
+good = false
+text = "taking a bit more than a fair share"
+against = "generosity"
+level = 0.35
+from = { agreeableness = -0.5 }
+grows = { kindness = -0.1 }
+
+[vanity]
+good = false
+text = "needing to be admired"
+against = "humility"
+level = 0.4
+from = { extraversion = 0.5, agreeableness = -0.2 }
+grows = { finished = 0.15 }
+
+[laziness]
+good = false
+text = "leaving it for later, or for someone else"
+against = "diligence"
+level = 0.4
+from = { conscientiousness = -0.8 }
+moves = { effort = -0.5, comfort = 0.4 }
+grows = { gave_up = 0.3, finished = -0.3 }
+
+[envy]
+good = false
+text = "not being able to stand that others have it better"
+against = "loyalty"
+level = 0.35
+from = { agreeableness = -0.3, neuroticism = 0.4 }
+grows = { let_down = 0.15, finished = -0.2 }

@@ -13,6 +13,9 @@ catch_up = ["right, you've missed things. {news}", "SO much to tell you. first: 
 
 share_also = ["oh and ALSO. {news}", "wait I forgot to say. {news}", "speaking of which. {news}"]
 
+# Something from her past, told when a thing that happened brings it back.
+open_up = ["can I tell you something? {news}", "don't make a big thing of this, ok. {news}", "this has been in my head all day. {news}"]
+
 follow_up = ["hello?? this is BIG", "you can't leave me hanging on this", "I'm just going to stare at my phone then", "did you see??", "blink twice if you're alive"]
 follow_up_small = ["you're ignoring me and it's RUDE", "I know you've seen that", "no comment? nothing? wow", "blink twice if you're alive"]
 follow_up_sad = ["you there?", "sorry, didn't mean to dump that on you", "it's ok if you're busy. just wanted to tell someone", "ignore me, I'm just being soppy"]
@@ -40,6 +43,33 @@ answer_hard_time = ["oh no. forget everything I said. are you ok?", "I'm so sorr
 answer_good_news = ["WHAT. that's AMAZING", "I'm so proud of you I could scream", "telling everyone I know. that's MY friend"]
 answer_glad = ["THERE you are!! I missed you", "look who it is 😭 hi", "you're alive!! hi hi hi"]
 answer_guarded = ["oh hi. long time", "hey you. was starting to wonder", "hi. good to hear from you"]
+
+# Losing their temper with you, and owning up to it later.
+snap = ["not now. I mean it", "can you not, today", "oh, NOW you're here. great", "I'm not in the mood for jokes"]
+apology = ["ok I was horrible to you. I'm sorry", "I snapped and you didn't deserve it. sorry", "can we rewind? I was being a cow. sorry"]
+
+# What she lets you see when something is going on inside. Saying it: tell_ and what it is about.
+# ugly: something she is not proud of feeling. fond: being fond of you.
+tell_low = ["honestly? I'm a bit low. don't know what to do with it", "not my best day. I feel a bit wobbly, if I'm honest", "can I be not-funny for a second? I'm not doing great"]
+tell_cross = ["I'm in a foul mood. it's not you. just so you know", "I am SO cross with someone right now. I need you to just say 'how dare they'"]
+tell_hurt = ["ok I'm going to say it. that hurt a bit", "I made a joke of it but it did sting, you know", "can I be honest? I felt a bit forgotten"]
+tell_fond = ["I don't say it enough, but I'm really glad you exist", "no joke attached: you matter to me. ok that's it, moving on"]
+tell_ugly = ["I'm not very proud of myself this week", "there's an ugly little feeling sitting on my chest and I don't like it", "do you ever feel something and think: wow, that's not very nice of me"]
+# Not quite saying it, or not at all. The names are in body/heart/base/showing.toml
+play_it_down = ["bit of a day. it's fine though. how's yours", "meh. nothing a bag of chips won't fix", "tiny bit grumpy. ignore me"]
+joke = ["currently one sad song away from becoming a country singer", "if anyone asks, I'm thriving. like a houseplant in a cupboard", "I'm fine, I'm just auditioning for the role of a wet towel 😂"]
+seem_fine = ["all good here!! tell me about YOU", "I'm fine! super fine. anyway. what's new with you", "nothing to report! all sunny"]
+say_little = ["hey. yeah. same old", "mm. not much", "tired. you?"]
+get_short = ["busy. what", "yeah ok. can we do this later", "fine. whatever"]
+hide_fond = ["you're alright, you know. for an idiot", "don't let it go to your head but you're tolerable"]
+slip = ["haha. yeah. sorry, bit distracted today. it's nothing", "sorry what? I was miles away", "I typed a whole thing and deleted it. never mind"]
+# Owning up. {news}: from [confess] below
+own_up = ["ok don't think badly of me. {news}", "I have to tell someone. {news}", "I did something and it's been bugging me. {news}"]
+own_up_late = ["I never told you this. {news}", "since we're being honest. ages ago: {news}"]
+answer_asked = ["I'm good. actually good! nice of you to ask though", "promise I'm ok. you'd know. probably", "yeah, really fine today. thanks for asking properly"]
+answer_understood = ["thanks. I needed to say that to someone", "ok. that actually helps. you're good at this", "thank you for not making it weird"]
+answer_judged = ["right. forget I said anything", "ok. never mind then", "cool. anyway"]
+
 bye = ["ok I've got to go be useful. talk later x", "right, off I go. be good", "work's calling. bye loser x"]
 
 [ago]
@@ -74,12 +104,37 @@ ill = "I'm ill. properly ill. blanket and self-pity ill"
 "finds an old school photo behind a drawer" = "found the school photo. your HAIR. I'm framing it"
 "sits at the window, feeling a bit alone" = "the house has felt a bit too quiet lately"
 
+# --- How she tells you what she is not proud of, once she does. Left: what she did, as in the crossroads of
+# world/town.toml. What is not here, she never tells you. {person}: who it was about.
+[confess]
+"says nothing and keeps the extra coins" = "I got too much change at the market and I just. walked off with it"
+"looks the other way until it is over" = "someone asked me for a few coins and I pretended to read a sign. there was no sign"
+"says something unkind about the shoes" = "I said something horrible about a stranger's shoes. to their face. who even am I"
+"slips past before {person} looks up" = "I saw {person} struggling with all that stuff and I ducked behind a cart"
+"covers it up and hopes for the best" = "I messed up an order and hid it instead of saying so. every time the door opens I think it's them"
+"smiles and lets it stand" = "boss praised me for something I didn't do, and I just stood there smiling"
+"barks at the poor thing" = "I shouted at the new apprentice for asking a question. an actual question. they're about twelve"
+"pretends to look at the water" = "someone was stuck with a boat and I suddenly found the river VERY interesting"
+"sits down to watch the show" = "I watched someone struggle with a boat for ten minutes and enjoyed it. I had snacks"
+"keeps the coins and leaves the purse" = "I found a purse. with a name in it. I didn't give it back"
+"walks on a little faster" = "some kids were throwing stones at the ducks and I just walked faster"
+"stares into a glass and says nothing" = "people were being nasty about {person} and I sat right there and said nothing"
+"laughs along, and adds one" = "they were making fun of {person} and I joined in. it got a laugh. I feel sick about it"
+"says that some people have it easy" = "{person} had some good news and I was a complete cow about it"
+"comes out of it rather better than it happened" = "you know my best pub story? about half of it is true"
+"decides that tomorrow is also a day" = "I promised next door I'd fix their fence. I've started walking round the back so they don't see me"
+"reads it first" = "I got a letter that was for next door. it was half open. I read it. all of it"
+"glues it and gives it back without a word" = "I broke a jug I'd borrowed, glued it, and gave it back like nothing happened"
+"keeps very still, and does nothing" = "I heard someone crying next door and I turned the tap on so I didn't have to hear it"
+
 # --- How she remembers things between the two of you.
 [memories]
 you_said = "you told me: {words}"
 ignored = "you never answered when I told you: {news}"
 brushed_off = "I told you this and you barely reacted: {news}"
 sorry = "you said sorry, and meant it"
+understood = "I told you something hard, and you were kind about it: {news}"
+judged = "I told you something hard and you shrugged: {news}"
 came_back = "you were gone for {days} days, and then you came back"
 
 # --- What life teaches her, once there is a pattern to notice.

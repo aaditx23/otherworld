@@ -58,13 +58,16 @@ def maybe_answer(db, seed, world, now, kind, text):
         return
     if db.execute("SELECT 1 FROM coming WHERE minute < ?", (now + 2 * DAY,)).fetchone():
         return                                            # already going to write
-    shortest, longest = (1, 6) if kind == "answer" and style["wait"][0] < 60 else style["wait"]
+    shortest, longest = (1, 6) if kind in ("answer", "confide", "slip", "own_up") and style["wait"][0] < 60 else style["wait"]
     minute = now + shortest + int((longest - shortest) * draw(seed, text, "you wait") ** 2)
     if hour_of(minute) < 7.5:                             # you sleep too
         minute += int((7.5 - hour_of(minute)) * 60) + int(60 * draw(seed, text, "you wake"))
     if start * DAY <= minute < end * DAY:
         return
     tone = style["tones"][int(draw(seed, text, "your tone") * len(style["tones"]))]
-    lines = world["pretend_lines"]["answers"][tone]
+    answers = world["pretend_lines"]["answers"]
+    if tone == "warm" and "ask" in answers and draw(seed, text, "you ask") < (0.7 if kind == "slip" else 0.015):
+        tone = "ask"                                      # a good friend notices, or just asks
+    lines = answers["listening"] if tone == "warm" and kind in ("confide", "own_up") and "listening" in answers else answers[tone]
     words = lines[int(draw(seed, text, "your words") * len(lines))]
     db.execute("INSERT INTO coming (minute, tone, words) VALUES (?, ?, ?)", (minute, tone, words))

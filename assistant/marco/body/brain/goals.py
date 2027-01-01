@@ -10,6 +10,7 @@ import json
 from body.brain import mind as minds
 from body.brain.choose import pick
 from body.diary.record import add_event, pack
+from body.heart import nature
 from body.heart.closeness import grow_closer
 from body.heart.wants import change_inner
 from body.outside.clock import DAY
@@ -139,7 +140,10 @@ def score_goal(db, world, profile, mind, now, name):
     if goal["kind"] == "befriend" and mind["closeness"][goal["person"]] >= 0.7 * goal["closeness"]:
         return blocked("already friends, or nearly")
 
-    inner, parts = mind["inner"], {}
+    crossed, parts = nature.pulls(profile, name)
+    if crossed:
+        return blocked(crossed)
+    inner = mind["inner"]
     for want, amount in sorted(goal["serves"].items()):
         parts[want] = 80 * profile["wants"][want] * (1 - inner[want]) * amount
     parts["confidence"] = 40 * (inner["confidence"] - goal["hard"])
@@ -170,7 +174,7 @@ def think(db, seed, world, profile, mind, now):
     reason = world["wants"][want]["text"].format(their=pronouns(world)["their"])
     text = f"decides to try again to {goal['text']}" if before and before["status"] != "finished" else f"decides to {goal['text']}"
     event = add_event(db, now, "goal", f"{text}: {reason}", {"news": {
-        "weight": 0.4, "good": True, "words": say_it(world, "news", "decided", goal=goal["mine"])}}, decision)
+        "weight": 0.4, "good": True, "words": say_it(world, "news", "decided", goal=goal["mine"])}, "means": "decided"}, decision)
     take_up(db, world, mind, now, chosen["option"], reason, 0.45 + 0.4 * mind["inner"]["confidence"], event)
 
 
@@ -211,7 +215,7 @@ def leave(db, world, profile, row, goal, done, now, because):
     text = (f"sets aside trying to {goal['text']}, for now" if aside else f"gives up trying to {goal['text']}")
     news = {"weight": 0.5 if aside else 0.65, "good": False,
             "words": say_it(world, "news", "on_hold" if aside else "gave_up", goal=goal["mine"])}
-    add_event(db, now, "goal", text, {"because": because, "news": news}, cause_id=row["event_id"])
+    add_event(db, now, "goal", text, {"because": because, "news": news, "mark": "gave_up", "wants": goal["serves"]}, cause_id=row["event_id"])
     db.execute("UPDATE goal SET status = ?, ended = ? WHERE id = ?", ("set aside" if aside else "dropped", now, row["id"]))
     change_inner(db, world, now, "confidence", -0.2 * (0.5 + profile["traits"]["neuroticism"]) * (1 - 0.5 * done))
     for want, amount in goal["serves"].items():         # getting part of the way counts for something
@@ -222,7 +226,8 @@ def finish(db, world, row, now, cause):
     goal = template(world, row["name"])
     add_event(db, now, "goal", f"has managed to {goal['text']}", {"news": {
         "weight": 0.35 if goal["kind"] == "befriend" else 0.55 + 0.5 * goal["hard"], "good": True,
-        "words": say_it(world, "news", "finished", goal=goal["mine"])}}, cause_id=cause)
+        "words": say_it(world, "news", "finished", goal=goal["mine"])},
+        "mark": "finished", "wants": goal["serves"]}, cause_id=cause)
     db.execute("UPDATE goal SET status = 'finished', ended = ? WHERE id = ?", (now, row["id"]))
     if goal["kind"] == "make":                          # the wood is used up
         db.execute("DELETE FROM belonging WHERE item = ?", (wood(goal),))
