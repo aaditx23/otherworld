@@ -279,3 +279,56 @@ CREATE TABLE told (
     PRIMARY KEY (secret_id, person)
 );
 """
+# The body they can see, and what they put on it. Only for lives that have looks.
+LOOKS_SCHEMA = """
+CREATE TABLE figure (                 -- what changes about a body: hair in centimetres, weight against usual, and so on
+    person_id INTEGER NOT NULL REFERENCES person(id),
+    name TEXT NOT NULL,
+    level REAL NOT NULL,
+    minute INTEGER NOT NULL,          -- when that level was true
+    PRIMARY KEY (person_id, name)
+);
+CREATE TABLE mark (                   -- cuts, bruises and scars, each with its story
+    id INTEGER PRIMARY KEY,
+    person_id INTEGER NOT NULL REFERENCES person(id),
+    part TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    words TEXT NOT NULL,
+    story TEXT,
+    minute INTEGER NOT NULL,
+    heals_at INTEGER,                 -- NULL: it stays
+    gone_at INTEGER,
+    event_id INTEGER REFERENCES event(id)
+);
+CREATE TABLE garment (
+    id INTEGER PRIMARY KEY,
+    person_id INTEGER NOT NULL REFERENCES person(id),
+    what TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    colour TEXT NOT NULL,
+    styles TEXT NOT NULL,
+    story TEXT,
+    fond REAL NOT NULL,               -- -1 to 1, and it moves with what happens in it
+    wear REAL NOT NULL,               -- 0 new, 1 worn through
+    size REAL NOT NULL,               -- their weight when they got it
+    got INTEGER NOT NULL,
+    times INTEGER NOT NULL DEFAULT 0,
+    last_worn INTEGER,
+    since_wash REAL NOT NULL DEFAULT 0,
+    clean_at INTEGER NOT NULL DEFAULT 0,
+    mended INTEGER NOT NULL DEFAULT 0,
+    gone_at INTEGER,
+    gone_why TEXT,
+    event_id INTEGER REFERENCES event(id)
+);
+CREATE TABLE outfit (                 -- every time they got dressed; the newest is what they wear
+    id INTEGER PRIMARY KEY,
+    person_id INTEGER NOT NULL REFERENCES person(id),
+    minute INTEGER NOT NULL,
+    pieces TEXT NOT NULL,
+    hair TEXT,
+    occasion TEXT NOT NULL,
+    spoiled TEXT,                     -- wet or dirty
+    event_id INTEGER REFERENCES event(id)
+);
+"""

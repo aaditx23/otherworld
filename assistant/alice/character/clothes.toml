@@ -1,0 +1,183 @@
+# What Alice likes to wear, and what hangs in her wardrobe when her life begins. Read once, at birth.
+# From then on it is all hers: she chooses every morning, buys, wears out and throws away. Taste can change, or not.
+#
+# Everything there is to choose from is in body/looks/base/clothes.toml. Write here only what is different about her.
+# A number is how much she likes it, from -1 to 1. Left out: her traits decide. Below -0.9: would not even consider it.
+# To add a colour, style or kind of clothes, or change how one works, give it a section: [kinds.poncho] with called, slot, ...
+
+[colours]
+green = 0.7
+mustard = 0.45
+red = 0.3
+grey = -0.3
+pink = -0.35
+
+[styles]
+practical = 0.35
+cosy = 0.5
+playful = 0.4
+smart = -0.2
+delicate = -0.15
+
+[kinds]
+overalls = 0.5
+jumper = 0.5
+jeans = 0.4
+dress = 0.05
+skirt = -0.2
+blouse = -0.3
+
+# Her things. worn: 0 new, 1 worn through. fond: how much she loves it, -1 to 1. styles: left out, as its kind usually is
+[[owns]]
+what = "moss green jumper"
+kind = "jumper"
+colour = "green"
+fond = 0.8
+worn = 0.55
+story = "knitted by her mum. One sleeve is longer than the other"
+
+[[owns]]
+what = "stripy mustard jumper"
+kind = "jumper"
+colour = "mustard"
+styles = ["cosy", "playful"]
+fond = 0.2
+
+[[owns]]
+what = "grandad's checked shirt"
+kind = "flannel_shirt"
+colour = "red"
+styles = ["cosy", "practical", "old"]
+fond = 0.9
+worn = 0.6
+story = "it was her grandfather's. She has to roll the sleeves up twice"
+
+[[owns]]
+what = "white t-shirt"
+kind = "t_shirt"
+colour = "white"
+
+[[owns]]
+what = "navy t-shirt"
+kind = "t_shirt"
+colour = "navy"
+styles = ["practical", "work"]
+worn = 0.5
+
+[[owns]]
+what = "faded green t-shirt"
+kind = "t_shirt"
+colour = "green"
+styles = ["practical", "work"]
+worn = 0.6
+fond = 0.15
+
+[[owns]]
+what = "t-shirt with a goose on it"
+kind = "t_shirt"
+colour = "orange"
+styles = ["playful"]
+fond = 0.5
+story = "a birthday present from you"
+
+[[owns]]
+what = "black vest top"
+kind = "vest_top"
+colour = "black"
+
+[[owns]]
+what = "denim overalls"
+kind = "overalls"
+colour = "blue"
+fond = 0.5
+worn = 0.45
+story = "bought with her first wages"
+
+[[owns]]
+what = "blue jeans"
+kind = "jeans"
+colour = "blue"
+worn = 0.45
+fond = 0.2
+
+[[owns]]
+what = "black jeans"
+kind = "jeans"
+colour = "black"
+
+[[owns]]
+what = "brown work trousers"
+kind = "work_trousers"
+colour = "brown"
+worn = 0.5
+
+[[owns]]
+what = "olive shorts"
+kind = "shorts"
+colour = "olive"
+
+[[owns]]
+what = "dark green dress"
+kind = "dress"
+colour = "green"
+fond = 0.1
+worn = 0.1
+story = "for weddings. There have been two"
+
+[[owns]]
+what = "grey cardigan"
+kind = "cardigan"
+colour = "grey"
+worn = 0.5
+
+[[owns]]
+what = "yellow raincoat"
+kind = "raincoat"
+colour = "mustard"
+styles = ["practical", "playful"]
+fond = 0.4
+
+[[owns]]
+what = "brown winter coat"
+kind = "coat"
+colour = "brown"
+styles = ["practical"]
+worn = 0.4
+
+[[owns]]
+what = "old work boots"
+kind = "boots"
+colour = "brown"
+styles = ["work", "practical"]
+worn = 0.5
+fond = 0.3
+
+[[owns]]
+what = "white trainers"
+kind = "trainers"
+colour = "white"
+worn = 0.4
+
+[[owns]]
+what = "brown sandals"
+kind = "sandals"
+colour = "brown"
+
+[[owns]]
+what = "red scarf"
+kind = "scarf"
+colour = "red"
+fond = 0.3
+
+[[owns]]
+what = "tiny wooden bird earrings"
+kind = "earrings"
+colour = "brown"
+fond = 0.6
+story = "she carved them herself"
+
+[[owns]]
+what = "flannel pyjamas with a hole in the knee"
+kind = "pyjamas"
+colour = "blue"
+fond = 0.5

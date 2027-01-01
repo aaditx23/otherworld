@@ -2,6 +2,7 @@
 
 from body.heart.makeup import PARTS, base, makeup
 from body.heart.nature import DEEP, MARKS
+from body.looks.check import looks_problems, wearable
 
 TRAITS = ("openness", "conscientiousness", "extraversion", "agreeableness", "neuroticism")
 TEXTING = ("share", "follow_up", "miss", "worry", "tease", "plan", "remember", "apology", "confide", "own_up")
@@ -35,18 +36,18 @@ def problems(world, character):
         found.append(f"the job is at the {place}, which is not in this world")
     found += [f"voice.toml has nothing for {name} under [{part}]" for part, names in WORDS.items() for name in names.split()
               if not world["voice"].get(part, {}).get(name)]
-    return found + deep_problems(world, character) + past_problems(world, character) + heart_problems(world, character)
+    return found + deep_problems(world, character) + past_problems(world, character) + heart_problems(world, character) + looks_problems(world, character)
 
 
 def deep_problems(world, character):
     """Values and fears only work if what they name exists."""
-    found, choices = [], {*makeup(character)["sides"], *makeup(character)["showing"], *world["actions"], *world.get("goals", {}), *TEXTING}
+    found, choices = [], {*makeup(character)["sides"], *makeup(character)["showing"], *world["actions"], *world.get("goals", {}), *TEXTING, *wearable(character)}
     for part in DEEP:
         for name, deep in character.get(part, {}).items():
             where = f"who.toml, {name} under [{part}]"
             found += [f"{where}: has no {key}" for key in ("text", "strength") if key not in deep]
             for key in ("towards", "away", "never"):
-                found += [f"{where}: there is no choice called {c}" for c in deep.get(key, []) if c.split(":")[0] not in choices]
+                found += [f"{where}: there is no choice called {c}" for c in deep.get(key, []) if c not in choices and c.split(":")[0] not in choices]
             found += [f"{where}: nobody can live without {c}" for c in deep.get("never", []) if c in ALWAYS]
             for key in ("touched_by", "eased_by"):
                 found += [f"{where}: {m} is not one of {', '.join(MARKS)}" for m in deep.get(key, []) if m not in MARKS]

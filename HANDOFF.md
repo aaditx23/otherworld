@@ -18,11 +18,12 @@ Last updated: 1 January 2027
 The person works without a language model. Alice has needs, work, goals, feelings, a friendship with
 the owner over text, and memories. New lives also begin with values, fears and a past, and everyone's nature slowly changes. They have 26 feelings, which depend on what
 something means to them, sometimes lead to each other, and change what they do. Everyone also has the same 16 good and bad sides in different amounts, and what they show others is not always what they feel. All of it is ordinary Python code with rules and repeatable chance.
+New lives also have a body they can see in the mirror, and clothes they choose, wear out and replace.
 She picks her lines from a list and cannot understand free text yet.
+New people are made by talking, with `assistant/create`. That is the first part that uses a language model; see [the maker](#the-maker).
 
-**Next step:** a body that the person is aware of, with an appearance. Talk it through with the owner before building. The mind came
-first and all five agreed parts are built: many feelings, meaning, feelings that sometimes stir each other, good and bad sides in
-everyone, and showing or hiding what is felt. After the body comes [a real voice](#after-that-a-real-voice).
+**Next step:** [two people in one town](#next-two-people-in-one-town). The owner asked for it and then put the body first. The mind and the
+body are built. After that comes [a real voice](#after-that-a-real-voice).
 
 ## Working on two computers
 
@@ -72,11 +73,14 @@ For experiments, never use her real life. Start a trial with `--save` and `--pre
 | Feelings depend | There are no fixed chains. Whether one feeling leads to another depends on the person, the moment and how strong it is. Mostly nothing follows |
 | Good and bad sides | Everyone has all of them, in different amounts. They are separate, not one dial from good to bad. Life and their own morals move them |
 | Showing and hiding | Decided per feeling and per person. Hiding it does not remove it. They may keep secrets from the owner, who can still look inside for now |
-| Mind before body | Finish mind and emotion first, then a body they are aware of |
+| Mind before body | Finish mind and emotion first, then a body they are aware of. Both are done |
+| Body and clothes | Every part is described. What they wear is their choice alone, and taste may change with life but does not have to |
+| Nothing explicit | Claude's limit: the mirror leaves out intimate parts, and desire, once it comes, is felt and hinted at, never described |
 | Modular | Everyone shares a base, and a character file holds only what is different |
 | Time | The engine's own fast time for now. Real time comes much later |
 | Texting | Stays inside the engine for now. Real texting comes much later |
-| Language model | llama.cpp with Vulkan, one shared `llama-server`, on the home desktop. Not started |
+| Language model | llama.cpp with Vulkan, one shared `llama-server`, on the home desktop. Only the maker can use it so far |
+| Making people | The model asks and writes, the engine turns words into numbers and checks. Nothing goes to an outside model unless the owner picks it |
 | Lives in git | Included, by the owner's choice. The repository is public |
 
 ## Rules the code keeps
@@ -101,15 +105,54 @@ These were expensive to get right. Tests guard most of them.
   they always do must not change them: only acting unlike themselves does. Otherwise everyone slowly turns into a saint.
 - **What is shown never changes what is felt.** Trust, hurt and choices go by the real feeling. Only the wording of a text goes by what is
   shown (`upset_you_can_see` in `body/heart/showing.py`). Secrets only reach the owner through `own_up`.
+- **Nobody is dressed by a rule.** Taste, body, weather, mood and the day ahead only add points, and something near the best wins. Nothing
+  says "women wear dresses". Taste wobbles a little all the time, so a change is only noted once it is large (`NOTED_LATER` in
+  `body/brain/growth.py`).
+- **Looks are optional.** Without `looks.toml`, everything in `body/looks/` stays silent, so older lives go on as before.
 - **No claims of consciousness or real feelings.**
 
 ## How to change things safely
 
-- `sh assistant/run_tests.sh` runs all 72 tests, in about five minutes on the laptop.
+- `sh assistant/run_tests.sh` runs all 100 tests, in about five minutes on the laptop.
 - **When the behaviour should stay the same**, live several lives with the old and the new code, using different
   seeds and pretend friends, and compare every table row by row. The move to the body structure was checked this way.
 - **When the behaviour should change**, live a few trial years and read what happens. Numbers alone miss oddities.
 - `alice/body` and `marco/body` are separate copies and should stay the same. After changing one, replace the other.
+
+## The maker
+
+`assistant/create` turns a description into a person. The code is in `assistant/maker/`, beside the people, because it is a tool and no part of anyone.
+
+| File | Does |
+|---|---|
+| `talk.py` | The conversation: listen, ask, write down, show, put right. Saved in `drafts/` after every answer |
+| `sheets.py` | The 15 parts of a person. For each: what is asked, the form of the answer, and what cannot be right |
+| `lines.toml` | Every line someone needs, when it is said, its gaps, and a plain line in case the model fails |
+| `write.py` | Words become numbers, sheets become files, and the check before birth runs over them |
+| `llm.py`, `llm.toml` | Which model, and asking again when an answer does not fit |
+| `shapes.py` | The form of an answer, as a schema, in words, and as a check |
+
+- **The model only picks words**, such as "very high". The numbers are at the top of `sheets.py`.
+- **Every request is small**, about 2,000 tokens at most plus what the owner wrote, so that a small model with 8k of context can do it.
+- **A model that answers nonsense still gives someone who can live.** The tests do exactly that. Whether the person is *good* depends on the model.
+- New things in `town.toml` or new lines in the body have to be added to `town.py` or `lines.toml` in the maker. A test notices missing lines.
+- **Not tried with a real model.** The laptop has none, and the login of the `claude` program had run out. Claude wrote the answers by hand for
+  one nurse. In her first two months she made 22 to 33 jokes about bad feelings, where Alice made 3, and she wore black nearly every day.
+
+## Next: two people in one town
+
+Asked for by the owner, talked through, not started. The goal is to see whether two people who meet can come to feel closeness, love,
+desire and pleasure, without anyone writing that it should happen.
+
+1. **One town, two minds.** Each has their own life and sees only what the other says, does, wears and shows. Today everybody else in town
+   is a name with a schedule. A moment together has to be saved for both or for neither.
+2. **Closeness that can become more.** Attraction differs per person and grows, or not, from what they live through together.
+3. **Desire and pleasure**, tasteful, not explicit, and only when both want it. Either can say no, and that is felt too.
+4. **No button for falling in love.** It must be able to fail or stay one-sided. Run many trial lives, and compare them with lives apart.
+
+The real Alice stays out of it. `body/looks/others.py` is where people notice each other's looks, and a good place to start.
+
+**Ask first:** keep Alice (27) and Marco (63) as they are, or also make a third person who could be a match? And who is drawn to whom?
 
 ## After that: a real voice
 
@@ -128,6 +171,36 @@ Expected trouble with small models: misreading, inventing events, agreeing too m
 A model makes the "same seed, same life" rule harder. Save what the model said and how it read a message as part of
 the life, so nothing has to be generated twice.
 
+## Then: wants of her own
+
+Agreed with the owner, not started. It comes right after the voice, because it needs the same model setup.
+
+**The problem:** she can only take up the 10 goals in `world/town.toml`, and only do the actions listed there. She never has a
+sudden urge to learn guitar, because nobody wrote it in.
+
+**The idea:** to the engine, a goal is only a card: its kind (learn, make, save, befriend), the wants it serves, how hard it is, how long
+it takes, and for learning, a skill with steps. So the model writes new cards, and the engine lives them as it does now.
+
+1. **Something sparks it.** Now and then, not every day, the model is given who she is, what just happened, what she feels and a few
+   memories, and is asked whether she suddenly wants something. Most answers should be no.
+2. **It fills in a card**, in the same form as `[goals]` and `[skills]` in `town.toml`, plus what sparked it.
+3. **The engine checks the card:** only known kinds, wants, places and people, sensible prices and hours, and nothing her values forbid.
+   A card that fails is dropped.
+4. **The card is saved in her life**, with the event that sparked it, so `why` can explain it and nothing is generated twice.
+5. **It competes like any other goal** in `think()` in `body/brain/goals.py`. She can be too busy, too broke or too unsure, and she can give up.
+
+The model only supplies the idea. It never decides that she succeeds, or already can do something.
+
+| New thing | How hard |
+|---|---|
+| Goals of the four kinds there are | Easy: the engine already runs them |
+| Actions, such as swimming or baking | Medium: a card with place, time, cost and what it gives |
+| Small moments and crossroads | Medium, and it stops them from repeating |
+| New kinds of goals, such as moving away or falling in love | Hard: each needs code for what it does to a life |
+
+Watch out for clichés: small models suggest the same hobbies to everyone, so start from her own memories and feelings. Without a
+running model, she goes on with the cards she has.
+
 ## The two computers
 
 **Home desktop:** Ryzen 5 5600, RX 5500 XT with 8 GB, 16 GB of memory, CachyOS, KDE on Wayland. About 6.5 GiB of video memory is free with the
@@ -139,6 +212,7 @@ desktop running.
 
 - She has only been tested with a pretend friend, so nobody knows yet whether she *feels* real.
 - Long chats repeat, and after a year or two so do her goals and small moments.
+- She cannot want or do anything outside the lists in `town.toml`. The fix is planned under [wants of her own](#then-wants-of-her-own).
 - The Alice who is already living began before values, fears and the past existed. Her traits can grow, but she has none of those.
 - Growth was only tried with pretend friends. Whether its pace feels right over months of real texting is unknown.
 - Under `[in_words]` in `who.toml`, contradictions, habits and opinions steer nothing until there is a language model.
@@ -149,6 +223,10 @@ desktop running.
 - Only what goes wrong at such a moment can become a secret. Snapping at someone or giving up does not.
 - When they say how they feel, the words are general ("not my best day"). Saying what it is about needs the language model.
 - People in town listen or shrug by chance. They do not pass a secret on.
+- Clothes are made of 15 colours, 8 styles and 28 kinds. More can be added in the files, but they cannot invent any.
+- People in town are noticed only as a stranger in some piece of clothing, and have no looks of their own yet.
+- The body does not age, and being tired or sore only shows. It does not slow them down.
+- Only new lives have a body. An older one can be given it with `refresh --body`.
 - Jealousy and envy are rare, because little happens yet that would cause them.
 - Without a friend to text, a life has no feelings at all: they are only worked through when there is a phone.
 - Lessons come from fixed patterns. She keeps what you tell her but does not understand it.

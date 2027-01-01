@@ -1,0 +1,375 @@
+# The base: everything there is to choose between when someone gets dressed. None of it is a fixed rule about
+# what anyone wears: it is where their choices start. What one person likes and owns is in character/clothes.toml.
+
+# --- Colours
+# bright   0 quiet, 1 loud
+# goes     true: goes with everything
+# from     which traits someone is born liking it with. A trait at 1 adds half of this, at 0 takes half off
+# leans    when they feel like it. Any trait, feeling, side or state, as for meanings in heart/base
+# suits    the eyes, hair or skin it looks good with. The tones are in character/looks.toml
+[colours.black]
+bright = 0.0
+goes = true
+from = { extraversion = -0.2 }
+leans = { down = 0.5, ashamed = 0.4 }
+suits = ["black hair", "dark skin"]
+[colours.white]
+bright = 0.4
+goes = true
+from = { conscientiousness = 0.3 }
+suits = ["dark skin", "tanned skin", "black hair"]
+[colours.grey]
+bright = 0.0
+goes = true
+from = { openness = -0.4 }
+leans = { down = 0.4, tired = 0.2 }
+suits = ["grey eyes", "grey hair"]
+[colours.cream]
+bright = 0.2
+goes = true
+suits = ["brown hair", "red hair", "tanned skin"]
+[colours.navy]
+bright = 0.1
+goes = true
+from = { conscientiousness = 0.3, openness = -0.2 }
+suits = ["blue eyes", "fair hair", "fair skin", "grey hair"]
+[colours.blue]
+bright = 0.4
+goes = true
+suits = ["blue eyes", "grey eyes", "fair hair"]
+[colours.brown]
+bright = 0.1
+goes = true
+from = { openness = -0.2 }
+suits = ["brown eyes", "hazel eyes", "brown hair"]
+[colours.olive]
+bright = 0.1
+goes = true
+suits = ["hazel eyes", "green eyes", "red hair", "tanned skin"]
+[colours.green]
+bright = 0.5
+from = { openness = 0.2 }
+suits = ["green eyes", "hazel eyes", "red hair", "brown hair"]
+[colours.red]
+bright = 1.0
+from = { extraversion = 0.5 }
+leans = { excited = 0.5, angry = 0.3, proud = 0.3, ashamed = -0.6, embarrassed = -0.5 }
+suits = ["black hair", "brown hair", "dark skin"]
+[colours.burgundy]
+bright = 0.3
+suits = ["green eyes", "brown hair", "fair skin", "red hair"]
+[colours.pink]
+bright = 0.7
+from = { agreeableness = 0.3, extraversion = 0.3 }
+leans = { happy = 0.3, tender = 0.3 }
+suits = ["fair skin", "fair hair", "grey hair"]
+[colours.orange]
+bright = 0.9
+from = { extraversion = 0.3, openness = 0.3 }
+leans = { happy = 0.4, down = -0.5 }
+suits = ["blue eyes", "tanned skin"]
+[colours.mustard]
+bright = 0.7
+from = { openness = 0.5 }
+leans = { happy = 0.4, down = -0.4 }
+suits = ["brown eyes", "brown hair", "dark skin"]
+[colours.purple]
+bright = 0.6
+from = { openness = 0.4 }
+suits = ["green eyes", "hazel eyes", "black hair"]
+
+# --- Styles. A piece can have several. Same keys as for colours
+[styles.practical]
+from = { conscientiousness = 0.4 }
+leans = { tired = 0.3 }
+[styles.work]                      # made to get dirty
+from = {}
+[styles.cosy]
+from = { agreeableness = 0.2, neuroticism = 0.2 }
+leans = { down = 0.7, tired = 0.6, ill = 1, lonely = 0.5, ashamed = 0.4 }
+[styles.smart]
+from = { conscientiousness = 0.4 }
+leans = { proud = 0.5, vanity = 0.8, tired = -0.4 }
+[styles.playful]
+from = { extraversion = 0.5, openness = 0.4 }
+leans = { happy = 0.5, amused = 0.5, excited = 0.5, down = -0.8, ashamed = -0.8 }
+[styles.plain]
+from = { openness = -0.5, extraversion = -0.3 }
+leans = { ashamed = 0.6, embarrassed = 0.5, down = 0.3 }
+[styles.delicate]
+from = { openness = 0.2 }
+leans = { tender = 0.4, vanity = 0.4 }
+[styles.old]                       # worn in, out of fashion, been around
+from = { openness = -0.3 }
+leans = { nostalgic = 0.8 }
+
+# --- What a moment asks for. Worth up to 10 points each
+[occasions.work]
+likes = { work = 1.2, practical = 0.6, smart = -0.4, delicate = -1.2, playful = -0.1 }
+[occasions.free]
+likes = { work = -1.0, cosy = 0.2 }
+[occasions.out]                    # going where people are, at the end of the day
+likes = { work = -1.5, smart = 0.4, playful = 0.4, delicate = 0.3 }
+
+# --- Kinds of clothes
+# slot     top, bottom, whole (a top and a bottom in one), layer, feet, extra or night
+# warm     0 for the hottest day, 1 for the coldest. rain: keeps the rain out
+# price    what one costs. lasts: how many times it can be worn. wears: how often before it needs a wash
+# bares    parts of the body that can be seen. hugs: parts whose shape shows. hides: parts it covers up
+# sold     false: not something the market has
+[kinds.t_shirt]
+called = "t-shirt"
+slot = "top"
+warm = 0.15
+price = 6
+lasts = 90
+wears = 1
+bares = ["arms"]
+styles = ["practical"]
+[kinds.vest_top]
+called = "vest top"
+slot = "top"
+warm = 0.0
+price = 5
+lasts = 80
+wears = 1
+bares = ["arms", "shoulders"]
+hugs = ["belly", "chest"]
+styles = ["practical"]
+[kinds.shirt]
+called = "shirt"
+slot = "top"
+warm = 0.35
+price = 10
+lasts = 130
+wears = 2
+styles = ["smart"]
+[kinds.flannel_shirt]
+called = "flannel shirt"
+slot = "top"
+warm = 0.55
+price = 11
+lasts = 160
+wears = 3
+hides = ["belly"]
+styles = ["practical", "cosy"]
+[kinds.blouse]
+called = "blouse"
+slot = "top"
+warm = 0.25
+price = 12
+lasts = 90
+wears = 2
+bares = ["neck"]
+styles = ["delicate", "smart"]
+[kinds.jumper]
+called = "jumper"
+slot = "top"
+warm = 0.8
+price = 15
+lasts = 170
+wears = 5
+hides = ["belly", "arms", "chest"]
+styles = ["cosy"]
+[kinds.jeans]
+called = "jeans"
+many = true
+slot = "bottom"
+warm = 0.5
+price = 16
+lasts = 200
+wears = 6
+hugs = ["hips", "legs"]
+styles = ["practical"]
+[kinds.trousers]
+called = "trousers"
+many = true
+slot = "bottom"
+warm = 0.5
+price = 15
+lasts = 170
+wears = 5
+styles = ["smart"]
+[kinds.work_trousers]
+called = "work trousers"
+many = true
+slot = "bottom"
+warm = 0.5
+price = 14
+lasts = 260
+wears = 6
+hides = ["hips"]
+styles = ["work", "practical"]
+[kinds.shorts]
+called = "shorts"
+many = true
+slot = "bottom"
+warm = 0.0
+price = 8
+lasts = 120
+wears = 3
+bares = ["legs", "knees"]
+styles = ["practical"]
+[kinds.skirt]
+called = "skirt"
+slot = "bottom"
+warm = 0.25
+price = 13
+lasts = 130
+wears = 4
+bares = ["legs"]
+hides = ["hips"]
+styles = ["delicate"]
+[kinds.dress]
+called = "dress"
+slot = "whole"
+warm = 0.15
+price = 20
+lasts = 120
+wears = 2
+bares = ["legs", "arms"]
+styles = ["delicate", "smart"]
+[kinds.overalls]
+called = "overalls"
+many = true
+slot = "whole"
+warm = 0.5
+price = 20
+lasts = 240
+wears = 5
+hides = ["belly", "hips"]
+styles = ["work", "practical"]
+[kinds.cardigan]
+called = "cardigan"
+slot = "layer"
+warm = 0.4
+price = 14
+lasts = 170
+wears = 8
+hides = ["arms"]
+styles = ["cosy"]
+[kinds.jacket]
+called = "jacket"
+slot = "layer"
+warm = 0.5
+price = 24
+lasts = 320
+wears = 25
+styles = ["practical"]
+[kinds.coat]
+called = "coat"
+slot = "layer"
+warm = 1.0
+price = 36
+lasts = 420
+wears = 40
+rain = true
+hides = ["hips", "belly"]
+styles = ["smart"]
+[kinds.raincoat]
+called = "raincoat"
+slot = "layer"
+warm = 0.35
+price = 22
+lasts = 300
+wears = 40
+rain = true
+styles = ["practical"]
+[kinds.boots]
+called = "boots"
+many = true
+slot = "feet"
+warm = 0.7
+price = 26
+lasts = 420
+wears = 60
+rain = true
+styles = ["practical"]
+[kinds.shoes]
+called = "shoes"
+many = true
+slot = "feet"
+warm = 0.4
+price = 22
+lasts = 300
+wears = 60
+styles = ["smart"]
+[kinds.trainers]
+called = "trainers"
+many = true
+slot = "feet"
+warm = 0.35
+price = 20
+lasts = 260
+wears = 40
+styles = ["practical", "playful"]
+[kinds.sandals]
+called = "sandals"
+many = true
+slot = "feet"
+warm = 0.0
+price = 12
+lasts = 160
+wears = 40
+bares = ["feet"]
+styles = ["practical"]
+[kinds.scarf]
+called = "scarf"
+slot = "extra"
+warm = 0.8
+price = 7
+lasts = 300
+wears = 20
+hides = ["neck"]
+styles = ["cosy"]
+[kinds.woolly_hat]
+called = "woolly hat"
+slot = "extra"
+warm = 1.0
+price = 6
+lasts = 300
+wears = 20
+hides = ["hair", "ears"]
+styles = ["cosy"]
+[kinds.cap]
+called = "cap"
+slot = "extra"
+warm = 0.4
+price = 6
+lasts = 300
+wears = 30
+hides = ["hair", "forehead"]
+styles = ["practical"]
+[kinds.earrings]
+called = "earrings"
+many = true
+slot = "extra"
+price = 8
+lasts = 900
+wears = 900
+styles = ["playful", "delicate"]
+[kinds.necklace]
+called = "necklace"
+slot = "extra"
+price = 9
+lasts = 900
+wears = 900
+bares = ["neck"]
+styles = ["delicate"]
+[kinds.pyjamas]
+called = "pyjamas"
+many = true
+slot = "night"
+warm = 0.5
+price = 12
+lasts = 300
+wears = 6
+styles = ["cosy"]
+[kinds.nightshirt]
+called = "nightshirt"
+slot = "night"
+warm = 0.4
+price = 9
+lasts = 300
+wears = 6
+styles = ["plain"]

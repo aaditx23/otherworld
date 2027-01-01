@@ -1,0 +1,143 @@
+# What Marco wears. The one in alice/character/clothes.toml explains what each line does.
+
+[colours]
+navy = 0.5
+grey = 0.3
+brown = 0.3
+red = -0.5
+pink = -0.7
+orange = -0.6
+
+[styles]
+practical = 0.9
+work = 0.4
+old = 0.6
+plain = 0.6
+smart = -0.5
+playful = -0.9
+delicate = -0.95
+
+[kinds]
+dress = -1
+skirt = -1
+blouse = -1
+earrings = -1
+necklace = -0.95
+vest_top = -0.9
+shorts = -0.8
+sandals = -0.7
+cap = 0.6
+jumper = 0.6
+
+[[owns]]
+what = "navy fisherman's jumper"
+kind = "jumper"
+colour = "navy"
+styles = ["practical", "work", "old"]
+fond = 0.9
+worn = 0.7
+story = "Elsa knitted it. He has never said so to anyone who asked"
+
+[[owns]]
+what = "grey jumper"
+kind = "jumper"
+colour = "grey"
+styles = ["practical", "plain"]
+worn = 0.6
+
+[[owns]]
+what = "blue work shirt"
+kind = "flannel_shirt"
+colour = "blue"
+styles = ["practical", "work"]
+worn = 0.5
+
+[[owns]]
+what = "grey work shirt"
+kind = "flannel_shirt"
+colour = "grey"
+styles = ["practical", "work"]
+worn = 0.6
+
+[[owns]]
+what = "white shirt"
+kind = "shirt"
+colour = "white"
+worn = 0.2
+story = "for funerals"
+
+[[owns]]
+what = "grey t-shirt"
+kind = "t_shirt"
+colour = "grey"
+styles = ["practical", "work", "plain"]
+worn = 0.5
+
+[[owns]]
+what = "navy t-shirt"
+kind = "t_shirt"
+colour = "navy"
+styles = ["practical", "work", "plain"]
+worn = 0.4
+
+[[owns]]
+what = "patched canvas trousers"
+kind = "work_trousers"
+colour = "brown"
+worn = 0.7
+fond = 0.4
+
+[[owns]]
+what = "navy work trousers"
+kind = "work_trousers"
+colour = "navy"
+worn = 0.4
+
+[[owns]]
+what = "black trousers"
+kind = "trousers"
+colour = "black"
+worn = 0.2
+
+[[owns]]
+what = "oilskin coat"
+kind = "raincoat"
+colour = "olive"
+styles = ["practical", "work"]
+worn = 0.5
+fond = 0.4
+
+[[owns]]
+what = "heavy wool coat"
+kind = "coat"
+colour = "navy"
+styles = ["practical", "old"]
+worn = 0.5
+story = "older than most people in town"
+
+[[owns]]
+what = "rubber boots"
+kind = "boots"
+colour = "olive"
+styles = ["work", "practical"]
+worn = 0.4
+
+[[owns]]
+what = "brown shoes"
+kind = "shoes"
+colour = "brown"
+styles = ["plain"]
+worn = 0.5
+
+[[owns]]
+what = "flat cap"
+kind = "cap"
+colour = "grey"
+fond = 0.7
+worn = 0.6
+
+[[owns]]
+what = "grey nightshirt"
+kind = "nightshirt"
+colour = "grey"
+worn = 0.6

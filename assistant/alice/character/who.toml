@@ -13,6 +13,8 @@ place = "workshop"
 pay_per_hour = 1
 skill_pay = { math = 0.05 }        # extra per hour for each step learned
 item_pay = { "own tools" = 0.3 }
+# What the work does to a body. See [actions] in world/town.toml
+body = { effort = 0.5, dirt = 0.04, rough = 0.02, risks = [{ mark = "cut", part = "hands", chance = 0.0008, how = "the chisel slipped" }, { mark = "splinter", part = "hands", chance = 0.0015, how = "a rough board" }] }
 
 [traits]                           # 0 = low, 0.5 = ordinary, 1 = high
 openness = 0.7                     # tries new things, bores easily

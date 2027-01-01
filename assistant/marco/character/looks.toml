@@ -1,0 +1,87 @@
+# What Marco looks like, from head to toe. Read once, at birth: after that, living changes it.
+# The one in alice/character/looks.toml explains what each line does.
+
+at_ease = 0.7                      # never thought about it much
+cares = 0.1
+tones = ["grey eyes", "grey hair", "tanned skin"]
+
+[parts.height]
+looks = "174 cm, and used to be 177"
+[parts.build]
+looks = "lean and wiry, 69 kg, all rope and no padding"
+[parts.skin]
+looks = "brown and leathery from forty years of sun and wind"
+[parts.face]
+looks = "long and narrow, with deep lines from looking into the light"
+thinks = "My father's. It gets more so every year"
+likes = -0.05
+[parts.hair]
+looks = "grey, stiff as a brush, thin on top"
+length = 5
+likes_length = 4
+[parts.forehead]
+looks = "high, with a pale strip where the cap sits"
+[parts.eyebrows]
+looks = "bushy and white, in every direction"
+[parts.eyes]
+looks = "pale grey, narrowed, with a fan of lines at the corners"
+likes = 0.1
+thinks = "Still good. That is what counts"
+[parts.ears]
+looks = "large, with white hairs"
+[parts.nose]
+looks = "long and bent to the left"
+[parts.cheeks]
+looks = "hollow"
+[parts.lips]
+looks = "thin and cracked from salt"
+[parts.mouth]
+looks = "his own teeth except two at the back"
+[parts.chin]
+looks = "under the beard somewhere"
+[parts.beard]
+called = "beard"
+seen = 0.6
+looks = "short, grey, with a white patch on one side"
+length = 2.5
+likes_length = 2.5
+likes = 0.2
+thinks = "Saves time"
+[parts.neck]
+looks = "sinewy and sunburnt"
+[parts.shoulders]
+looks = "narrow but hard, a little bent forward"
+[parts.arms]
+looks = "thin, brown to the elbow and white above it, strong"
+likes = 0.2
+[parts.hands]
+looks = "big for his size, knotted, with fingers that do not quite straighten"
+rough = 0.95
+likes = 0.3
+thinks = "They know more than I do"
+[parts.chest]
+looks = "flat, with grey hair"
+[parts.belly]
+looks = "flat and hard"
+[parts.back]
+looks = "stiff, and stiffer in the mornings"
+likes = -0.3
+thinks = "The one part that complains more than I do"
+[parts.hips]
+looks = "narrow"
+[parts.legs]
+looks = "thin and slightly bowed"
+[parts.knees]
+looks = "swollen, the right one clicks"
+[parts.feet]
+looks = "size 43, flat, white as fish"
+
+[[marks]]
+part = "hands"
+what = "a deep scar across the right palm"
+story = "from a line that ran out with a big one on it, when he was thirty"
+
+[[marks]]
+part = "forehead"
+what = "a dent above the left eye"
+story = "from a swinging boom. He says he was looking at a bird"

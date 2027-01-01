@@ -461,3 +461,147 @@ text = "why can people not leave it alone"
 usual = -0.5
 leans = { agreeableness = -1.5, temper = 1, tired = 0.7, angry = 1 }
 feels = { frustrated = 0.7 }
+
+# --- Their own body and clothes. Only for people who have character/looks.toml
+# sinks_in   how taking it this way slowly changes how they like that part of themselves, -1 to 1. Left out: not at all
+# regrets    for a new haircut: wants the old one back, and lets it grow
+[liked_mirror.not_bad]
+text = "not bad at all"
+usual = 1
+leans = { happy = 1, confidence = 1, vanity = 1 }
+feels = { happy = 0.5, proud = 0.3 }
+sinks_in = 0.2
+[liked_mirror.whatever]
+text = "it will do"
+usual = 0.8
+leans = { humility = 1, vanity = -2, down = 1, extraversion = -1 }
+feels = { happy = 0.15 }
+[disliked_mirror.never_right]
+text = "never looks right, whatever you do with it"
+usual = 0.5
+leans = { confidence = -2, neuroticism = 2, down = 1.5, vanity = 1 }
+feels = { down = 0.5, ashamed = 0.35 }
+sinks_in = -0.5
+[disliked_mirror.shrug]
+text = "nobody is looking at that but you"
+usual = 1
+leans = { confidence = 1.5, neuroticism = -2, humility = 1, tired = 0.3 }
+feels = { amused = 0.2 }
+[disliked_mirror.part_of_me]
+text = "it is part of you, and you would not be you without it"
+usual = 0.4
+leans = { confidence = 1.5, nostalgic = 2, happy = 1, openness = 1, vanity = -1 }
+feels = { tender = 0.3, relieved = 0.3 }
+sinks_in = 0.7
+[disliked_mirror.joke]
+text = "well, someone had to look like this"
+usual = 0.5
+leans = { extraversion = 1.5, amused = 1.5, down = -1.5 }
+feels = { amused = 0.6 }
+sinks_in = 0.1
+
+[hurt_body.nothing]
+text = "it is only a scratch"
+usual = 1
+leans = { neuroticism = -2, courage = 1 }
+feels = { frustrated = 0.3 }
+[hurt_body.ow]
+text = "of course it had to be today"
+usual = 0.7
+leans = { tired = 1, neuroticism = 1.5, down = 0.5 }
+feels = { frustrated = 0.8, down = 0.2 }
+
+[complimented.believes_it]
+text = "they mean it"
+usual = 1
+leans = { confidence = 1.5, trust = 0.5, extraversion = 0.8 }
+feels = { happy = 0.8, proud = 0.4 }
+[complimented.just_being_nice]
+text = "they are only being nice"
+usual = 0.4
+leans = { confidence = -2, neuroticism = 1.5, down = 1, agreeableness = -0.5 }
+feels = { embarrassed = 0.5, grateful = 0.2 }
+[complimented.stop_looking]
+text = "now everyone is looking"
+usual = 0
+leans = { extraversion = -2.5, neuroticism = 1, embarrassed = 1, vanity = -1 }
+feels = { embarrassed = 0.8, happy = 0.2 }
+
+[teased_about_looks.funny]
+text = "fair, it is a bit much"
+usual = 1
+leans = { extraversion = 1, confidence = 1, amused = 1, closeness = 1, down = -1 }
+feels = { amused = 0.8 }
+[teased_about_looks.stung]
+text = "so it does look silly"
+usual = 0.4
+leans = { confidence = -1.5, neuroticism = 1.5, vanity = 1.5, down = 1, humility = -0.5 }
+feels = { embarrassed = 0.8, down = 0.3 }
+[teased_about_looks.none_of_theirs]
+text = "what is it to them"
+usual = 0
+leans = { agreeableness = -2, temper = 1.5, angry = 1 }
+feels = { angry = 0.6 }
+
+[asked_after.kind]
+text = "they noticed"
+usual = 1
+leans = { closeness = 1.5, lonely = 1 }
+feels = { tender = 0.5, grateful = 0.4 }
+[asked_after.obvious]
+text = "so it shows"
+usual = 0.5
+leans = { vanity = 1.5, neuroticism = 1, extraversion = -1 }
+feels = { embarrassed = 0.7 }
+
+[new_hair.this_is_me]
+text = "this is how it should have been all along"
+usual = 1
+leans = { confidence = 1.5, openness = 1, happy = 1 }
+feels = { excited = 0.6, proud = 0.5, happy = 0.4 }
+sinks_in = 1
+[new_hair.takes_time]
+text = "it takes some getting used to"
+usual = 0.8
+leans = { neuroticism = 0.5, openness = -0.5 }
+feels = { embarrassed = 0.4, curious = 0.3 }
+[new_hair.what_have_i_done]
+text = "what was that good for"
+usual = 0.2
+leans = { confidence = -1.5, neuroticism = 1.5, down = 1, vanity = 1 }
+feels = { down = 0.6, ashamed = 0.3 }
+sinks_in = -0.5
+regrets = true
+
+[new_clothes.cannot_wait]
+text = "cannot wait to put it on"
+usual = 1
+leans = { openness = 1, extraversion = 0.5, vanity = 1 }
+feels = { excited = 0.6, happy = 0.5 }
+[new_clothes.needed_it]
+text = "it was needed, that is all"
+usual = 0.6
+leans = { openness = -2, conscientiousness = 1, vanity = -1.5 }
+feels = { relieved = 0.4 }
+
+[soaked.miserable]
+text = "cold, wet, and nobody to blame"
+usual = 0.8
+leans = { tired = 1, down = 1, neuroticism = 1 }
+feels = { frustrated = 0.8 }
+[soaked.only_water]
+text = "it is only water"
+usual = 0.6
+leans = { openness = 1, happy = 1, neuroticism = -1 }
+feels = { amused = 0.4 }
+
+[lost_favourite.old_friend]
+text = "a lot happened in that"
+usual = 1
+leans = { nostalgic = 1, agreeableness = 0.5 }
+feels = { nostalgic = 0.8, down = 0.4 }
+[lost_favourite.only_cloth]
+text = "it is only cloth"
+usual = 0.3
+leans = { openness = -0.5, neuroticism = -1.5, agreeableness = -1 }
+feels = { nostalgic = 0.2 }

@@ -7,6 +7,8 @@ start_hour = 6
 work_days = [1, 2, 3, 4, 5]        # days 6 and 7 of each week are free
 rain_chance = 0.3
 rent = 8                           # coins, every seventh day
+# Degrees in the afternoon. Life begins in spring. coldest_day: counted from day 1
+climate = { coldest = 3, warmest = 24, coldest_day = 290 }
 illness = { chance = 0.2, days = 4 }   # chance in any four weeks
 
 
@@ -212,6 +214,8 @@ hard = 0.4
 days = 100
 closeness = 0.6
 
+# body: what it does to a body. dirt, rough (hands) and effort are per hour, rich is per meal. risks: marks it can leave,
+# with the chance per hour. They are in body/looks/base/body.toml.
 # usual: hours when people normally do this. routine: never gets boring.
 # pointless_above: not worth doing while that need is fuller than this.
 [actions.sleep]
@@ -250,6 +254,7 @@ gives = { food = 0.75, company = 0.1, fun = 0.1 }
 pointless_above = { food = 0.7 }
 usual = [[12, 14], [18, 20]]
 cost = 3
+body = { rich = 1 }
 
 [actions.work]                     # what the work is, and where, comes from the character's [job]
 minutes = 120
@@ -269,12 +274,14 @@ text = "walks along the water"
 place = "river"
 minutes = 60
 gives = { fun = 0.4 }
+body = { effort = 0.6 }
 
 [actions.carve]
 text = "carves something small"
 place = "home"
 minutes = 75
 gives = { fun = 0.35 }
+body = { dirt = 0.05, rough = 0.005, risks = [{ mark = "cut", part = "hands", chance = 0.006, how = "the knife slipped" }] }
 
 [actions.browse]
 text = "looks around the market"
@@ -293,6 +300,7 @@ text = "sweeps and tidies the room"
 place = "home"
 minutes = 30
 gives = { fun = 0.05 }
+body = { effort = 0.5, dirt = 0.1 }
 
 # Actions with a "goal" only exist while the character has a goal they serve.
 [actions.ask]
@@ -345,6 +353,7 @@ minutes = 20
 gives = {}
 goal = "materials"
 routine = true
+body = { effort = 0.5 }
 
 [actions.make]
 text = "works on {what}"
@@ -353,6 +362,7 @@ minutes = 75
 gives = { fun = 0.15 }
 goal = "make"
 routine = true
+body = { effort = 0.7, dirt = 0.12, rough = 0.015, risks = [{ mark = "cut", part = "hands", chance = 0.005, how = "the chisel slipped" }, { mark = "splinter", part = "hands", chance = 0.008, how = "a rough board" }] }
 
 [actions.earn]
 text = "does odd jobs around the market"
@@ -362,6 +372,7 @@ gives = { company = 0.05 }
 pay_per_hour = 1.5
 goal = "earn"
 routine = true
+body = { effort = 0.8, dirt = 0.1, rough = 0.01, risks = [{ mark = "blister", part = "hands", chance = 0.006, how = "carrying crates all day" }] }
 
 [actions.pay]
 text = "pays for {what}"
@@ -379,6 +390,7 @@ with_person = true
 closer = 0.04
 goal = "help"
 routine = true
+body = { effort = 0.4 }
 
 # Actions that finished goals make possible.
 [actions.chess]
@@ -411,6 +423,7 @@ place = "river"
 minutes = 75
 gives = { fun = 0.5 }
 needs_item = "boat"
+body = { effort = 1.2, rough = 0.01 }
 
 [actions.play]
 text = "plays the fiddle at the pub"
@@ -428,6 +441,33 @@ days = [6]
 pay_per_hour = 2.5
 needs_item = "stall"
 
+# Looking after themselves. Only for people with a character/looks.toml.
+[actions.haircut]
+text = "has a haircut"
+place = "market"
+minutes = 45
+gives = { company = 0.1 }
+cost = 6
+looks = "haircut"
+routine = true
+only = [[8, 20]]
+
+[actions.look_for_clothes]
+text = "goes through the clothes at the market"
+place = "market"
+minutes = 35
+gives = { fun = 0.15 }
+looks = "clothes"
+routine = true
+
+[actions.mend]
+text = "sits down with a needle and thread"
+place = "home"
+minutes = 40
+gives = { fun = 0.1 }
+looks = "mend"
+routine = true
+
 [actions.sit]                      # always possible, rarely the best
 text = "sits quietly"
 place = "home"
@@ -437,8 +477,33 @@ gives = { fun = 0.03 }
 # Small things that happen while out and about. How someone tells a friend about one
 # is part of their character: see [moments] in character/voice.toml. Moments they have
 # no words for still happen, but are not worth telling. weight: how much it matters.
+# body: what it does to them or to their clothes: a mark and the part it is on, dirt, or clothes (how much it ruins).
 # hours: when it can happen, if not at any time.
 # kind: what it is, so that it can be taken in different ways. See body/heart/base/meanings.toml.
+[[moments]]
+place = "workshop"
+text = "hits a thumb with the hammer"
+kind = "embarrassing"
+weight = 0.25
+good = false
+body = { mark = "bruise", part = "hands" }
+
+[[moments]]
+place = "home"
+text = "grabs the hot pan without a cloth"
+kind = "mistake"
+weight = 0.3
+good = false
+body = { mark = "burn", part = "hands" }
+
+[[moments]]
+place = "market"
+text = "tears a sleeve on a nail sticking out of a stall"
+kind = "mistake"
+weight = 0.3
+good = false
+body = { clothes = 0.3 }
+
 [[moments]]
 place = "market"
 text = "sees a dog run off with a whole baguette"
@@ -460,6 +525,7 @@ weight = 0.3
 [[moments]]
 place = "workshop"
 text = "glues a sleeve to a chair leg"
+body = { clothes = 0.25, dirt = 0.2 }
 kind = "embarrassing"
 weight = 0.35
 
@@ -499,6 +565,7 @@ good = false
 [[moments]]
 place = "river"
 text = "slips and sits down in the mud"
+body = { mark = "bruise", part = "hips", dirt = 0.7 }
 kind = "embarrassing"
 weight = 0.3
 
@@ -517,6 +584,7 @@ weight = 0.4
 [[moments]]
 place = "home"
 text = "burns the toast and sets off the alarm"
+body = { dirt = 0.1 }
 kind = "embarrassing"
 weight = 0.3
 

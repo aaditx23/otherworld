@@ -88,6 +88,9 @@ ill = "I'm ill. properly ill. blanket and self-pity ill"
 
 # --- How she tells the small moments of world/town.toml. Left: what happened there.
 [moments]
+"hits a thumb with the hammer" = "hit my own thumb with a hammer. ten years in the job"
+"grabs the hot pan without a cloth" = "picked up a hot pan with my bare hand like a genius"
+"tears a sleeve on a nail sticking out of a stall" = "a market stall attacked me. ripped my sleeve right open"
 "sees a dog run off with a whole baguette" = "a dog just legged it through the market with an ENTIRE baguette"
 "gets a free bag of plums from a stallholder" = "the fruit man gave me free plums. I'm basically a celebrity here"
 "waves at a stranger, thinking it was someone else" = "waved at a total stranger for a solid five seconds. moving town now"
@@ -103,6 +106,17 @@ ill = "I'm ill. properly ill. blanket and self-pity ill"
 "burns the toast and sets off the alarm" = "set the smoke alarm off with TOAST. the whole street knows"
 "finds an old school photo behind a drawer" = "found the school photo. your HAIR. I'm framing it"
 "sits at the window, feeling a bit alone" = "the house has felt a bit too quiet lately"
+
+# --- Body and clothes. {how}: how it happened. {cut}: what was done to her hair. {what}: a piece of clothing
+[looks]
+cut = "cut my hand, {how}. it's fine. it's only mostly blood"
+burn = "burnt my hand. I cook one (1) thing and it fights back"
+bruise = "I have a bruise the size of a plum. don't ask. ok fine, ask"
+new_hair = "I did something to my hair. it's {cut}. I can't stop touching it"
+bad_hair = "I did something to my hair. it's {cut}. do not ask for a photo. I will be living in a hat"
+bought = "I bought a {what}. I did not need a {what}. I regret nothing"
+bought_many = "I bought {what}. I did not need {what}. I regret nothing"
+worn_out = "my {what} finally gave up on me today. I'm having a small funeral"
 
 # --- How she tells you what she is not proud of, once she does. Left: what she did, as in the crossroads of
 # world/town.toml. What is not here, she never tells you. {person}: who it was about.

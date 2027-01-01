@@ -25,7 +25,7 @@ def collect_news(db, seed, world, profile, us, state):
         if news:
             db.execute("INSERT INTO news (person_id, event_id, minute, weight, good, words) VALUES (1, ?, ?, ?, ?, ?)",
                        (event["id"], event["minute"], news["weight"], news["good"], news["words"]))
-        if (news or "means" in data) and event["kind"] != "stirred":
+        if (news or "means" in data) and event["kind"] != "stirred" and "already_felt" not in data:
             more = touch(db, profile, us, event["minute"], event["id"], data.get("mark"), event["text"])
             take(db, seed, profile, us, state, event["minute"], what_it_was(event, data), data.get("weight", (news or data)["weight"]) * more,
                  event["text"] + (f", {data['result']}" if "result" in data else ""), event["id"], data.get("with"), data.get("acts_on"))

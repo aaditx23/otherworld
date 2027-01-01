@@ -1,11 +1,23 @@
 """The town: weather, distances, and who is where. It carries on whatever the character does."""
 
+import math
+
 from body.outside.chance import draw
 from body.outside.clock import DAY
+
+MILD = {"coldest": 12, "warmest": 16, "coldest_day": 290}     # for worlds from before there were seasons
 
 
 def is_raining(seed, day, world):
     return draw(seed, "weather", day) < world["rain_chance"]
+
+
+def temperature(seed, day, world):
+    """Degrees in the afternoon. A year has a cold and a warm half, and every day is a bit different."""
+    climate = world.get("climate", MILD)
+    middle, swing = (climate["warmest"] + climate["coldest"]) / 2, (climate["warmest"] - climate["coldest"]) / 2
+    season = middle - swing * math.cos(2 * math.pi * (day - climate["coldest_day"]) / 365)
+    return round(season + 8 * (draw(seed, "temperature", day) - 0.5) - (2 if is_raining(seed, day, world) else 0))
 
 
 def walk_minutes(world, a, b):

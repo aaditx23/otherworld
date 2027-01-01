@@ -1,0 +1,17 @@
+# The language model that helps to make people. It is only used while you make someone, never while they live.
+
+# "server": a model on your own computer. Nothing you write leaves it. Anything that speaks the usual chat protocol
+#           works: llama-server, Ollama, LM Studio.
+# "claude": the Claude Code program, with your own account. What you write is sent to Anthropic.
+use = "server"
+
+[server]
+url = "http://127.0.0.1:8080/v1"     # llama-server. Ollama: http://127.0.0.1:11434/v1
+model = ""                           # llama-server does not need it. Ollama does
+key_from = ""                        # the environment variable with a key, if the server wants one
+timeout = 900                        # seconds. Small computers need time
+extra = { temperature = 0.8 }        # anything else to send along
+
+[claude]
+model = "sonnet"
+timeout = 300

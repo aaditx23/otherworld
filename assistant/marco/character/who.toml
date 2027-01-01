@@ -13,6 +13,8 @@ text = "tends the nets and lines"
 place = "river"
 shifts = [[6, 11], [12, 16]]       # up before everyone
 pay_per_hour = 1.1
+# What the work does to a body. See [actions] in world/town.toml
+body = { effort = 0.7, dirt = 0.05, rough = 0.025, risks = [{ mark = "cut", part = "hands", chance = 0.001, how = "a fish hook" }, { mark = "blister", part = "hands", chance = 0.001, how = "a wet rope" }] }
 
 [traits]                           # 0 = low, 0.5 = ordinary, 1 = high
 openness = 0.2                     # likes things the way they are

@@ -1,0 +1,123 @@
+# What Alice looks like, from head to toe. Read once, at birth: after that, living changes it.
+# A DRAFT, written to show what this can hold. How she looks is yours to decide.
+#
+# Every part needs  looks:  what anyone would see. The rest is optional:
+#   likes    how she feels about that part, -1 to 1. Left out: nothing in particular. Life can move this, slowly
+#   thinks   what goes through her head about it, in her own words
+# The names of the parts are in body/looks/base/body.toml. Add one of your own with a "called" and "seen" of its own.
+
+at_ease = 0.62                     # how much at home she is in her own skin, 0 to 1
+cares = 0.5                        # how much it matters to her how things look, 0 to 1
+tones = ["hazel eyes", "brown hair", "fair skin"]      # what colours can suit. See suits in body/looks/base/clothes.toml
+
+[parts.height]
+looks = "168 cm, a bit taller than most women in town"
+
+[parts.build]
+looks = "solid and strong, more sturdy than slim, 66 kg"
+likes = 0.1
+thinks = "built like someone who can carry her own wardrobe. because I can"
+
+[parts.skin]
+looks = "fair, with freckles that come out in the sun"
+likes = 0.2
+
+[parts.face]
+looks = "round and open, with a dimple on the left side only"
+likes = 0.15
+thinks = "can't hide a single thing on this face"
+
+[parts.hair]
+looks = "dark brown, thick, and wavier when it rains"
+length = 41                        # centimetres. It grows
+likes_length = 38                  # how long she likes it. She can change her mind
+likes = 0.45
+thinks = "the one thing I got that Mum is jealous of"
+
+[parts.forehead]
+looks = "high, with one faint line across it"
+
+[parts.eyebrows]
+looks = "dark and straight, the right one goes up by itself when she is about to say something"
+likes = 0.1
+
+[parts.eyes]
+looks = "hazel, green towards the middle, with short dark lashes"
+likes = 0.35
+thinks = "grandad's eyes. I'll take those"
+
+[parts.ears]
+looks = "small, pierced once, the left one slightly folded at the top"
+
+[parts.nose]
+looks = "broad, with a bump halfway down"
+likes = -0.4
+thinks = "a lot of nose for one person"
+
+[parts.cheeks]
+looks = "full, and red within a minute of any cold wind"
+likes = -0.05
+
+[parts.lips]
+looks = "wide, a bit chapped, the lower one fuller"
+
+[parts.mouth]
+looks = "a big crooked smile, with a gap between the front teeth"
+likes = 0.1
+thinks = "I used to smile with my mouth shut in every school photo. what a waste of a good gap"
+
+[parts.chin]
+looks = "soft and rounded"
+
+[parts.neck]
+looks = "short, with a small brown mole on the right side"
+
+[parts.shoulders]
+looks = "wide for her size, the right one a little lower from years at the bench"
+likes = -0.1
+
+[parts.arms]
+looks = "strong, with muscle that shows when she lifts something, and freckles down to the wrists"
+likes = 0.3
+thinks = "these built a table"
+
+[parts.hands]
+looks = "broad and square, with short nails and sawdust in the creases"
+rough = 0.7
+likes = 0.1
+thinks = "nobody is ever going to paint these. they can do things though"
+
+[parts.chest]
+looks = "medium, with freckles below the collarbones"
+
+[parts.belly]
+looks = "soft and a little rounded"
+likes = -0.35
+thinks = "that's where the chips live"
+
+[parts.back]
+looks = "straight and strong, with a handful of moles"
+
+[parts.hips]
+looks = "wide and rounded"
+likes = -0.15
+
+[parts.legs]
+looks = "sturdy, with strong calves from walking everywhere"
+
+[parts.knees]
+looks = "knobbly, and usually with a bruise on one of them"
+
+[parts.feet]
+looks = "size 39, wide, with a crooked little toe on the left"
+
+# Marks she already has. New ones come from what happens to her. part, what, and where it is from.
+[[marks]]
+part = "hands"
+what = "a thin white scar across the left thumb"
+story = "from a chisel, the first summer she was allowed to use one"
+
+[[marks]]
+part = "chin"
+what = "a small scar under the chin"
+story = "from falling off the school wall when she was nine, showing off"

@@ -1,0 +1,254 @@
+# The base: the body everyone has, from head to toe, and what life does to it.
+# How one person looks is in character/looks.toml, which has to describe every part below. A part can be
+# taken away there with  off = true,  and another one added.
+#
+# called   what it is called in a sentence
+# seen     how much it catches the eye in a mirror, 0 to 1
+
+[parts.height]
+called = "height"
+seen = 0.2
+[parts.build]
+called = "build"
+seen = 0.5
+[parts.skin]
+called = "skin"
+seen = 0.5
+[parts.face]
+called = "face"
+seen = 0.7
+[parts.hair]
+called = "hair"
+seen = 1.0
+[parts.forehead]
+called = "forehead"
+seen = 0.3
+[parts.eyebrows]
+called = "eyebrows"
+seen = 0.3
+[parts.eyes]
+called = "eyes"
+seen = 0.9
+[parts.ears]
+called = "ears"
+seen = 0.3
+[parts.nose]
+called = "nose"
+seen = 0.7
+[parts.cheeks]
+called = "cheeks"
+seen = 0.4
+[parts.lips]
+called = "lips"
+seen = 0.4
+[parts.mouth]
+called = "mouth and teeth"
+seen = 0.5
+[parts.chin]
+called = "chin"
+seen = 0.3
+[parts.neck]
+called = "neck"
+seen = 0.2
+[parts.shoulders]
+called = "shoulders"
+seen = 0.3
+[parts.arms]
+called = "arms"
+seen = 0.4
+[parts.hands]
+called = "hands"
+seen = 0.5
+[parts.chest]
+called = "chest"
+seen = 0.3
+[parts.belly]
+called = "belly"
+seen = 0.6
+[parts.back]
+called = "back"
+seen = 0.1
+[parts.hips]
+called = "hips"
+seen = 0.4
+[parts.legs]
+called = "legs"
+seen = 0.5
+[parts.knees]
+called = "knees"
+seen = 0.1
+[parts.feet]
+called = "feet"
+seen = 0.2
+
+# What can be different about a part today. None of this is kept: it follows from how they are and how they live.
+# when   what has to be going on, each from 0 to 1:
+#        tired, ill, cried, dirty, sun, thinner, softer, stronger, rough_hands, long_hair, unwashed_hair, stubble
+# from   how much of it is needed before it shows
+# likes  what it does to how they like that part, for most people
+[changes.dark_rings]
+part = "eyes"
+when = "tired"
+from = 0.55
+text = "dark rings underneath"
+likes = -0.3
+[changes.red_eyes]
+part = "eyes"
+when = "cried"
+from = 0.5
+text = "red around the edges"
+likes = -0.3
+[changes.pale]
+part = "skin"
+when = "ill"
+from = 0.5
+text = "pale and a bit grey, from being ill"
+likes = -0.4
+[changes.sunned]
+part = "skin"
+when = "sun"
+from = 0.5
+text = "browner than usual, from being outside"
+likes = 0.15
+[changes.thinner_face]
+part = "face"
+when = "thinner"
+from = 0.35
+text = "thinner than it was"
+likes = -0.05
+[changes.softer_face]
+part = "face"
+when = "softer"
+from = 0.45
+text = "a little rounder than it was"
+likes = -0.1
+[changes.softer_belly]
+part = "belly"
+when = "softer"
+from = 0.25
+text = "softer than it was"
+likes = -0.25
+[changes.flatter_belly]
+part = "belly"
+when = "thinner"
+from = 0.25
+text = "flatter than it was"
+likes = 0.1
+[changes.stronger_arms]
+part = "arms"
+when = "stronger"
+from = 0.4
+text = "harder than they were, from all the work"
+likes = 0.2
+[changes.rough]
+part = "hands"
+when = "rough_hands"
+from = 0.5
+text = "rough and hardened from work"
+likes = -0.05
+[changes.dirty_hands]
+part = "hands"
+when = "dirty"
+from = 0.4
+text = "not clean"
+likes = -0.1
+[changes.smudge]
+part = "cheeks"
+when = "dirty"
+from = 0.6
+text = "a smudge across one of them"
+likes = -0.1
+[changes.overgrown]
+part = "hair"
+when = "long_hair"
+from = 0.35
+text = "longer than it should be by now"
+likes = -0.25
+[changes.unwashed]
+part = "hair"
+when = "unwashed_hair"
+from = 0.5
+text = "in need of a wash"
+likes = -0.3
+[changes.stubble]
+part = "chin"
+when = "stubble"
+from = 0.3
+text = "unshaven"
+likes = -0.1
+
+# What can happen to a body. days: until it is gone. scar: how often it leaves one. hurts: 0 to 1
+[injuries.cut]
+text = "a cut"
+days = 9
+scar = 0.2
+hurts = 0.3
+[injuries.burn]
+text = "a small burn"
+days = 14
+scar = 0.3
+hurts = 0.3
+[injuries.bruise]
+text = "a bruise"
+days = 11
+scar = 0
+hurts = 0.2
+[injuries.splinter]
+text = "a splinter"
+days = 2
+scar = 0
+hurts = 0.15
+[injuries.blister]
+text = "a blister"
+days = 5
+scar = 0
+hurts = 0.15
+
+# What to do with hair that is due for a cut. They decide. to: length in centimetres, left out: how they like it now
+# usual: 0 for what most people could do. from and leans: as for feelings and meanings in heart/base
+[cuts.trim]
+text = "trimmed, and that is all"
+usual = 1.4
+leans = { openness = -2 }
+[cuts.grow_out]
+text = "only the ends, because it may grow again"
+grows = 14                                # likes it this many centimetres longer from now on
+usual = 0.35
+leans = { openness = 1, nostalgic = 1.5, bored = 0.5 }
+[cuts.shoulders]
+text = "cut to the shoulders"
+to = 30
+usual = 0
+leans = { openness = 1.5, excited = 1, bored = 1 }
+[cuts.chin]
+text = "cut to the chin"
+to = 18
+usual = -0.3
+leans = { openness = 2, excited = 1, down = 0.8, confidence = 1 }
+[cuts.short]
+text = "all cut short"
+to = 7
+usual = -0.9
+leans = { openness = 2, down = 1.2, angry = 0.8, confidence = 1.5, courage = 1 }
+
+# How hair can be worn. needs: the shortest length it works with. leans also knows: work, rain, cares, evening
+[worn.loose]
+text = "hair loose"
+needs = 10
+usual = 0.6
+leans = { work = -1.2, evening = 0.6, rain = -0.3, happy = 0.3 }
+[worn.tied_back]
+text = "hair tied back"
+needs = 20
+usual = 0.5
+leans = { work = 1.2, unwashed_hair = 1 }
+[worn.bun]
+text = "hair up in a bun"
+needs = 28
+usual = 0
+leans = { work = 0.6, tired = 0.5, unwashed_hair = 1.2 }
+[worn.plait]
+text = "hair in a plait"
+needs = 32
+usual = -0.1
+leans = { cares = 0.8, conscientiousness = 0.6, work = 0.3, tired = -0.8 }

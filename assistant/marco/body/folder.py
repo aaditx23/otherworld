@@ -19,10 +19,9 @@ def read_toml(path):
 def read_character():
     """Who they are when life begins. What happened before that is optional."""
     character = read_toml("character/who.toml")
-    if (ROOT / "character/past.toml").exists():
-        character["past"] = read_toml("character/past.toml")
-    if (ROOT / "character/heart.toml").exists():
-        character["heart"] = read_toml("character/heart.toml")
+    for part in ("past", "heart", "looks", "clothes"):
+        if (ROOT / f"character/{part}.toml").exists():
+            character[part] = read_toml(f"character/{part}.toml")
     return character
 
 

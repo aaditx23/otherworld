@@ -10,6 +10,7 @@ from body.heart.makeup import ordinary
 from body.heart.nature import as_now, deep_things
 from body.heart.secrets import kept_from
 from body.heart.showing import shown_to
+from body.looks.look import in_short
 from body.outside.clock import day_of
 
 
@@ -25,6 +26,7 @@ def show_brief(db, cue=""):
     lines = [f"You are {profile['name']}. {profile['about']} {profile['friend']['story']}",
              "Traits: " + ", ".join(f"{k} {v:.0%}" for k, v in profile["traits"].items()),
              *in_their_words(profile), sides_in_words(profile),
+             *in_short(db, profile, now),
              "The friendship: " + ", ".join(f"{k} {v:.0%}" for k, v in us["bond"].items()) + f", missing them {us['missing']:.0%}",
              "Goals now: " + ("; ".join(goals.template(world, g["name"])["text"] for g in mind["goals"].values()) or "none"),
              "Feelings now: " + ("; ".join(f"{f['name']} ({f['why'][:80]}{': ' + f['meaning'] if f['meaning'] else ''}){face_of(faces.get(f['id']), ways)}" for f in sorted(us["feelings"], key=lambda f: (-f["now"], f["id"]))[:4]) or "calm"),

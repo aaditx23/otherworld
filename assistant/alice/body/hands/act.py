@@ -17,6 +17,8 @@ from body.heart.feelings import urges
 from body.heart.sides import daily_urges
 from body.heart.stirring import mull
 from body.heart.temper import with_someone
+from body.looks import daily, upkeep
+from body.looks.own import has_looks
 from body.outside.clock import DAY, day_of
 from body.outside.town import is_raining
 from body.senses import noticing, phone
@@ -53,6 +55,9 @@ def start_action(db, seed, world, profile, state):
         wishes.setdefault(want, {}).update(sides)
     mind["urges"] = wishes, towards
     fall_ill(db, seed, world, now)
+    daily.first_thing(db, seed, world, profile, us, state, now)
+    if has_looks(profile):
+        mind["looks"] = upkeep.facts(db, seed, world, profile, state, now, us["feelings"] if us else (), mind)
     options = score_all(seed, world, profile, state, recent_actions(db, now), mind)
     chosen = pick(seed, now, options)
     name, _, person = chosen["option"].partition(":")
@@ -72,6 +77,8 @@ def start_action(db, seed, world, profile, state):
     if chosen["walk"]:
         text = f"goes to the {chosen['place']} and {text}" if chosen["place"] != "home" else f"goes home and {text}"
     event_id = add_event(db, now, "start", text, {"option": chosen["option"], "place": chosen["place"]}, decision_id)
+    if state["place"] == "home" and chosen["place"] != "home":
+        daily.leaving_home(db, seed, world, profile, us, state, now, name)
     state["doing"] = {
         "option": chosen["option"], "text": text, "gives": chosen["gives"],
         "minutes": chosen["minutes"], "until": now + chosen["walk"] + chosen["minutes"],
@@ -94,6 +101,9 @@ def finish_action(db, seed, world, profile, state):
             "after": state["needs"], "coins": state["coins"]}
     name, _, person = doing["option"].partition(":")
     result = work.after_action(db, seed, world, profile, state, world["actions"][name], name, person)
+    if "looks" in world["actions"][name]:
+        result = upkeep.look_after(db, seed, world, profile, friendship.load(db, seed, now), state, now, world["actions"][name], doing["event_id"])
+        data["coins"] = state["coins"]
     if result:
         data["result"] = result
     if result in work.WENT_WRONG:
@@ -105,6 +115,11 @@ def finish_action(db, seed, world, profile, state):
         tidy_the_day(db, world, now)
     if name == "sleep":
         grow(db, world, profile, now)
+        daily.at_night(db, seed, world, profile, now)
+        daily.morning(db, seed, world, profile, friendship.load(db, seed, now), state, now, doing["event_id"])
+    elif name != "nap":
+        close = minds.load(db, world, now)["closeness"].get(person, 0) if person else 0
+        daily.after_doing(db, seed, world, profile, friendship.load(db, seed, now), state, now, name, person, doing["minutes"], doing["event_id"], close)
     state["minute"], state["doing"] = now, None
     if name not in ("sleep", "nap") and phone.next_moment(db) is not None:
         let_it_sink_in(db, seed, world, profile, state, now, person, doing["event_id"])

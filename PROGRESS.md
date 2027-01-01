@@ -4,9 +4,11 @@ What has been done and what is left. **Updated with every commit.** To pick up t
 
 Last updated: 1 January 2027
 
-**Now:** the mind is built. People have many feelings, take the same thing in different ways, and one feeling sometimes leads to
+**Now:** new people can be made by talking: describe someone, answer a few questions, and a language model writes them down (`./create`). It has
+not been tried with a real model yet. The mind is built. People have many feelings, take the same thing in different ways, and one feeling sometimes leads to
 another. Everyone has good and bad sides in different amounts. What they show
-is not always what they feel. Next: a body they are aware of, and how they look.
+is not always what they feel. They now have a body from head to toe that they see in the mirror, and clothes they choose themselves.
+Next: Alice and Marco in one town, to see what grows between two people.
 
 ## Done
 
@@ -40,32 +42,56 @@ is not always what they feel. Next: a body they are aware of, and how they look.
 - [x] Secrets: what they are not proud of stays untold until they own up. How you take it decides whether they will again
 - [x] You can ask how they really are (`--tone ask`)
 
+**The body**
+- [x] A body from head to toe in `looks.toml`: what each part looks like, and how they feel about it
+- [x] `mirror` shows exactly what they would see now: hair length, tired eyes, scars and where they came from, what they have on
+- [x] The body lives: hair grows, work leaves cuts and rough hands, wounds heal and may scar, weight follows how they live
+- [x] Clothes of their own in `clothes.toml`. They get dressed every morning, and `why` explains every piece
+- [x] They dress with their body, the weather, the day ahead, their mood and matching colours in mind
+- [x] Haircuts, new clothes, mending, and losing a favourite when it wears out
+- [x] Taste and how they like themselves can move with life, or not. People who comment, good days and strangers all leave a trace
+
+**Making people**
+- [x] `./create`: describe someone in your own words, and a language model asks about what is missing, one question at a time
+- [x] It writes everything down: nature, values, fears, past, looks, clothes, voice, small moments of their own. What it made up is marked
+- [x] You read the draft and say what is wrong, until it is them. Then they get a folder of their own
+- [x] Stop at any moment and go on another day. What the model gets wrong is asked again, or replaced by something plain
+- [x] Works with a model on this PC (any `llama-server`, Ollama or LM Studio), or with Claude
+
 **The framework**
 - [x] Code structured like a body: vitals, senses, heart, brain, hands, voice, nerves
 - [x] Character, world and life live outside the body, so anyone can be plugged in
 - [x] One folder is one person, and `clone` makes a new one
 - [x] Marco, a very different person in the same body, as proof
-- [x] 72 tests
+- [x] 100 tests
 - [x] On GitHub, lives included
 - [x] Runs on Windows as well as Linux
 - [x] Docs good enough to continue on any computer: brief, handoff, working rules, this file
 
 ## Left
 
+**0. The maker**
+- [ ] Try `./create` with a real model. So far Claude played the model by hand, for one person, and a fake one answered at random in the tests
+- [ ] Let a trial life show whether they really are like the description, and correct them from that
+
 **1. A real voice**
 - [ ] Test language models on this PC: speed, memory use, and how well they play Alice
 - [ ] Let her understand what you write, so `--tone` and `--plan` are no longer needed
 - [ ] Let her write her own words instead of picking lines from a list
 - [ ] Check what she writes against her real life before you see it, with a simple line to fall back on
+- [ ] Then wants of her own: the model invents goals that nobody wrote, such as learning guitar, and the engine makes her earn them
+      ([plan](HANDOFF.md#then-wants-of-her-own))
 
 **2. More of a person** (next)
 - [x] Talk through how feelings work: many of them, mixing and stirring, and it depends
-- [ ] A body they are aware of, and how they look
+- [x] A body they are aware of, and how they look
 - [ ] Opinions that do something. They are written down in `who.toml`, but only the language model will use them
 - [ ] New core memories made by what happens in this life
 - [ ] Being at fault in more ways: replying late, forgetting. Snapping and apologising are done
 
 **3. A bigger world**
+- [ ] Alice and Marco in one shared town, where they can meet, to see whether closeness, love and desire can grow
+      ([plan](HANDOFF.md#next-two-people-in-one-town)) (next)
 - [ ] More goals and small moments, so later years do not repeat
 - [ ] People in town with lives of their own
 
@@ -74,8 +100,12 @@ is not always what they feel. Next: a body they are aware of, and how they look.
 - [ ] Real texting
 
 **Yours to decide**
+- [ ] Which model helps with making people: one on the home desktop, or Claude, which gets to read what you write about them
 - [ ] Whether you can always look inside them with `heart`, `sides` and `secrets`, or at some point only know what they tell you. Open for now
 - [ ] Whether the Alice who is already living gets values, fears, a past and her own `heart.toml`. Only new lives have them for now
+- [ ] What Alice and Marco look like and own. `looks.toml` and `clothes.toml` are drafts Claude wrote
+- [ ] Whether the Alice who is already living gets a body, with `refresh --body`. Tried on a copy, and it works. It cannot be undone
+- [ ] For the shared town: keep Alice and Marco as they are, or also make a third person who could be a match? And who is drawn to whom?
 - [ ] Alice's final backstory. "School friends, you moved away later" is a placeholder, and `past.toml` is a draft Claude wrote
 
 ## Good to know
@@ -84,4 +114,5 @@ is not always what they feel. Next: a body they are aware of, and how they look.
 - Long chats repeat themselves until she has a language model.
 - Each person has their own copy of the body, so an improvement has to be copied to the others.
 - Let Alice live on one computer at a time: pull before running her, push after.
-- The repository is public, so chats saved in `life/` are too.
+- The repository is public, so chats saved in `life/` are too, and so is everyone you make and commit. Unfinished drafts in `maker/drafts/`
+  stay on this computer.

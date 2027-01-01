@@ -4,6 +4,7 @@ from body.brain import mind as minds
 from body.hands import work
 from body.heart import nature
 from body.heart.feelings import urge_parts
+from body.looks import upkeep
 from body.outside.chance import draw
 from body.outside.clock import DAY, day_of, hour_of, weekday_of
 from body.outside.town import in_hours, is_away, is_raining, is_there, walk_minutes
@@ -11,9 +12,11 @@ from body.vitals.illness import is_ill
 from body.vitals.needs import relief
 
 
-def list_options(world, mind):
+def list_options(world, mind, looks=False):
     """Every action, with 'chat' and the like split into one option per person."""
     for name, action in sorted(world["actions"].items()):
+        if "looks" in action and not looks:
+            continue                            # no body to look after
         if "goal" in action:
             action = work.equip(world, mind, action)
             if not action:
@@ -32,7 +35,7 @@ def score_all(seed, world, profile, state, recent, mind):
     """Score every option. `recent` maps an option to the minutes it was last done."""
     return [
         score_one(seed, world, profile, state, recent, mind, name, action)
-        for name, action in list_options(world, mind)
+        for name, action in list_options(world, mind, looks="looks" in mind)
     ]
 
 
@@ -64,6 +67,10 @@ def score_one(seed, world, profile, state, recent, mind, name, action):
         return blocked("too ill to go out")
     if "goal" in action:
         problem, goal_parts = work.consider(world, profile, mind, now, name, action, recent)
+        if problem:
+            return blocked(problem)
+    if "looks" in action:
+        problem, looks_parts = upkeep.consider(mind["looks"], profile, action)
         if problem:
             return blocked(problem)
     if "needs_item" in action and action["needs_item"] not in mind["owns"]:
@@ -114,6 +121,8 @@ def score_one(seed, world, profile, state, recent, mind, name, action):
     parts = {"needs": relief(levels, gives, world)}
     if "goal" in action:
         parts |= goal_parts
+    if "looks" in action:
+        parts |= looks_parts
     if "shifts" in action:
         parts["duty"] = 80 * traits["conscientiousness"]
     if "closer" in action and mind["closeness"].get(action["person"]):

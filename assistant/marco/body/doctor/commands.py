@@ -12,6 +12,10 @@ from body.doctor.health import show_report
 from body.doctor.look import how_it_was_taken, show_friend, show_goals, show_heart, show_memories, show_nature, show_past, show_secrets, show_sides, show_texts, who
 from body.folder import LIFE, ROOT, read_character, read_world
 from body.heart import friendship
+from body.heart.nature import add_part
+from body.looks import daily
+from body.looks.look import show_clothes, show_mirror
+from body.looks.own import has_looks, starts
 from body.nerves import live
 from body.outside.clock import DAY, day_of, show
 from body.outside.pretend_friend import STYLES
@@ -66,7 +70,37 @@ def refresh(args):
         world, newest = live.load(db)[1], read_world()
         with db:
             db.execute("UPDATE world SET content = ?", (json.dumps({**world, "voice": newest["voice"], "moments": newest["moments"], "crossroads": newest.get("crossroads", [])}),))
+            if args.body:
+                give_body(db, newest)
     print(f"{who(db)[0]} now has the newest voice and small moments. The past is unchanged.")
+    db.close()
+
+
+def give_body(db, newest):
+    """For a life from before people had looks. It was always there: nobody had described it yet."""
+    character, now = read_character(), db.execute("SELECT minute FROM world").fetchone()[0]
+    profile = json.loads(db.execute("SELECT profile FROM person").fetchone()[0])
+    if has_looks(profile):
+        raise ValueError("there is a body already, and from here on only life changes it")
+    if not has_looks(character):
+        raise FileNotFoundError("there is no character/looks.toml to read")
+    profile |= {part: character[part] for part in ("looks", "clothes") if part in character}
+    world = json.loads(db.execute("SELECT content FROM world").fetchone()[0])
+    for name, action in newest["actions"].items():
+        if "looks" in action:
+            world["actions"][name] = action
+        elif name in world["actions"] and "body" in action:
+            world["actions"][name]["body"] = action["body"]
+    if "work" in world["actions"] and "body" in character.get("job", {}):
+        world["actions"]["work"]["body"] = character["job"]["body"]
+    world |= {"climate": newest["climate"]} if "climate" in newest else {}
+    db.execute("UPDATE world SET content = ?", (json.dumps(world),))
+    db.execute("UPDATE person SET profile = ?", (json.dumps(profile),))
+    seen = db.execute("SELECT coalesce(max(id), 0) FROM event").fetchone()[0]
+    began = db.execute("SELECT max(minute) FROM nature").fetchone()[0]
+    for (part, name), level in starts(profile).items():
+        add_part(db, part, name, level, began, seen)
+    daily.begin(db, profile, now)
 
 
 def status(args):
@@ -121,7 +155,10 @@ def why(args):
         sys.exit(f"There is no event #{args.event}.")
     situation, options = json.loads(row["situation"]), unpack(row["options"])
     print(f"{show(row['minute'])}: {row['text']}")
-    if "friend" in situation:
+    if "outfit" in situation:
+        day = situation["outfit"]
+        print(f"At the time: {day['degrees']} degrees, {'rain' if day['rain'] else 'dry'}, dressing for {'a day off' if day['occasion'] == 'free' else 'going out' if day['occasion'] == 'out' else 'work'}, mood {day['mood']:+.0%}\n")
+    elif "friend" in situation:
         print("At the time: " + ", ".join(f"{n} {v:.0%}" for n, v in situation["friend"].items())
               + f", {situation['silence']:.1f} days since you wrote\n")
     elif "inner" in situation:
@@ -130,7 +167,7 @@ def why(args):
         print("At the time: " + ", ".join(f"{n} {v:.0%}" for n, v in situation["needs"].items())
               + f", {situation['coins']} coins, at {situation['place']}, {'rain' if situation['rain'] else 'dry'}\n")
     for o in sorted((o for o in options if "score" in o), key=lambda o: -o["score"]):
-        mark = "->" if o["option"] == row["chosen"] else "  "
+        mark = "->" if o.get("picked", o["option"] == row["chosen"] and "slot" not in o) else "  "
         parts = ", ".join(f"{k} {v:+.0f}" for k, v in o["parts"].items() if round(v))
         print(f"{mark} {o['option']:<16}{o['score']:>7.1f}   {parts}")
     for o in options:
@@ -189,6 +226,14 @@ def secrets(args):
     print(show_secrets(store.open_world(args.save)))
 
 
+def mirror(args):
+    print(show_mirror(store.open_world(args.save)))
+
+
+def clothes(args):
+    print(show_clothes(store.open_world(args.save)))
+
+
 def nature(args):
     print(show_nature(store.open_world(args.save)))
 
@@ -224,7 +269,8 @@ def main():
     sub = command(run, "live for some days, pausing at every text")
     sub.add_argument("--days", type=float, default=1)
     sub.add_argument("--no-pause", action="store_true", help="do not stop at texts")
-    command(refresh, "bring edits of voice.toml and the small moments into this life")
+    command(refresh, "bring edits of voice.toml and the small moments into this life").add_argument(
+        "--body", action="store_true", help="for an older life: also the body and clothes in looks.toml and clothes.toml")
     command(status, "what is happening now")
     sub = command(log, "what happened, by day")
     sub.add_argument("--day", type=int, help="first day to show (default: today)")
@@ -246,6 +292,8 @@ def main():
     sub.add_argument("--days", type=int, default=7, help="how many days to show")
     command(sides, "their good and bad sides, what brought them out, and how they moved")
     command(secrets, "what they are keeping to themselves, and who knows")
+    command(mirror, "what they see when they stand in front of a mirror now")
+    command(clothes, "what they wear, what they own, and what they like")
     command(nature, "who they are by now, how that changed, and why")
     command(past, "what happened before this life began, and what it left behind")
     command(brief, "what a language model would be given to speak as them").add_argument("about", nargs="?", default="")

@@ -37,7 +37,8 @@ system should be honest about that.
 | World | Where they live and who else is there | Another place can be plugged in |
 | Life | Everything that has happened to them | Only by living |
 
-**One folder is one whole person.** To make someone new, I clone the folder and give it a new character and life. To
+**One folder is one whole person.** To make someone new, I describe them,
+answer questions until the picture is clear, and a language model fills in their folder. Or I clone a folder and write the files myself. To
 talk to someone, I go to their folder and run them.
 
 **The person comes first, the language model second.** The life runs on rules, without a model. The model will later
@@ -64,7 +65,8 @@ What is done and what is left is tracked in [PROGRESS.md](PROGRESS.md). In order
 1. **The person, without a model.** Done.
 2. **A real voice.** A local language model lets her understand what I write and answer in her own words.
 3. **More of a person.** Values, fears, a past, a nature that slowly changes, feelings that mix and depend,
-   good and bad sides in everyone, and showing or hiding what is felt are done. Next is a body she is aware of. This now comes before the voice.
+   good and bad sides in everyone, and showing or hiding what is felt are done, and so is
+   a body she is aware of, with clothes she chooses. Next is two people in one town who can meet. This comes before the voice.
 4. **A bigger world.** More that can happen, and people around her with lives of their own.
 5. **Letting her loose.** Real time instead of fast engine time, then real texting.
 
@@ -98,7 +100,7 @@ Until step 5, everything stays inside the engine and on its fast time.
 - **Home desktop:** Ryzen 5 5600, RX 5500 XT with 8 GB, 16 GB of memory, CachyOS Linux, KDE on Wayland.
   Language models run here, one at a time, and must leave room for the desktop.
 - **Office laptop:** for working on the project. Everything except the language model has to work without one.
-- **Local first.** No cloud model by default.
+- **Local first.** No cloud model by default. Making a person may use Claude, if I choose it each time.
 
 ## How we work
 

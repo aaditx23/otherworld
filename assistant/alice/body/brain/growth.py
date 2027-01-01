@@ -12,12 +12,17 @@ import math
 from body.diary.record import add_event
 from body.heart.makeup import how_close
 from body.heart.nature import add_part, as_now, deep_things
+from body.looks.own import SELF, has_looks
+from body.looks.words import how_it_changed
 from body.outside.clock import DAY
 
 LOOK_BACK_EVERY = 14 * DAY
 PUSH, PULL_BACK, CORE_FOLLOWS = 0.02, 0.08, 0.01      # pushed as hard as possible, a level settles 0.25 from the core
-SLOWER = {"values": 0.5}
+PACE = {"values": 0.5, "taste": 3}
 WORTH_NOTING = 0.05
+NOTED_LATER = {"taste": 0.18, "body": 0.1}        # a taste comes and goes a little all the time
+BOTH_WAYS = ("likes", "taste", "body")      # these go from -1 to 1
+AT_EASE = {"finished": 0.1, "kindness": 0.08, "gave_up": -0.2, "let_down": -0.15}      # in their own skin
 HABIT, REGRET = 0.6, 1.5      # acting on a side feeds it, unless it weighs on them enough
 CONTENT = {"finished": {"conscientiousness": 0.5, "neuroticism": -0.3, "confidence": 0.6},
            "gave_up": {"conscientiousness": -0.4, "neuroticism": 0.3, "openness": -0.15, "confidence": -0.6},
@@ -46,17 +51,17 @@ def grow(db, world, profile, now):
         add_part(db, part, name, profile["sides"][name] if part == "sides" else 0.0, now, newest)
     for row in db.execute("SELECT * FROM nature ORDER BY part, name").fetchall():
         part, name, reasons = row["part"], row["name"], pushes.get((row["part"], row["name"]), [])
-        speed, wide = SLOWER.get(part, 1), 2 if part == "likes" else 1
+        speed, wide = PACE.get(part, 1), 2 if part in BOTH_WAYS else 1
         push = math.tanh(sum(amount for amount, _, _ in reasons))
         level = row["level"] + speed * (wide * PUSH * push - PULL_BACK * (row["level"] - row["core"]))
-        level = min(1.0, max(-1.0 if part == "likes" else 0.0, level))
+        level = min(1.0, max(-1.0 if part in BOTH_WAYS and name not in SELF else 0.0, level))
         core = row["core"] + speed * CORE_FOLLOWS * (level - row["core"])
         noted = row["noted"]
         if reasons:
             reasons.sort(key=lambda r: (-abs(r[0]), r[2]))
             db.execute("INSERT INTO growth (person_id, minute, part, name, change, level, why, sources) VALUES (1, ?, ?, ?, ?, ?, ?, ?)",
                        (now, part, name, level - row["level"], level, reasons[0][1], json.dumps([r[2] for r in reasons[:5]])))
-        if abs(level - noted) >= WORTH_NOTING:
+        if abs(level - noted) >= NOTED_LATER.get(part, WORTH_NOTING):
             note_change(db, world, profile, now, row, level)
             noted = level
         db.execute("UPDATE nature SET level = ?, core = ?, noted = ?, minute = ?, seen_event = ? WHERE part = ? AND name = ?",
@@ -67,7 +72,7 @@ def grow(db, world, profile, now):
 def what_pushed(db, profile, seen):
     """Everything since the last look that could leave a trace: {(part, name): [(how much, why, event)]}."""
     alone, shared = {}, {}
-    for event in db.execute("SELECT * FROM event WHERE id > ? AND (data LIKE '%\"mark\"%' OR kind = 'moment') ORDER BY id", (seen,)).fetchall():
+    for event in db.execute("SELECT * FROM event WHERE id > ? AND (data LIKE '%\"mark\"%' OR data LIKE '%\"leaves\"%' OR kind = 'moment') ORDER BY id", (seen,)).fetchall():
         data, effects = json.loads(event["data"]), {}
         mark, person = data.get("mark"), data.get("with")
         for name, amount in CONTENT.get(mark, {}).items():
@@ -82,6 +87,10 @@ def what_pushed(db, profile, seen):
             doing = json.loads(db.execute("SELECT data FROM event WHERE id = ?", (event["cause_id"],)).fetchone()[0])["option"].split(":")[0]
             if doing not in ("sleep", "nap", "eat_at_home", "sit"):
                 effects["likes", doing] = (1.5 if data["news"]["good"] else -1.5) * data["news"]["weight"]
+        for part, names in data.get("leaves", {}).items():         # what it did to how they see themselves, or to their taste
+            effects |= {(part, name): amount for name, amount in names.items()}
+        if has_looks(profile) and mark in AT_EASE:
+            effects["body", "at_ease"] = AT_EASE[mark]
         for name, side in profile["makeup"]["sides"].items():       # what life does to their good and bad sides
             if mark in side.get("grows", {}):
                 effects["sides", name] = side["grows"][mark]
@@ -114,6 +123,8 @@ def note_change(db, world, profile, now, row, level):
     part, name, more = row["part"], row["name"], level > row["noted"]
     if name in BECAME and part in ("traits", "self"):
         text = "has slowly become " + BECAME[name][0 if more else 1].format(they=world.get("pronouns", {}).get("they", "they"))
+    elif part in ("taste", "body"):
+        text = how_it_changed(world, profile, part, name, more)
     else:
         what = (profile["makeup"]["sides"].get(name, {}).get("text", name) if part == "sides" else profile[part][name]["text"] if part in ("values", "fears") else world["wants"][name]["text"].format(
             their=world.get("pronouns", {}).get("their", "their")) if part == "wants" else world["actions"].get(name.split(":")[0], {}).get("text", name).format(person="people", what="something"))

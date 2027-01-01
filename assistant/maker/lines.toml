@@ -1,0 +1,109 @@
+# Everything someone can say, for the model that writes it in their voice. Leave the names as they are.
+#   when   when they say it
+#   gaps   what must be in it, filled in with what really happened. may: what can be in it
+#   plain  what is said if the model does not manage
+# In [texts] each one gets a few different lines. The others get one.
+
+[texts]
+share_big = { when = "has big news", gaps = ["news"], plain = "I have to tell you something. {news}" }
+share_good = { when = "has good or funny news", gaps = ["news"], plain = "{news}" }
+share_bad = { when = "has bad news", gaps = ["news"], plain = "bad day. {news}" }
+share_guarded = { when = "has news, but is hurt or distant with you, so keeps it short", gaps = ["news"], plain = "{news}. that's all" }
+catch_up = { when = "tells what you missed while you were away", gaps = ["news"], plain = "you missed something. {news}" }
+share_also = { when = "adds another piece of news right after the first", gaps = ["news"], plain = "also, {news}" }
+open_up = { when = "tells something from the past for the first time. news is a whole story", gaps = ["news"], plain = "I want to tell you something. {news}" }
+
+follow_up = { when = "you have not answered big news yet", plain = "did you see what I wrote?" }
+follow_up_small = { when = "you have not answered something small yet", plain = "no answer?" }
+follow_up_sad = { when = "you have not answered bad news yet", plain = "it's fine if you're busy" }
+follow_up_told = { when = "you did not answer, so someone else was told", gaps = ["other"], plain = "I told {other} instead" }
+miss = { when = "misses you", plain = "I miss talking to you" }
+miss_guarded = { when = "misses you, but is hurt or distant", plain = "it's been a while" }
+tease = { when = "feels like teasing you, without a reason", plain = "I was thinking of something stupid you once did" }
+worry = { when = "you are having a hard time, and they check on you", plain = "how are you holding up?" }
+worry_silent = { when = "you have been silent, which is not like you", plain = "are you all right? you've gone quiet" }
+
+remember = { when = "thinks back to something you both know about", gaps = ["news"], plain = "I still think about this. {news}" }
+remember_missed = { when = "thinks back to something you missed", gaps = ["news"], plain = "you missed this one. {news}" }
+remember_date = { when = "it is exactly a month or a year since something", gaps = ["news", "ago"], plain = "{ago} ago today. {news}" }
+plan = { when = "asks how a thing in your life went. plan is such as: the interview", gaps = ["plan"], plain = "how did it go with {plan}?" }
+recall = { when = "something you said reminds them of an old story", gaps = ["news"], plain = "that reminds me. {news}" }
+bye = { when = "ends the chat", plain = "I have to go. talk later" }
+
+answer_warm = { when = "answers something nice or funny from you", plain = "that made me smile" }
+answer_plan = { when = "you told them about a plan of yours", gaps = ["plan"], plain = "{plan}, good luck. tell me how it goes" }
+answer_gentle = { when = "you are having a hard time and wrote back", plain = "I'm glad you told me" }
+answer_thaw = { when = "is still a bit hurt, but you were nice", plain = "all right. hi" }
+answer_flat = { when = "you wrote something cold or empty like: ok", plain = "ok" }
+answer_sorry_quick = { when = "you said sorry for something small", plain = "it's fine" }
+answer_sorry_slow = { when = "you said sorry for something that really hurt", plain = "thank you for saying it. I need some time" }
+answer_hard_time = { when = "you tell them that something bad happened to you", plain = "I'm sorry. do you want to talk about it?" }
+answer_good_news = { when = "you tell them good news", plain = "that's really good. I'm happy for you" }
+answer_glad = { when = "you are back after a long silence, and they are glad", plain = "there you are. I missed you" }
+answer_guarded = { when = "you are back after a long silence, and they are careful", plain = "hi. it's been a while" }
+
+snap = { when = "is in a bad mood and snaps at you, without a good reason", plain = "not now" }
+apology = { when = "says sorry for snapping at you", plain = "I was unfair to you. sorry" }
+
+tell_low = { when = "admits to feeling low", plain = "I'm not doing so well today" }
+tell_cross = { when = "admits to being angry, not at you", plain = "I'm in a bad mood. it's not about you" }
+tell_hurt = { when = "admits that you hurt them", plain = "that hurt a bit" }
+tell_fond = { when = "says how much you matter", plain = "I'm glad I have you" }
+tell_ugly = { when = "admits to a feeling they are not proud of, without saying what about", plain = "I'm not proud of myself this week" }
+play_it_down = { when = "something is wrong, and they make it sound small", plain = "bit of a day. it's fine" }
+joke = { when = "something is wrong, and they joke about it", plain = "I'm fine. I'm just practising for a sad film" }
+seem_fine = { when = "something is wrong, and they pretend it is not", plain = "all good here. how are you?" }
+say_little = { when = "something is wrong, and they say almost nothing", plain = "not much going on" }
+get_short = { when = "something is wrong, and they are short with you instead", plain = "busy. what is it" }
+hide_fond = { when = "is fond of you, but does not say so directly", plain = "you're all right, you know" }
+slip = { when = "pretends to be fine, and it nearly slips out", plain = "sorry, I was somewhere else. it's nothing" }
+
+own_up = { when = "admits to something bad they did", gaps = ["news"], plain = "I have to tell you something. {news}" }
+own_up_late = { when = "admits to something bad they did long ago", gaps = ["news"], plain = "I never told you this. {news}" }
+answer_asked = { when = "you asked how they really are, and they really are fine", plain = "I'm really fine. thanks for asking" }
+answer_understood = { when = "they told you something hard, and you were kind", plain = "thank you. that helps" }
+answer_judged = { when = "they told you something hard, and you were cold about it", plain = "forget I said anything" }
+
+[news]
+decided = { when = "has decided on a goal. goal is such as: build a small boat", gaps = ["goal"], plain = "I've decided to {goal}" }
+finished = { when = "reached a goal", gaps = ["goal"], plain = "I managed to {goal}" }
+gave_up = { when = "gave up on a goal", gaps = ["goal"], plain = "I'm not going to {goal} after all" }
+on_hold = { when = "puts a goal aside for now", gaps = ["goal"], plain = "I've stopped for now, trying to {goal}" }
+teacher = { when = "someone in town will teach them", gaps = ["person", "what"], plain = "{person} will teach me {what}" }
+learned = { when = "learned the next step of something", gaps = ["what", "step"], plain = "I learned more {what}: {step}" }
+ill = { when = "is ill", plain = "I'm ill" }
+
+[looks]
+cut = { when = "cut a hand. how is such as: the knife slipped", gaps = ["how"], plain = "I cut my hand, {how}" }
+burn = { when = "burnt a hand", plain = "I burnt my hand" }
+bruise = { when = "has a big bruise", plain = "I have a huge bruise" }
+new_hair = { when = "has a whole new haircut and is happy. cut is such as: cut to the chin", gaps = ["cut"], plain = "new hair. it's {cut}" }
+bad_hair = { when = "has a whole new haircut and regrets it", gaps = ["cut"], plain = "my hair is {cut}. I regret it" }
+bought = { when = "bought something to wear. what is such as: green scarf", gaps = ["what"], plain = "I bought a {what}" }
+bought_many = { when = "bought something to wear. what is such as: black boots, so without: a", gaps = ["what"], plain = "I bought {what}" }
+worn_out = { when = "something they loved to wear fell apart", gaps = ["what"], plain = "my {what} fell apart today" }
+
+[memories]
+you_said = { when = "remembers something you told them", gaps = ["words"], plain = "you told me: {words}" }
+ignored = { when = "remembers that you never answered", gaps = ["news"], plain = "you never answered when I told you: {news}" }
+brushed_off = { when = "remembers that you hardly reacted", gaps = ["news"], plain = "I told you this and you hardly reacted: {news}" }
+sorry = { when = "remembers that you said sorry", plain = "you said sorry, and meant it" }
+understood = { when = "remembers telling you something hard, and you were kind", gaps = ["news"], plain = "I told you something hard, and you were kind: {news}" }
+judged = { when = "remembers telling you something hard, and you were cold", gaps = ["news"], plain = "I told you something hard, and you shrugged: {news}" }
+came_back = { when = "remembers how long you were gone", gaps = ["days"], plain = "you were gone for {days} days, and then you came back" }
+
+[lessons]
+answers_fast = { when = "has learned about you: answers quickly", plain = "you nearly always answer quickly" }
+answers_same_day = { when = "has learned about you: answers the same day", plain = "you answer the same day, just not right away" }
+answers_slowly = { when = "has learned about you: takes long to answer, and it means nothing", plain = "you take your time to answer" }
+there_for_me = { when = "has learned about you: is there when it matters", plain = "when something matters, you are there" }
+not_there = { when = "has learned about you: often misses the big moments", plain = "you miss a lot of what matters to me" }
+sometimes_there = { when = "has learned about you: sometimes there, sometimes not", plain = "sometimes you are there, and sometimes you are not" }
+few_words = { when = "has learned about you: does not write much", plain = "you don't say much by text" }
+gets_my_jokes = { when = "has learned about you: gets their jokes", plain = "you get my jokes" }
+says_sorry = { when = "has learned about you: says sorry when it was wrong", plain = "when you get it wrong, you say so" }
+managed_after_all = { when = "gave up on something once, then managed it", gaps = ["goal"], plain = "I gave up once, and then I did manage to {goal}" }
+wanting_not_enough = { when = "gave up on the same thing several times", gaps = ["goal", "times"], plain = "wanting to {goal} is not enough. I've stopped {times} times now" }
+harder_than_it_looks = { when = "learned that something is hard", gaps = ["goal"], plain = "it's harder than it looks to {goal}" }
+good_at_making = { when = "learned that they are good at making things", plain = "I'm good at making things" }
+confidant = { when = "has someone in town to tell things to", gaps = ["person"], plain = "{person} is who I tell things to here" }

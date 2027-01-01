@@ -7,11 +7,12 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from body.brain import goals, past
-from body.diary.tables import FACE_SCHEMA, FRIEND_SCHEMA, GOAL_SCHEMA, HEART_SCHEMA, MEMORY_SCHEMA, NATURE_SCHEMA, SCHEMA, WANT_SCHEMA
+from body.diary.tables import FACE_SCHEMA, FRIEND_SCHEMA, GOAL_SCHEMA, HEART_SCHEMA, LOOKS_SCHEMA, MEMORY_SCHEMA, NATURE_SCHEMA, SCHEMA, WANT_SCHEMA
 from body.doctor.birth_check import problems
 from body.folder import read_world
 from body.heart import friendship, nature
 from body.heart.feelings import fades_out
+from body.looks import daily
 
 if os.name == "nt":
     import msvcrt
@@ -60,6 +61,8 @@ def upgrade(db):
             deepen_feelings(db)
         if "shown" not in tables:
             run_all(db, FACE_SCHEMA)
+        if "outfit" not in tables:
+            run_all(db, LOOKS_SCHEMA)
         move_words_out(db)
 
 
@@ -99,7 +102,7 @@ def create(path, seed, world, character):
         world["actions"] = {k: v for k, v in world["actions"].items() if k != "work"}
     needs = {name: 0.7 for name in world["needs"]}
     with db:
-        run_all(db, SCHEMA + GOAL_SCHEMA + WANT_SCHEMA + FRIEND_SCHEMA + MEMORY_SCHEMA + NATURE_SCHEMA + HEART_SCHEMA + FACE_SCHEMA)
+        run_all(db, SCHEMA + GOAL_SCHEMA + WANT_SCHEMA + FRIEND_SCHEMA + MEMORY_SCHEMA + NATURE_SCHEMA + HEART_SCHEMA + FACE_SCHEMA + LOOKS_SCHEMA)
         db.execute("INSERT INTO world VALUES (1, ?, ?, ?)", (str(seed), start, json.dumps(world)))
         db.execute("INSERT INTO person VALUES (1, ?, ?)", (character["name"], json.dumps(character)))
         db.execute(
@@ -109,6 +112,7 @@ def create(path, seed, world, character):
         past.begin(db, character)
         goals.begin(db, world, character, start)
         nature.begin(db, character, start)
+        daily.begin(db, character, start)
         friendship.begin(db, world, character, start)
     return db
 

@@ -1,6 +1,7 @@
 # People in folders
 
 Simulated people living day by day, with no language model. Plain Python 3.12 or later, nothing to install.
+Only making someone new by talking uses a model.
 Their feelings are simulated: numbers with causes, not real feelings.
 
 **One folder is one whole person.**
@@ -9,7 +10,8 @@ Their feelings are simulated: numbers with causes, not real feelings.
 alice/
   body/        the framework. The same for everyone, and holds nobody's name or words
   character/   who.toml: who they are at birth.  past.toml: what made them.  heart.toml: how they feel
-               things differently.  voice.toml: how they put things
+               things differently.  voice.toml: how they put things.  looks.toml: what they look like.
+               clothes.toml: what they own and like to wear
   world/       town.toml: where they live, who else is there, what can be done
   life/        life.db: everything they have lived. Theirs alone
   start        the command that runs them (start.cmd is the same, for Windows)
@@ -19,6 +21,7 @@ alice/
 |---|---|
 | `alice/` | Your best friend |
 | `marco/` | An example of someone very different, a grumpy old fisherman. His life has not begun |
+| `maker/` | Makes someone new out of a description. Started with `./create` |
 | `tests/` | `sh run_tests.sh` runs them all, in a minute or two. On Windows, use Git Bash |
 
 ## Spend time with someone
@@ -42,6 +45,8 @@ To send the output on through a `|` in PowerShell, or to use a full path, write 
 | `./start sides` | Their good and bad sides, what brought them out, and how they moved |
 | `./start secrets` | What they did and are not proud of, and who knows |
 | `./start nature` | Who they are by now, next to who they were at birth, and what changed them |
+| `./start mirror` | What they see in front of a mirror right now, head to toe |
+| `./start clothes` | What they have on, everything they own, their taste and how it moved |
 | `./start past` | What happened before this life, what it left behind, and what they have told you |
 | `./start goals` | Their wants, goals, and how they turned out |
 | `./start status` | What they are doing now, and their mood |
@@ -53,6 +58,25 @@ They cannot read free text yet, so `--tone` says how you mean it: `warm`, `flat`
 If you run many days without writing, you are ignoring them for that long.
 
 ## Make someone new
+
+**By talking.** Run `./create` in this folder, and describe them in your own words. It asks about what is missing, one question at a time, writes
+everything down, and shows you who it has become, with what was made up. Say what is wrong until it is them. They then get a folder of their own.
+
+| | |
+|---|---|
+| `./create` | Begins, or goes on where you stopped. `--new` begins someone else |
+| `./create --from mina.txt` | Takes the description from a file |
+| `./create --llm claude` | Lets Claude help, through the `claude` program and your own account. **What you write is then sent to Anthropic** |
+| Enter, `enough`, `stop` | While it asks: leave it to the model, no more questions, go on another day |
+
+- It needs a language model. By default that is one on this computer, at the address in `maker/llm.toml`: `llama-server`, Ollama and LM Studio all
+  work the same way. Without one, it says so before you start typing.
+- A better model makes a better person. Small ones invent more cliches, so read the draft twice.
+- It gives them one workplace of their own in town and small moments that fit their life. Everybody is at least 18.
+- Try them in a life that does not count first. The commands are shown at the end. Until their real life begins, every file can be changed by hand.
+- Describing a real person? This repository is public, so their folder is too, once you commit and push it. Drafts stay on your computer.
+
+**By hand.**
 
 1. `alice/start clone sam` copies everything except the life.
 2. Edit `sam/character/` and `sam/world/`.
@@ -71,6 +95,12 @@ different about them in `character/heart.toml`, in the same form. It is optional
 | `sides` | 16 good and bad sides: who has more of them, what makes them grow | `[sides.temper]` with `level = 0.65` |
 | `stirs` | How one feeling can lead to another, or two can mix | `[stirs.anger_to_guilt]` with `off = true` never feels bad about it |
 | `showing` | What people do with a feeling when someone is there: say it, joke, seem fine and so on | `[showing.joke]` with `usual = 0.5` jokes about everything |
+
+**What they look like and wear.** `character/looks.toml` describes every part of the body, from hair to feet: what anyone would see, how they
+like it (-1 to 1), and what goes through their head about it. Marks and scars come with their story. `character/clothes.toml` holds
+their taste in colours, styles and kinds of clothes, and what hangs in the wardrobe on day one. Leave something out, and their traits decide.
+After birth it is all theirs. What everyone shares is in `body/looks/base/`, in the same form as above. Both files are optional.
+An older life gets a body with `./start refresh --body`. That cannot be undone, so try it on a copy first.
 
 **Recreating someone you know from a story.** Go by what they do, not by what people say about them. In `who.toml`, put in
 their traits, what they would never do (`never`), what scares them, and how they are with the few people close to them
@@ -135,6 +165,17 @@ Being ashamed is harder to show than being tired of something, and saying "that 
 - When she opens up, your answer matters: a warm one makes it lighter and builds trust, a flat one costs both.
 - The words for it are in `voice.toml`, and the ones for owning up under `[confess]`. What is not there, she never tells you.
 
+**Body and clothes.** She has a body she can look at, and it changes as she lives. Hair grows, work makes hands rough, wounds heal and some
+leave a scar. A bad night or a cry can be seen on her the next morning.
+
+- Every morning she washes, or does not, and gets dressed piece by piece. She weighs her taste, what she likes or hides about
+  her body, the weather, work or a day off, her mood, what suits her, what goes together and what is clean.
+- Some mornings something in the mirror stays with her. The same nose is fine on a good day and too much on a bad one.
+- She decides about haircuts, new clothes and mending. A bold haircut is likelier when life is stirred up, and she can regret it.
+- People notice: a compliment, a joke, "what happened to your hand". A piece worn on a wonderful day becomes dearer.
+- All of this can slowly change her taste and how she likes herself. In some lives much moves, in others hardly anything.
+- How much any of it matters is up to them. Marco wears the same jumper until it falls apart.
+
 **Values and fears.** Each adds points for or against certain choices, and `why` shows them. A strong one can rule
 something out completely. When an event touches one, it hurts more, and brings back the memory that left it there.
 
@@ -162,6 +203,7 @@ A year takes about 14 MB.
 | `vitals/` | Hunger, rest, company and fun; falling ill |
 | `senses/` | Looking at the phone, reading what you wrote, noticing things nearby and in themselves |
 | `heart/` | Feelings, good and bad sides, what things mean, how feelings stir each other, what is shown or hidden, secrets, temper, the friendship, closeness to others, lasting wants, what silence does; their nature, values and fears |
+| `looks/` | The body seen from outside: what it looks like, marks and healing, the mirror, clothes, getting dressed, haircuts, what others say about it |
 | `brain/` | Memories, the past, moments that could go either way, growing, lessons, goals, everyday choices, deciding to text; tidying the day during sleep |
 | `hands/` | Doing things: starting and finishing actions, working on goals |
 | `voice/` | Turning what is meant into words. A language model will plug in here and in `senses/` |
@@ -174,7 +216,6 @@ A year takes about 14 MB.
 
 - Understanding what you write, and her own wording: both need the language model
 - Drawing lessons from what you tell her: she keeps your words, but does not understand them
-- A body she is aware of, and how she looks
 - Her own late replies
 - Opinions, habits and contradictions that show: they wait in `who.toml` for the language model
 - Goals that nobody wrote into the world file

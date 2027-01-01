@@ -88,6 +88,8 @@ ill = "I'm ill. It'll pass"
 # --- How he tells the small moments of world/town.toml. Left: what happened there.
 # Moments that are not here still happen, but he sees no reason to mention them.
 [moments]
+"grabs the hot pan without a cloth" = "Took the pan off the stove without a cloth. Sixty-three years old"
+"tears a sleeve on a nail sticking out of a stall" = "Tore my sleeve on a nail. Hammered it in for them"
 "sees a dog run off with a whole baguette" = "A dog stole a baguette at the market. Best thing I've seen there in years"
 "is overcharged for rope" = "They want double for rope now. Double"
 "watches a heron catch a fish" = "Heron took a pike right in front of me. Didn't even look sorry"
@@ -97,6 +99,15 @@ ill = "I'm ill. It'll pass"
 "wins the pub quiz on a pure guess" = "Won the quiz. They were all wrong and I was right"
 "burns the toast and sets off the alarm" = "That smoke alarm hates me"
 "sits at the window, feeling a bit alone" = "House is quiet. Quieter than it was"
+
+# --- Body and clothes. {how}: how it happened. {cut}: what was done to his hair. {what}: a piece of clothing
+[looks]
+cut = "Cut my hand: {how}. It closes by itself"
+new_hair = "Hair is off. {cut}. It grows"
+bad_hair = "Hair is off. {cut}. Looks like a plucked gull"
+bought = "Bought a {what}. The old one had holes in the holes"
+bought_many = "Bought {what}. The old ones had holes in the holes"
+worn_out = "The {what} came apart. Had it longer than most friends"
 
 # --- How he tells you what he is not proud of, once he does. Left: what he did, as in the crossroads of
 # world/town.toml. What is not here, he never tells you. {person}: who it was about.

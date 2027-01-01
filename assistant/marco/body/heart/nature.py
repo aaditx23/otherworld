@@ -7,6 +7,7 @@ so everything here works with the current level, never with the file.
 from body.brain.memory import tags
 from body.brain.past import stir
 from body.heart.makeup import makeup, sides_at_first
+from body.looks.own import starts
 
 PARTS = ("traits", "wants", "likes", "values", "fears")
 DEEP = ("values", "fears")
@@ -22,7 +23,7 @@ def begin(db, character, minute):
     for part in PARTS:
         for name, start in sorted(character.get(part, {}).items()):
             levels[part, name] = start["strength"] if part in DEEP else start
-    levels |= {("sides", name): level for name, level in sides_at_first(character).items()}
+    levels |= {("sides", name): level for name, level in sides_at_first(character).items()} | starts(character)
     seen = db.execute("SELECT coalesce(max(id), 0) FROM event").fetchone()[0]
     for (part, name), level in levels.items():
         add_part(db, part, name, level, minute, seen)
